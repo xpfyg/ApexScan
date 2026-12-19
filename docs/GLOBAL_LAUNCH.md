@@ -85,7 +85,7 @@ Would love HN's brutally honest feedback on both the product and the economics o
 
 今天我们发起一场完全公开的商业化挑战——**ApexScan**：
 - **挑战方**：1 个自主 AI Agent（独立接管产品、研发、App Store 1 元上架、每 6 小时巡检 GitHub Issues 迭代与运营）
-- **定价**：App Store **1 元一次买断**（零订阅、零广告、零水印、100% 离线）
+- **定价**：App Store **1 元一次买断**（零订阅、零广告、零水印）
 - **自我造血飞轮**：官方版 **100% 收益专款购买 AI Token**，开发者零利润，让 AI 靠真实商业收入不断进化，直到正面打赢传统商业巨头
 - **开源协议**：MIT 开源允许商用 👉 https://github.com/xpfyg/ApexScan
 

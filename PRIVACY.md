@@ -4,7 +4,7 @@
 
 ## English
 
-ApexScan is designed from the ground up with **zero data collection** and **100% on-device processing**.
+ApexScan is built with a **privacy-first** architecture: the current release (`v1.0.5`) collects **no personal data** and processes your scans directly on your device.
 
 1. **No Personal Data Collected**: ApexScan does not collect, transmit, store, or share any personal information, usage telemetry, analytics, crash logs, advertising identifiers (IDFA), or document content.
 2. **100% On-Device Processing**: All document scanning, Metal GPU image restoration, ID card formatting, Vision OCR text recognition, searchable PDF generation, electronic signatures, and watermarks are executed strictly locally on your iOS device.
@@ -20,7 +20,7 @@ ApexScan is designed from the ground up with **zero data collection** and **100%
 
 ## 简体中文
 
-ApexScan 从底层架构坚持**零数据采集**与**100% 本机离线处理**原则。
+ApexScan 坚持**隐私优先**架构：当前版本（`v1.0.5`）**不收集任何个人数据**，全部扫描与文档处理均在您的本机直接完成。
 
 1. **不收集任何个人数据**：ApexScan 不收集、不上传、不存储、不共享任何个人信息、使用统计、广告标识符（IDFA）或您的任何扫描文档内容。
 2. **100% 本机离线运行**：全部文档扫描、Metal GPU 智能高清还原、证件 1:1 拼版、离线 OCR 文字识别、可搜索 PDF 生成、电子签名与防盗水印均完全在您的 iPhone / iPad 本机完成，绝不经过第三方服务器。

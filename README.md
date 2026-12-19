@@ -86,7 +86,7 @@ This is a transparent, verifiable test of AI's real commercial value:
 | **Exam / Handwriting Eraser** | Annual paywall | One-tap blue & red pen removal keeping printed exam text crisp |
 | **ID Card 1:1 A4 Copy** | VIP print & watermark tier | True-color 600-DPI portrait preservation (`HD Color` / `B&W`), exact `85.6mm × 54mm` 1:1 A4 layout, custom anti-theft watermark |
 | **Offline OCR & Clean Exports** | Watermarked or capped free tier | On-device multilingual OCR, searchable & password-encrypted PDF, long image, editable Word (`.rtf`) & `.txt` — zero watermarks |
-| **Privacy & Face ID Vault** | Mandatory account & cloud sync | 100% offline, zero accounts, hardware-encrypted local Privacy Vault with Face ID, move-in picker & instant background auto-lock |
+| **Privacy & Face ID Vault** | Mandatory account & cloud sync | Local-first scanning with zero mandatory accounts, hardware-encrypted Face ID Privacy Vault, move-in picker & instant background auto-lock |
 
 | Home Desk (Light) | Home Desk (Dark) | Live Split Compare |
 | :---: | :---: | :---: |
