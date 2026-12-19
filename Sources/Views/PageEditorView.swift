@@ -106,17 +106,17 @@ public struct PageEditorView: View {
             if !isCropMode, showSuggestedTitlePill,
                let suggested = page.suggestedHeadline,
                suggested != docTitle,
-               docTitle.hasPrefix("扫描") || docTitle.hasPrefix("合同") {
+               docTitle.hasPrefix(L10n.tr("default_doc_prefix_scan")) || docTitle.hasPrefix("Scan") || docTitle.hasPrefix("扫描") {
                 HStack(spacing: 8) {
                     Image(systemName: "sparkles")
                         .font(.system(size: 11, weight: .semibold))
                         .foregroundStyle(DeskTheme.vermilion)
-                    Text("用「\(suggested)」命名？")
+                    Text(L10n.fmt("editor_suggest_fmt", suggested))
                         .font(.system(size: 12, weight: .medium))
                         .foregroundStyle(DeskTheme.inkPrimary)
                         .lineLimit(1)
                     Spacer(minLength: 4)
-                    Button("采用") {
+                    Button(L10n.tr("editor_apply")) {
                         HapticsEngine.shared.tick()
                         docTitle = suggested
                         store.renameDocument(id: documentID, newTitle: suggested)
@@ -193,7 +193,7 @@ public struct PageEditorView: View {
                                                 .paperElevation()
                                         )
                                 }
-                                .accessibilityLabel("对比卷帘")
+                                .accessibilityLabel(L10n.tr("editor_compare_a11y"))
                             }
                             .padding(.horizontal, 16)
                             .padding(.top, 10)
@@ -201,10 +201,10 @@ public struct PageEditorView: View {
                         }
                     }
 
-                    // Hold-to-Compare "原图" floating pill
+                    // Hold-to-Compare "Original" floating pill
                     if isHoldingCompare && !isCropMode && !isSplitCompare {
                         VStack {
-                            Text("原图")
+                            Text(L10n.tr("filter_original"))
                                 .font(.system(size: 12, weight: .semibold))
                                 .foregroundStyle(.white)
                                 .padding(.horizontal, 12)
@@ -217,11 +217,11 @@ public struct PageEditorView: View {
                         .allowsHitTesting(false)
                     }
 
-                    // One-time subtle "长按查看原图" hint (fades out after 3s)
+                    // One-time subtle hold-to-compare hint (fades out after 3s)
                     if showHoldHint && !isCropMode && !isSplitCompare && page.filterMode != .original {
                         VStack {
                             Spacer()
-                            Text("长按纸面瞬看原图 · 双击放大检字")
+                            Text(L10n.tr("editor_hold_hint"))
                                 .font(.system(size: 12, weight: .medium))
                                 .foregroundStyle(.white)
                                 .padding(.horizontal, 12)
@@ -259,7 +259,7 @@ public struct PageEditorView: View {
                     // Tap-selected-filter-again 44pt Intensity Slider (Designer Spec §3.5)
                     if showIntensityBar && page.filterMode != .original {
                         HStack(spacing: 12) {
-                            Text("效果强度")
+                            Text(L10n.tr("editor_intensity"))
                                 .font(.system(size: 12, weight: .semibold))
                                 .foregroundStyle(DeskTheme.inkSecondary)
                             Slider(value: $page.filterIntensity, in: 0.0...1.0) { editing in
@@ -294,17 +294,17 @@ public struct PageEditorView: View {
         }
         .background(DeskTheme.paperCanvas.ignoresSafeArea())
         .navigationBarBackButtonHidden(true)
-        .confirmationDialog("有未保存的精修修改", isPresented: $showUnsavedDialog, titleVisibility: .visible) {
-            Button("保存并返回") { saveAndExit() }
-            Button("放弃修改", role: .destructive) { dismiss() }
-            Button("继续编辑", role: .cancel) {}
+        .confirmationDialog(L10n.tr("editor_unsaved_title"), isPresented: $showUnsavedDialog, titleVisibility: .visible) {
+            Button(L10n.tr("editor_save_exit")) { saveAndExit() }
+            Button(L10n.tr("editor_discard"), role: .destructive) { dismiss() }
+            Button(L10n.tr("editor_keep_editing"), role: .cancel) {}
         }
-        .confirmationDialog("替换当前页图片", isPresented: $showRetakeSourceDialog, titleVisibility: .visible) {
+        .confirmationDialog(L10n.tr("editor_retake_title"), isPresented: $showRetakeSourceDialog, titleVisibility: .visible) {
             if DocumentCameraScannerView.isHardwareSupported {
-                Button("重新拍摄") { showRetakeCamera = true }
+                Button(L10n.tr("editor_retake_cam")) { showRetakeCamera = true }
             }
-            Button("从相册选择替换") { showRetakePhotosPicker = true }
-            Button("取消", role: .cancel) {}
+            Button(L10n.tr("editor_retake_photo")) { showRetakePhotosPicker = true }
+            Button(L10n.tr("home_cancel"), role: .cancel) {}
         }
         .photosPicker(isPresented: $showRetakePhotosPicker, selection: $retakePhotoItem, matching: .images)
         .fullScreenCover(isPresented: $showRetakeCamera) {
@@ -431,7 +431,7 @@ public struct PageEditorView: View {
 
             Spacer(minLength: 4)
 
-            Button("完成") {
+            Button(L10n.tr("home_done")) {
                 saveAndExit()
             }
             .font(.system(size: 16, weight: .semibold))
@@ -573,7 +573,7 @@ public struct PageEditorView: View {
             // Top Corner Pills: Left "原图" (ink @ 0.72), Right Filter Name (vermilion)
             VStack {
                 HStack {
-                    Text("原图")
+                    Text(L10n.tr("filter_original"))
                         .font(.system(size: 11, weight: .semibold))
                         .foregroundStyle(.white)
                         .padding(.horizontal, 9)
@@ -694,7 +694,7 @@ public struct PageEditorView: View {
                                     )
 
                                     if mode.isRecommended {
-                                        Text("推荐")
+                                        Text(L10n.tr("editor_badge_rec"))
                                             .font(.system(size: 9, weight: .bold))
                                             .foregroundStyle(.white)
                                             .padding(.horizontal, 5)
@@ -729,11 +729,11 @@ public struct PageEditorView: View {
     private var primaryBottomActionBar: some View {
         HStack(spacing: 4) {
             HStack(spacing: 2) {
-                toolButton(icon: "camera.rotate", title: "重拍") {
+                toolButton(icon: "camera.rotate", title: L10n.tr("editor_tool_retake")) {
                     HapticsEngine.shared.tick()
                     showRetakeSourceDialog = true
                 }
-                toolButton(icon: "rotate.left", title: "左转") {
+                toolButton(icon: "rotate.left", title: L10n.tr("editor_tool_rotate")) {
                     HapticsEngine.shared.comparePeek()
                     withAnimation(DeskTheme.snappySpring) {
                         page.rotationSteps = (page.rotationSteps + 3) % 4
@@ -741,22 +741,22 @@ public struct PageEditorView: View {
                     rebuildDeskewedOriginalAndThumbnails()
                     refreshEnhancedOnly(triggerLaser: false)
                 }
-                toolButton(icon: "crop", title: "裁剪") {
+                toolButton(icon: "crop", title: L10n.tr("editor_tool_crop")) {
                     HapticsEngine.shared.tick()
                     withAnimation(DeskTheme.snappySpring) {
                         isSplitCompare = false
                         isCropMode = true
                     }
                 }
-                toolButton(icon: "text.viewfinder", title: "提取文字", badgeCount: page.ocrParagraphCount) {
+                toolButton(icon: "text.viewfinder", title: L10n.tr("editor_tool_ocr"), badgeCount: page.ocrParagraphCount) {
                     HapticsEngine.shared.tick()
                     openEditableOCR()
                 }
-                toolButton(icon: "signature", title: "签名") {
+                toolButton(icon: "signature", title: L10n.tr("editor_tool_sign")) {
                     HapticsEngine.shared.tick()
                     showSignatureSheet = true
                 }
-                toolButton(icon: "drop.halffull", title: "水印") {
+                toolButton(icon: "drop.halffull", title: L10n.tr("editor_tool_wm")) {
                     HapticsEngine.shared.tick()
                     showWatermarkSheet = true
                 }
@@ -994,7 +994,7 @@ public struct PageEditorView: View {
                 let detected = ScanImageEngine.shared.detectDocumentQuad(in: rawImage)
                 withAnimation(DeskTheme.snappySpring) { page.quad = detected }
             } label: {
-                Label("自动识别", systemImage: "viewfinder")
+                Label(L10n.tr("crop_auto"), systemImage: "viewfinder")
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(DeskTheme.inkPrimary)
                     .frame(maxWidth: .infinity, minHeight: 46)
@@ -1005,7 +1005,7 @@ public struct PageEditorView: View {
                 HapticsEngine.shared.tick()
                 withAnimation(DeskTheme.snappySpring) { page.quad = .fullFrame }
             } label: {
-                Text("全图")
+                Text(L10n.tr("crop_full"))
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(DeskTheme.inkPrimary)
                     .frame(width: 72, height: 46)
@@ -1018,7 +1018,7 @@ public struct PageEditorView: View {
                 rebuildDeskewedOriginalAndThumbnails()
                 refreshEnhancedOnly(triggerLaser: page.filterMode != .original)
             } label: {
-                Text("完成裁剪")
+                Text(L10n.tr("crop_done"))
                     .font(.system(size: 14, weight: .bold))
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity, minHeight: 46)
@@ -1036,52 +1036,57 @@ public struct PageEditorView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Toggle("启用防盗斜铺水印", isOn: $page.watermark.isEnabled)
+                    Toggle(L10n.tr("wm_enable"), isOn: $page.watermark.isEnabled)
                         .font(.system(size: 15, weight: .semibold))
                         .tint(DeskTheme.vermilion)
                         .onChange(of: page.watermark.isEnabled) { _, _ in refreshEnhancedOnly(triggerLaser: false) }
 
                     if page.watermark.isEnabled {
-                        TextField("输入防盗水印文案...", text: $page.watermark.text)
+                        TextField(L10n.tr("wm_input_placeholder"), text: $page.watermark.text)
                             .font(.system(size: 14))
                             .padding(12)
                             .background(DeskTheme.subtleSurface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                             .onChange(of: page.watermark.text) { _, _ in refreshEnhancedOnly(triggerLaser: false) }
 
-                        let presets = ["仅供办理入职使用 · 他用无效", "仅供租房备案使用 · 他用无效", "仅供银行开户使用 · 他用无效", "商业机密 · 禁止外传"]
+                        let presets: [(label: String, full: String)] = [
+                            (L10n.tr("wm_short_hr"), L10n.tr("wm_preset_hr")),
+                            (L10n.tr("wm_short_rent"), L10n.tr("wm_preset_rent")),
+                            (L10n.tr("wm_short_bank"), L10n.tr("wm_preset_bank")),
+                            (L10n.tr("wm_short_conf"), L10n.tr("wm_preset_conf"))
+                        ]
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 8) {
-                                ForEach(presets, id: \.self) { p in
-                                    Button(p.replacingOccurrences(of: " · 他用无效", with: "")) {
+                                ForEach(presets, id: \.full) { p in
+                                    Button(p.label) {
                                         HapticsEngine.shared.tick()
-                                        page.watermark.text = p
+                                        page.watermark.text = p.full
                                         refreshEnhancedOnly(triggerLaser: false)
                                     }
                                     .font(.system(size: 12, weight: .medium))
-                                    .foregroundStyle(page.watermark.text == p ? .white : DeskTheme.inkPrimary)
+                                    .foregroundStyle(page.watermark.text == p.full ? .white : DeskTheme.inkPrimary)
                                     .padding(.horizontal, 10)
                                     .frame(minHeight: 34)
-                                    .background(Capsule().fill(page.watermark.text == p ? DeskTheme.vermilion : DeskTheme.subtleSurface))
+                                    .background(Capsule().fill(page.watermark.text == p.full ? DeskTheme.vermilion : DeskTheme.subtleSurface))
                                 }
                             }
                         }
 
                         VStack(spacing: 12) {
                             HStack {
-                                Text("浓度").font(.system(size: 13)).frame(width: 44, alignment: .leading)
+                                Text(L10n.tr("wm_opacity")).font(.system(size: 13)).frame(width: 58, alignment: .leading)
                                 Slider(value: $page.watermark.opacity, in: 0.08...0.45)
                                     .tint(DeskTheme.vermilion)
                                     .onChange(of: page.watermark.opacity) { _, _ in refreshEnhancedOnly(triggerLaser: false) }
                             }
                             HStack {
-                                Text("疏密").font(.system(size: 13)).frame(width: 44, alignment: .leading)
+                                Text(L10n.tr("wm_density")).font(.system(size: 13)).frame(width: 58, alignment: .leading)
                                 Slider(value: $page.watermark.density, in: 0.65...1.6)
                                     .tint(DeskTheme.vermilion)
                                     .onChange(of: page.watermark.density) { _, _ in refreshEnhancedOnly(triggerLaser: false) }
                             }
                             HStack {
-                                Text("角度").font(.system(size: 13)).frame(width: 44, alignment: .leading)
-                                Picker("角度", selection: $page.watermark.angleDegrees) {
+                                Text(L10n.tr("wm_angle")).font(.system(size: 13)).frame(width: 58, alignment: .leading)
+                                Picker(L10n.tr("wm_angle"), selection: $page.watermark.angleDegrees) {
                                     Text("0°").tag(0.0)
                                     Text("30°").tag(-30.0)
                                     Text("45°").tag(-45.0)
@@ -1089,9 +1094,9 @@ public struct PageEditorView: View {
                                 .pickerStyle(.segmented)
                                 .onChange(of: page.watermark.angleDegrees) { _, _ in refreshEnhancedOnly(triggerLaser: false) }
                             }
-                            HStack(spacing: 12) {
-                                Text("墨色").font(.system(size: 13)).frame(width: 44, alignment: .leading)
-                                ForEach([("朱红", "#C9301F"), ("深灰", "#4A4640"), ("靛蓝", "#1D4D9F")], id: \.1) { label, hex in
+                            HStack(spacing: 10) {
+                                Text(L10n.tr("wm_color")).font(.system(size: 13)).frame(width: 58, alignment: .leading)
+                                ForEach([(L10n.tr("ink_red"), "#C9301F"), (L10n.tr("ink_gray"), "#4A4640"), (L10n.tr("ink_blue"), "#1D4D9F")], id: \.1) { label, hex in
                                     Button(label) {
                                         HapticsEngine.shared.tick()
                                         page.watermark.tintHex = hex
@@ -1110,11 +1115,11 @@ public struct PageEditorView: View {
                 .padding(20)
             }
             .background(DeskTheme.paperCanvas.ignoresSafeArea())
-            .navigationTitle("防盗水印设置")
+            .navigationTitle(L10n.tr("wm_sheet_nav"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("完成") { showWatermarkSheet = false }
+                    Button(L10n.tr("home_done")) { showWatermarkSheet = false }
                         .foregroundStyle(DeskTheme.vermilion)
                 }
             }
@@ -1128,14 +1133,14 @@ public struct PageEditorView: View {
         NavigationStack {
             VStack(spacing: 12) {
                 HStack {
-                    Label("Apple 端侧离线识别 · 可直接校对修改", systemImage: "cpu")
+                    Label(L10n.tr("ocr_offline_badge"), systemImage: "cpu")
                         .font(.system(size: 12, weight: .semibold))
                         .foregroundStyle(DeskTheme.sage)
                     Spacer()
                     Button {
                         runPageOCR()
                     } label: {
-                        Label(isRunningOCR ? "识别中..." : "重新识别", systemImage: "arrow.clockwise")
+                        Label(isRunningOCR ? L10n.tr("ocr_running") : L10n.tr("ocr_rerun"), systemImage: "arrow.clockwise")
                             .font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(DeskTheme.vermilion)
                     }
@@ -1156,9 +1161,9 @@ public struct PageEditorView: View {
                         UIPasteboard.general.string = ocrDraftText
                         HapticsEngine.shared.success()
                         showOCRSheet = false
-                        showToast("已复制 \(ocrDraftText.count) 字")
+                        showToast(L10n.fmt("ocr_copied_fmt", ocrDraftText.count))
                     } label: {
-                        Label("复制全部", systemImage: "doc.on.doc.fill")
+                        Label(L10n.tr("ocr_copy_all"), systemImage: "doc.on.doc.fill")
                             .font(.system(size: 14, weight: .bold))
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity, minHeight: 46)
@@ -1166,7 +1171,7 @@ public struct PageEditorView: View {
                     }
 
                     Menu {
-                        Button("导出 Word 文档 (.rtf)") {
+                        Button(L10n.tr("ocr_export_word")) {
                             commitOCREdit()
                             if let url = try? PDFExportEngine.shared.exportEditableWordRTF(title: docTitle, pageTexts: [ocrDraftText]) {
                                 shareFileURL = url
@@ -1174,7 +1179,7 @@ public struct PageEditorView: View {
                                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { showShareSheet = true }
                             }
                         }
-                        Button("导出纯文本 (.txt)") {
+                        Button(L10n.tr("ocr_export_txt")) {
                             commitOCREdit()
                             if let url = try? PDFExportEngine.shared.exportPlainText(title: docTitle, pageTexts: [ocrDraftText]) {
                                 shareFileURL = url
@@ -1183,7 +1188,7 @@ public struct PageEditorView: View {
                             }
                         }
                     } label: {
-                        Label("导出", systemImage: "square.and.arrow.up")
+                        Label(L10n.tr("ocr_export_btn"), systemImage: "square.and.arrow.up")
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundStyle(DeskTheme.inkPrimary)
                             .padding(.horizontal, 16)
@@ -1194,11 +1199,11 @@ public struct PageEditorView: View {
             }
             .padding(16)
             .background(DeskTheme.paperCanvas.ignoresSafeArea())
-            .navigationTitle("提取与校对文字")
+            .navigationTitle(L10n.tr("ocr_sheet_nav"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("关闭") {
+                    Button(L10n.tr("home_close")) {
                         commitOCREdit()
                         showOCRSheet = false
                     }
@@ -1281,7 +1286,7 @@ public struct PageEditorView: View {
             rawImage = store.loadImage(filename: updated.rawImageFilename)
             rebuildDeskewedOriginalAndThumbnails()
             refreshEnhancedOnly(triggerLaser: true)
-            showToast("已替换当前页并完成智能高清")
+            showToast(L10n.tr("editor_retake_toast"))
         }
     }
 

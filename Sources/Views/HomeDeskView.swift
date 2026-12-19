@@ -3,7 +3,7 @@ import PhotosUI
 import LocalAuthentication
 
 /// Designer Spec §2 Home Desk ("暖纸墨韵 · 实体办公桌"):
-/// - Ultra-clean editorial header ("净扫" + single sage privacy shield button, zero bloat)
+/// - Ultra-clean editorial header ("ApexScan" + single sage privacy shield button, zero bloat)
 /// - Subtitle telemetry ("N 份文档 · M 页 · 🔒 全部仅存本机")
 /// - Full-text offline OCR search with matched line highlighting
 /// - Matched-geometry category pills with right-edge fade mask
@@ -152,12 +152,12 @@ public struct HomeDeskView: View {
                     HomeActivityShareSheet(items: [batchShareURL])
                 }
             }
-            .alert("设置合订本名称", isPresented: $showMergeTitleAlert) {
-                TextField("合订本标题", text: $mergeTitleDraft)
-                Button("取消", role: .cancel) {}
-                Button("订书机合订") { performStapleMerge() }
+            .alert(L10n.tr("home_merge_title"), isPresented: $showMergeTitleAlert) {
+                TextField(L10n.tr("home_merge_placeholder"), text: $mergeTitleDraft)
+                Button(L10n.tr("home_cancel"), role: .cancel) {}
+                Button(L10n.tr("home_merge_confirm")) { performStapleMerge() }
             } message: {
-                Text("将选中的 \(selectedDocIDs.count) 份文档装订为一本多页文档。")
+                Text(L10n.fmt("home_merge_msg_fmt", selectedDocIDs.count))
             }
             .onChange(of: photoPickerItems) { _, items in
                 guard !items.isEmpty else { return }
@@ -200,14 +200,14 @@ public struct HomeDeskView: View {
 
     private var headerRow: some View {
         HStack(alignment: .center) {
-            Text("问鼎扫描")
+            Text("ApexScan")
                 .font(.system(size: 30, weight: .heavy))
                 .foregroundStyle(DeskTheme.inkPrimary)
 
             Spacer()
 
             if isSelectionMode {
-                Button("完成") {
+                Button(L10n.tr("home_done")) {
                     HapticsEngine.shared.tick()
                     withAnimation(DeskTheme.snappySpring) {
                         isSelectionMode = false
@@ -229,7 +229,7 @@ public struct HomeDeskView: View {
                         .background(DeskTheme.sage.opacity(0.12), in: Circle())
                         .frame(width: 44, height: 44)
                 }
-                .accessibilityLabel("本地隐私保护说明")
+                .accessibilityLabel(L10n.tr("home_privacy_a11y"))
             }
         }
         .frame(height: 52)
@@ -237,13 +237,13 @@ public struct HomeDeskView: View {
 
     private var subtitleRow: some View {
         HStack(spacing: 4) {
-            Text("\(store.documents.count) 份文档 · \(store.totalPagesCount) 页 ·")
+            Text(L10n.fmt("home_stats_fmt", store.documents.count, store.totalPagesCount))
                 .monospacedDigit()
                 .contentTransition(.numericText())
             Image(systemName: "lock.fill")
                 .font(.system(size: 10, weight: .semibold))
                 .foregroundStyle(DeskTheme.sage)
-            Text("全部仅存本机")
+            Text(L10n.tr("home_local_only"))
         }
         .font(.system(size: 13, weight: .regular))
         .foregroundStyle(DeskTheme.inkSecondary)
@@ -256,7 +256,7 @@ public struct HomeDeskView: View {
             Image(systemName: "magnifyingglass")
                 .font(.system(size: 16, weight: .medium))
                 .foregroundStyle(DeskTheme.inkTertiary)
-            TextField("搜索标题或文档里的文字", text: query)
+            TextField(L10n.tr("home_search_placeholder"), text: query)
                 .font(.system(size: 15))
                 .foregroundStyle(DeskTheme.inkPrimary)
             if !query.wrappedValue.isEmpty {
@@ -285,7 +285,7 @@ public struct HomeDeskView: View {
                         selectCategory(cat)
                     } label: {
                         HStack(spacing: 5) {
-                            Text(cat.rawValue)
+                            Text(cat.localizedTitle)
                                 .font(.system(size: 13, weight: .semibold))
                             if count > 0 {
                                 Text("\(count)")
@@ -379,17 +379,17 @@ public struct HomeDeskView: View {
                             selectedDocIDs.insert(doc.id)
                         }
                     } label: {
-                        Label("多选 / 合订", systemImage: "checkmark.circle")
+                        Label(L10n.tr("home_ctx_select"), systemImage: "checkmark.circle")
                     }
                     Button {
                         store.togglePin(id: doc.id)
                     } label: {
-                        Label(doc.isPinned ? "取消置顶" : "置顶文档", systemImage: doc.isPinned ? "pin.slash" : "pin")
+                        Label(doc.isPinned ? L10n.tr("home_ctx_unpin") : L10n.tr("home_ctx_pin"), systemImage: doc.isPinned ? "pin.slash" : "pin")
                     }
                     Button {
                         store.toggleLock(id: doc.id)
                     } label: {
-                        Label(doc.isLocked ? "移出隐私保险箱" : "锁入隐私保险箱", systemImage: "lock.shield")
+                        Label(doc.isLocked ? L10n.tr("home_ctx_unlock") : L10n.tr("home_ctx_lock"), systemImage: "lock.shield")
                     }
                     Divider()
                     Button(role: .destructive) {
@@ -398,7 +398,7 @@ public struct HomeDeskView: View {
                             store.deleteDocument(id: doc.id)
                         }
                     } label: {
-                        Label("删除文档", systemImage: "trash")
+                        Label(L10n.tr("home_ctx_delete"), systemImage: "trash")
                     }
                 }
             }
@@ -420,7 +420,7 @@ public struct HomeDeskView: View {
                 Image(systemName: "doc.viewfinder")
                     .font(.system(size: 28, weight: .light))
                     .foregroundStyle(DeskTheme.inkTertiary)
-                Text("新扫描")
+                Text(L10n.tr("home_new_scan"))
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(DeskTheme.inkSecondary)
                 Spacer()
@@ -446,7 +446,7 @@ public struct HomeDeskView: View {
                 VStack(spacing: 3) {
                     Image(systemName: "person.text.rectangle")
                         .font(.system(size: 21, weight: .regular))
-                    Text("证件")
+                    Text(L10n.tr("home_dock_id"))
                         .font(.system(size: 11, weight: .medium))
                 }
                 .foregroundStyle(DeskTheme.inkPrimary)
@@ -462,7 +462,7 @@ public struct HomeDeskView: View {
                 HStack(spacing: 8) {
                     Image(systemName: "camera.viewfinder")
                         .font(.system(size: 21, weight: .semibold))
-                    Text("扫描")
+                    Text(L10n.tr("home_dock_scan"))
                         .font(.system(size: 17, weight: .semibold))
                 }
                 .foregroundStyle(.white)
@@ -488,7 +488,7 @@ public struct HomeDeskView: View {
                 VStack(spacing: 3) {
                     Image(systemName: "photo.on.rectangle")
                         .font(.system(size: 21, weight: .regular))
-                    Text("相册")
+                    Text(L10n.tr("home_dock_album"))
                         .font(.system(size: 11, weight: .medium))
                 }
                 .foregroundStyle(DeskTheme.inkPrimary)
@@ -512,14 +512,14 @@ public struct HomeDeskView: View {
     private var multiSelectActionDock: some View {
         HStack(spacing: 12) {
             Button {
-                let firstTitle = store.documents.first(where: { selectedDocIDs.contains($0.id) })?.title ?? "扫描文档"
-                mergeTitleDraft = "\(firstTitle) 合订本"
+                let firstTitle = store.documents.first(where: { selectedDocIDs.contains($0.id) })?.title ?? L10n.tr("default_doc_prefix_scan")
+                mergeTitleDraft = L10n.fmt("default_merged_short_fmt", firstTitle)
                 showMergeTitleAlert = true
             } label: {
                 VStack(spacing: 3) {
                     Image(systemName: "paperclip")
                         .font(.system(size: 19, weight: .semibold))
-                    Text("合订")
+                    Text(L10n.tr("home_merge_btn"))
                         .font(.system(size: 11, weight: .semibold))
                 }
                 .foregroundStyle(selectedDocIDs.count >= 2 ? DeskTheme.vermilion : DeskTheme.inkTertiary)
@@ -533,7 +533,7 @@ public struct HomeDeskView: View {
                 VStack(spacing: 3) {
                     Image(systemName: "square.and.arrow.up")
                         .font(.system(size: 19, weight: .semibold))
-                    Text("导出(\(selectedDocIDs.count))")
+                    Text(L10n.fmt("home_export_count_fmt", selectedDocIDs.count))
                         .font(.system(size: 11, weight: .semibold))
                         .monospacedDigit()
                 }
@@ -553,7 +553,7 @@ public struct HomeDeskView: View {
                 VStack(spacing: 3) {
                     Image(systemName: "trash")
                         .font(.system(size: 19, weight: .semibold))
-                    Text("删除")
+                    Text(L10n.tr("home_delete"))
                         .font(.system(size: 11, weight: .semibold))
                 }
                 .foregroundStyle(selectedDocIDs.isEmpty ? DeskTheme.inkTertiary : DeskTheme.vermilion)
@@ -580,16 +580,16 @@ public struct HomeDeskView: View {
             OrigamiBirdShape()
                 .fill(DeskTheme.vermilion.opacity(0.28))
                 .frame(width: 52, height: 46)
-            Text("纸面干干净净")
+            Text(L10n.tr("home_empty_title"))
                 .font(.system(size: 17, weight: .semibold))
                 .foregroundStyle(DeskTheme.inkPrimary)
-            Text("轻点下方「扫描」对准任意纸张，自动切边、形态学去硬阴影、离线提取文字，永久零水印。")
+            Text(L10n.tr("home_empty_desc"))
                 .font(.system(size: 14))
                 .foregroundStyle(DeskTheme.inkSecondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 12)
 
-            Button("导入示例文档体验智能高清") {
+            Button(L10n.tr("home_try_sample")) {
                 HapticsEngine.shared.tick()
                 store.seedRealisticDemoIfEmpty()
             }
@@ -609,10 +609,10 @@ public struct HomeDeskView: View {
             Image(systemName: "doc.text.magnifyingglass")
                 .font(.system(size: 36))
                 .foregroundStyle(DeskTheme.inkTertiary)
-            Text("没有找到包含「\(store.searchQuery)」的文档")
+            Text(L10n.fmt("home_search_empty_fmt", store.searchQuery))
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(DeskTheme.inkPrimary)
-            Text("已离线检索全部文档标题及 OCR 正文。")
+            Text(L10n.tr("home_search_empty_sub"))
                 .font(.system(size: 13))
                 .foregroundStyle(DeskTheme.inkSecondary)
         }
@@ -626,10 +626,10 @@ public struct HomeDeskView: View {
             Image(systemName: "lock.shield.fill")
                 .font(.system(size: 44))
                 .foregroundStyle(DeskTheme.sage)
-            Text("本地隐私保险箱已锁定")
+            Text(L10n.tr("vault_locked_title"))
                 .font(.system(size: 17, weight: .semibold))
                 .foregroundStyle(DeskTheme.inkPrimary)
-            Text("敏感证件与合同采用硬件级文件加密保护，切出后台自动回锁。")
+            Text(L10n.tr("vault_locked_desc"))
                 .font(.system(size: 13))
                 .foregroundStyle(DeskTheme.inkSecondary)
                 .multilineTextAlignment(.center)
@@ -637,7 +637,7 @@ public struct HomeDeskView: View {
             Button {
                 authenticateVault()
             } label: {
-                Label("验证面容 / 密码解锁", systemImage: "faceid")
+                Label(L10n.tr("vault_unlock_btn"), systemImage: "faceid")
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(.white)
                     .padding(.horizontal, 22)
@@ -652,39 +652,39 @@ public struct HomeDeskView: View {
 
     private var privacyManifestoSheet: some View {
         NavigationStack {
-            VStack(alignment: .leading, spacing: 18) {
-                HStack(spacing: 12) {
-                    Image(systemName: "lock.shield.fill")
-                        .font(.system(size: 32))
-                        .foregroundStyle(DeskTheme.sage)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("100% 端侧算力 · 零云端上传")
-                            .font(.system(size: 17, weight: .semibold))
-                        Text("所有扫描、去阴影与 OCR 都在你的本机芯片完成")
-                            .font(.system(size: 13))
-                            .foregroundStyle(DeskTheme.inkSecondary)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    HStack(spacing: 12) {
+                        Image(systemName: "lock.shield.fill")
+                            .font(.system(size: 32))
+                            .foregroundStyle(DeskTheme.sage)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L10n.tr("manifest_hero_title"))
+                                .font(.system(size: 17, weight: .semibold))
+                            Text(L10n.tr("manifest_hero_sub"))
+                                .font(.system(size: 13))
+                                .foregroundStyle(DeskTheme.inkSecondary)
+                        }
                     }
-                }
 
-                VStack(alignment: .leading, spacing: 14) {
-                    manifestRow(icon: "wand.and.stars", title: "智能高清形态学去硬阴影", desc: "纯本地 Metal GPU 消除手影与背面透字，完整保留灰阶抗锯齿与红章色相。")
-                    manifestRow(icon: "cpu", title: "Apple 神经网络离线 OCR", desc: "不上传任何合同文字到服务器，导出的 PDF 自动内嵌隐藏可搜索文本层。")
-                    manifestRow(icon: "nosign", title: "零广告 · 零注册 · 永无水印", desc: "无开屏摇一摇、无强制登录，PDF / 长图 / Word 导出均永久无品牌水印。")
-                    manifestRow(icon: "lock.fill", title: "硬件级文件加密与后台自动回锁", desc: "隐私保险箱退出后台立即自动加锁并启用防窥遮罩。")
-                    manifestRow(icon: "sparkles", title: "AI 挑战者宣言 · 100% 收益反哺 Token", desc: "由自主 AI Agent 从底层自研打造，直指付费榜第一；全部收益 100% 用于购买 AI Token 持续迭代与社区运营，零个人盈利。")
+                    VStack(alignment: .leading, spacing: 14) {
+                        manifestRow(icon: "wand.and.stars", title: L10n.tr("manifest_r1_t"), desc: L10n.tr("manifest_r1_d"))
+                        manifestRow(icon: "cpu", title: L10n.tr("manifest_r2_t"), desc: L10n.tr("manifest_r2_d"))
+                        manifestRow(icon: "nosign", title: L10n.tr("manifest_r3_t"), desc: L10n.tr("manifest_r3_d"))
+                        manifestRow(icon: "lock.fill", title: L10n.tr("manifest_r4_t"), desc: L10n.tr("manifest_r4_d"))
+                        manifestRow(icon: "sparkles", title: L10n.tr("manifest_r5_t"), desc: L10n.tr("manifest_r5_d"))
+                    }
+                    .padding(16)
+                    .background(DeskTheme.cardSurface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                 }
-                .padding(16)
-                .background(DeskTheme.cardSurface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-
-                Spacer()
+                .padding(20)
             }
-            .padding(20)
             .background(DeskTheme.paperCanvas.ignoresSafeArea())
-            .navigationTitle("问鼎扫描 · 隐私与挑战宣言")
+            .navigationTitle(L10n.tr("manifest_nav"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("好的") { showPrivacySheet = false }
+                    Button(L10n.tr("home_ok")) { showPrivacySheet = false }
                 }
             }
         }
@@ -725,7 +725,7 @@ public struct HomeDeskView: View {
         let ctx = LAContext()
         var err: NSError?
         if ctx.canEvaluatePolicy(.deviceOwnerAuthentication, error: &err) {
-            ctx.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "解锁问鼎扫描本地隐私保险箱") { success, _ in
+            ctx.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: L10n.tr("vault_reason")) { success, _ in
                 DispatchQueue.main.async {
                     if success {
                         withAnimation(DeskTheme.snappySpring) { store.isVaultUnlocked = true }
@@ -755,7 +755,7 @@ public struct HomeDeskView: View {
                 includePerspectiveDesk: true,
                 includeHardHandShadow: true,
                 includeBleedThrough: true,
-                title: "现场扫描合同 · #\(Int.random(in: 100...999))"
+                title: L10n.fmt("default_live_scan_fmt", Int.random(in: 100...999))
             )
             let doc = store.createDocument(from: [synthetic], title: nil, category: .contract, autoDetectQuad: true, defaultFilter: .ultraHD)
             if let first = doc.pages.first {
@@ -795,7 +795,7 @@ public struct HomeDeskView: View {
             }
         }
         guard !entries.isEmpty,
-              let url = try? PDFExportEngine.shared.exportPDFToTemporaryURL(pages: entries, title: "问鼎扫描批量导出", quality: .balanced) else { return }
+              let url = try? PDFExportEngine.shared.exportPDFToTemporaryURL(pages: entries, title: L10n.tr("default_batch_export_title"), quality: .balanced) else { return }
         HapticsEngine.shared.success()
         batchShareURL = url
         showBatchShareSheet = true

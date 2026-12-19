@@ -14,11 +14,13 @@ public struct SignatureCanvasView: View {
     @State private var inkColor: Color = Color(red: 0.08, green: 0.09, blue: 0.12)
     @State private var lineWidth: CGFloat = 4.2
 
-    private let inkChoices: [(String, Color)] = [
-        ("墨黑", Color(red: 0.08, green: 0.09, blue: 0.12)),
-        ("靛蓝", Color(red: 0.10, green: 0.28, blue: 0.62)),
-        ("朱红", DeskTheme.vermilion)
-    ]
+    private var inkChoices: [(String, Color)] {
+        [
+            (L10n.tr("ink_black"), Color(red: 0.08, green: 0.09, blue: 0.12)),
+            (L10n.tr("ink_blue"), Color(red: 0.10, green: 0.28, blue: 0.62)),
+            (L10n.tr("ink_red"), DeskTheme.vermilion)
+        ]
+    }
 
     public init(onSelectSaved: @escaping (String) -> Void, onCreateNew: @escaping (UIImage) -> Void) {
         self.onSelectSaved = onSelectSaved
@@ -31,7 +33,7 @@ public struct SignatureCanvasView: View {
                 // Saved Signature Library Strip (1-tap reuse or long-press delete)
                 if !store.savedSignatures.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("历史签名库（轻点直接复用，长按删除）")
+                        Text(L10n.tr("sig_saved_hint"))
                             .font(.system(size: 12, weight: .medium))
                             .foregroundStyle(DeskTheme.inkSecondary)
 
@@ -60,7 +62,7 @@ public struct SignatureCanvasView: View {
                                                 HapticsEngine.shared.warning()
                                                 store.deleteSavedSignature(filename: filename)
                                             } label: {
-                                                Label("删除此签名", systemImage: "trash")
+                                                Label(L10n.tr("sig_delete"), systemImage: "trash")
                                             }
                                         }
                                     }
@@ -70,7 +72,7 @@ public struct SignatureCanvasView: View {
                     }
                 }
 
-                Text("手写新签名，放上纸面后可自由拖动、缩放与旋转")
+                Text(L10n.tr("sig_draw_hint"))
                     .font(.system(size: 13))
                     .foregroundStyle(DeskTheme.inkSecondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -95,7 +97,7 @@ public struct SignatureCanvasView: View {
                         .foregroundStyle(Color.gray.opacity(0.28))
 
                         if strokes.isEmpty && currentStroke.isEmpty {
-                            Text("在此手写签名")
+                            Text(L10n.tr("sig_canvas_placeholder"))
                                 .font(.system(size: 24, weight: .light, design: .serif))
                                 .foregroundStyle(Color.gray.opacity(0.35))
                         }
@@ -171,7 +173,7 @@ public struct SignatureCanvasView: View {
                         strokes.removeAll()
                         currentStroke.removeAll()
                     } label: {
-                        Label("重写", systemImage: "arrow.counterclockwise")
+                        Label(L10n.tr("sig_clear"), systemImage: "arrow.counterclockwise")
                             .font(.system(size: 13, weight: .medium))
                             .foregroundStyle(DeskTheme.inkSecondary)
                             .frame(minHeight: 44)
@@ -182,14 +184,14 @@ public struct SignatureCanvasView: View {
             }
             .padding(20)
             .background(DeskTheme.paperCanvas.ignoresSafeArea())
-            .navigationTitle("电子签名")
+            .navigationTitle(L10n.tr("sig_nav"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("取消") { dismiss() }
+                    Button(L10n.tr("home_cancel")) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("贴到纸面") {
+                    Button(L10n.tr("sig_place")) {
                         if let rendered = renderTransparentSignature() {
                             HapticsEngine.shared.tick()
                             onCreateNew(rendered)

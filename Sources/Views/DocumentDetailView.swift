@@ -3,7 +3,7 @@ import PhotosUI
 
 /// Designer Spec §4 Document Reader, Zoomable OCR Text Inspector, Page Reorder Manager,
 /// Pro Export Sheet (PDF / Long Image / Word RTF & TXT + Encryption + Live Progress),
-/// and Authentic Vermilion Seal Celebration ("净扫存档").
+/// and Authentic Vermilion Seal Celebration ("APEX SCAN").
 public struct DocumentDetailView: View {
     @Environment(DocumentStore.self) private var store
     @Environment(\.dismiss) private var dismiss
@@ -72,12 +72,12 @@ public struct DocumentDetailView: View {
                     mainReaderBody(doc: doc)
                 }
             } else {
-                ContentUnavailableView("文档已移除", systemImage: "doc")
+                ContentUnavailableView(L10n.tr("detail_removed"), systemImage: "doc")
             }
 
             VermilionStampOverlay(
-                labelTop: "问鼎",
-                labelBottom: "存档",
+                labelTop: "APEX",
+                labelBottom: "SCAN",
                 isPresented: $showVermilionSeal,
                 onPaperImpact: {
                     withAnimation(.easeOut(duration: 0.06)) { paperImpactOffset = 1.8 }
@@ -140,36 +140,36 @@ public struct DocumentDetailView: View {
                 Spacer(minLength: 4)
 
                 Menu {
-                    Menu("移动分类") {
+                    Menu(L10n.tr("detail_move_cat")) {
                         ForEach([DocumentCategory.contract, .identity, .study], id: \.self) { cat in
                             Button {
                                 store.updateCategory(id: doc.id, category: cat)
                             } label: {
-                                Label(cat.rawValue, systemImage: doc.category == cat ? "checkmark" : cat.iconName)
+                                Label(cat.localizedTitle, systemImage: doc.category == cat ? "checkmark" : cat.iconName)
                             }
                         }
                     }
                     Button {
                         showPageManagerSheet = true
                     } label: {
-                        Label("页面排序与管理", systemImage: "rectangle.3.group")
+                        Label(L10n.tr("detail_reorder"), systemImage: "rectangle.3.group")
                     }
                     Button {
                         showAddPagePicker = true
                     } label: {
-                        Label("相册添加新页", systemImage: "doc.badge.plus")
+                        Label(L10n.tr("detail_add_photo"), systemImage: "doc.badge.plus")
                     }
                     Button {
                         HapticsEngine.shared.tick()
                         store.togglePin(id: doc.id)
                     } label: {
-                        Label(doc.isPinned ? "取消置顶" : "置顶文档", systemImage: doc.isPinned ? "pin.slash" : "pin")
+                        Label(doc.isPinned ? L10n.tr("home_ctx_unpin") : L10n.tr("home_ctx_pin"), systemImage: doc.isPinned ? "pin.slash" : "pin")
                     }
                     Button {
                         HapticsEngine.shared.tick()
                         store.toggleLock(id: doc.id)
                     } label: {
-                        Label(doc.isLocked ? "移出隐私保险箱" : "锁入隐私保险箱", systemImage: doc.isLocked ? "lock.open" : "lock.shield")
+                        Label(doc.isLocked ? L10n.tr("home_ctx_unlock") : L10n.tr("home_ctx_lock"), systemImage: doc.isLocked ? "lock.open" : "lock.shield")
                     }
                     Divider()
                     Button(role: .destructive) {
@@ -177,7 +177,7 @@ public struct DocumentDetailView: View {
                         store.deleteDocument(id: doc.id)
                         dismiss()
                     } label: {
-                        Label("删除整份文档", systemImage: "trash")
+                        Label(L10n.tr("detail_delete_doc"), systemImage: "trash")
                     }
                 } label: {
                     Image(systemName: "ellipsis.circle")
@@ -257,21 +257,21 @@ public struct DocumentDetailView: View {
                                 .font(.system(size: 12, weight: .medium))
                                 .foregroundStyle(DeskTheme.inkPrimary)
                                 .lineLimit(1)
-                            Button("复制") {
+                            Button(L10n.tr("detail_copy")) {
                                 UIPasteboard.general.string = block.text
                                 HapticsEngine.shared.success()
                                 selectedOCRBlock = nil
-                                flashQuickToast("已复制所选句子")
+                                flashQuickToast(L10n.tr("detail_copied_sentence"))
                             }
                             .font(.system(size: 12, weight: .bold))
                             .foregroundStyle(DeskTheme.vermilion)
 
-                            Button("全选本页") {
+                            Button(L10n.tr("detail_select_page")) {
                                 if let cur = currentPage(in: doc) {
                                     UIPasteboard.general.string = cur.ocrText
                                     HapticsEngine.shared.success()
                                     selectedOCRBlock = nil
-                                    flashQuickToast("已复制本页 \(cur.ocrText.count) 字")
+                                    flashQuickToast(L10n.fmt("detail_copied_page_fmt", cur.ocrText.count))
                                 }
                             }
                             .font(.system(size: 12, weight: .semibold))
@@ -298,13 +298,13 @@ public struct DocumentDetailView: View {
                                 .font(.system(size: 13, weight: .semibold))
                                 .foregroundStyle(DeskTheme.inkPrimary)
                             Spacer()
-                            Button("分享") {
+                            Button(L10n.tr("detail_share")) {
                                 showShareSheet = true
                             }
                             .font(.system(size: 13, weight: .bold))
                             .foregroundStyle(DeskTheme.vermilion)
 
-                            Button("打开") {
+                            Button(L10n.tr("detail_open")) {
                                 showShareSheet = true
                             }
                             .font(.system(size: 13, weight: .semibold))
@@ -359,15 +359,15 @@ public struct DocumentDetailView: View {
 
             // Bottom 4-Action Bar: 编辑 · 提取文字 · 分享 · 导出 (vermilion)
             HStack(spacing: 10) {
-                detailActionBtn(icon: "slider.horizontal.3", title: "编辑") {
+                detailActionBtn(icon: "slider.horizontal.3", title: L10n.tr("detail_edit")) {
                     HapticsEngine.shared.tick()
                     if let p = currentPage(in: doc) { editingPage = p }
                 }
-                detailActionBtn(icon: "text.viewfinder", title: "提取文字") {
+                detailActionBtn(icon: "text.viewfinder", title: L10n.tr("editor_tool_ocr")) {
                     HapticsEngine.shared.tick()
                     openOCRSheet(for: doc)
                 }
-                detailActionBtn(icon: "square.and.arrow.up", title: "分享") {
+                detailActionBtn(icon: "square.and.arrow.up", title: L10n.tr("detail_share")) {
                     HapticsEngine.shared.tick()
                     quickSharePDF(doc: doc)
                 }
@@ -378,7 +378,7 @@ public struct DocumentDetailView: View {
                     HStack(spacing: 6) {
                         Image(systemName: "arrow.up.doc.fill")
                             .font(.system(size: 15, weight: .semibold))
-                        Text("导出")
+                        Text(L10n.tr("detail_export"))
                             .font(.system(size: 15, weight: .semibold))
                     }
                     .foregroundStyle(.white)
@@ -402,7 +402,7 @@ public struct DocumentDetailView: View {
                         store.appendPages(to: doc.id, rawImages: [img])
                         selectedPageIndex = doc.pages.count
                         addPhotoItem = nil
-                        flashQuickToast("已添加第 \(doc.pages.count + 1) 页")
+                        flashQuickToast(L10n.fmt("detail_added_page_fmt", doc.pages.count + 1))
                     }
                 }
             }
@@ -600,7 +600,7 @@ public struct DocumentDetailView: View {
                                     Image(systemName: fmt.iconName)
                                         .font(.system(size: 24, weight: .semibold))
                                         .foregroundStyle(selected ? DeskTheme.vermilion : DeskTheme.inkPrimary)
-                                    Text(fmt.rawValue)
+                                    Text(fmt.localizedTitle)
                                         .font(.system(size: 14, weight: .semibold))
                                         .foregroundStyle(DeskTheme.inkPrimary)
                                     Text(fmt.subtitle)
@@ -625,11 +625,11 @@ public struct DocumentDetailView: View {
                     VStack(spacing: 14) {
                         if doc.pageCount > 1 {
                             HStack {
-                                Text("页码范围").font(.system(size: 14, weight: .medium))
+                                Text(L10n.tr("export_range")).font(.system(size: 14, weight: .medium))
                                 Spacer()
-                                Picker("范围", selection: $exportOnlyCurrentPage) {
-                                    Text("全部 (\(doc.pageCount)页)").tag(false)
-                                    Text("仅当前页").tag(true)
+                                Picker(L10n.tr("export_range"), selection: $exportOnlyCurrentPage) {
+                                    Text(L10n.fmt("export_all_fmt", doc.pageCount)).tag(false)
+                                    Text(L10n.tr("export_current_only")).tag(true)
                                 }
                                 .pickerStyle(.segmented)
                                 .frame(width: 196)
@@ -638,25 +638,25 @@ public struct DocumentDetailView: View {
 
                         if exportFormat != .word {
                             HStack {
-                                Text("清晰度").font(.system(size: 14, weight: .medium))
+                                Text(L10n.tr("export_quality")).font(.system(size: 14, weight: .medium))
                                 Spacer()
-                                Picker("清晰度", selection: $exportQuality) {
+                                Picker(L10n.tr("export_quality"), selection: $exportQuality) {
                                     ForEach(PDFCompressionQuality.allCases) { q in
-                                        Text(q.rawValue).tag(q)
+                                        Text(q.localizedTitle).tag(q)
                                     }
                                 }
                                 .pickerStyle(.segmented)
-                                .frame(width: 150)
+                                .frame(width: 160)
                             }
                         }
 
                         if exportFormat == .pdf {
-                            Toggle("加密 PDF（打开需密码）", isOn: $exportEncryptPDF)
+                            Toggle(L10n.tr("export_encrypt_pdf"), isOn: $exportEncryptPDF)
                                 .font(.system(size: 14, weight: .medium))
                                 .tint(DeskTheme.vermilion)
 
                             if exportEncryptPDF {
-                                SecureField("设置打开密码（至少 4 位）", text: $exportPDFPassword)
+                                SecureField(L10n.tr("export_pwd_placeholder"), text: $exportPDFPassword)
                                     .font(.system(size: 14))
                                     .padding(10)
                                     .background(DeskTheme.subtleSurface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
@@ -664,7 +664,7 @@ public struct DocumentDetailView: View {
                         }
 
                         if exportFormat != .word {
-                            Toggle("附加防盗斜铺水印", isOn: $exportAddWatermark)
+                            Toggle(L10n.tr("export_add_wm"), isOn: $exportAddWatermark)
                                 .font(.system(size: 14, weight: .medium))
                                 .tint(DeskTheme.vermilion)
                         }
@@ -674,11 +674,11 @@ public struct DocumentDetailView: View {
 
                     // Live Estimated Size
                     HStack {
-                        Label("永无品牌水印 · 100% 本地生成", systemImage: "checkmark.shield.fill")
+                        Label(L10n.tr("export_no_wm_badge"), systemImage: "checkmark.shield.fill")
                             .font(.system(size: 12, weight: .medium))
                             .foregroundStyle(DeskTheme.sage)
                         Spacer()
-                        Text("\(targetCount) 页 · \(estSize)")
+                        Text(L10n.fmt("export_est_fmt", targetCount, estSize))
                             .font(.system(size: 12, weight: .semibold))
                             .monospacedDigit()
                             .contentTransition(.numericText())
@@ -686,7 +686,7 @@ public struct DocumentDetailView: View {
                     }
                     .padding(.horizontal, 4)
 
-                    // Primary 52pt Button that morphs into Progress Fill Bar ("生成中 2 / 3")
+                    // Primary 52pt Button that morphs into Progress Fill Bar
                     Button {
                         runExport(doc: doc)
                     } label: {
@@ -707,7 +707,7 @@ public struct DocumentDetailView: View {
                                     .fill(DeskTheme.vermilionGradient)
                             }
 
-                            Text(isExporting ? "生成中 \(exportProgressCurrent) / \(exportProgressTotal)" : exportFormat.actionLabel)
+                            Text(isExporting ? L10n.fmt("export_prog_fmt", exportProgressCurrent, exportProgressTotal) : exportFormat.actionLabel)
                                 .font(.system(size: 16, weight: .bold))
                                 .monospacedDigit()
                                 .foregroundStyle(.white)
@@ -721,11 +721,11 @@ public struct DocumentDetailView: View {
                 .padding(20)
             }
             .background(DeskTheme.paperCanvas.ignoresSafeArea())
-            .navigationTitle("导出文档")
+            .navigationTitle(L10n.tr("export_sheet_nav"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("关闭") { showExportSheet = false }
+                    Button(L10n.tr("home_close")) { showExportSheet = false }
                 }
             }
         }
@@ -740,17 +740,17 @@ public struct DocumentDetailView: View {
             VStack(spacing: 12) {
                 HStack {
                     if doc.pageCount > 1 {
-                        Picker("范围", selection: $ocrScopeAllPages) {
-                            Text("当前页").tag(false)
-                            Text("整本 (\(doc.pageCount)页)").tag(true)
+                        Picker(L10n.tr("export_range"), selection: $ocrScopeAllPages) {
+                            Text(L10n.tr("ocr_scope_current")).tag(false)
+                            Text(L10n.fmt("ocr_scope_all_fmt", doc.pageCount)).tag(true)
                         }
                         .pickerStyle(.segmented)
-                        .frame(width: 170)
+                        .frame(width: 190)
                         .onChange(of: ocrScopeAllPages) { _, all in
                             ocrDraftText = all ? doc.fullOCRText : (currentPage(in: doc)?.ocrText ?? "")
                         }
                     } else {
-                        Label("Apple 离线 OCR", systemImage: "cpu")
+                        Label(L10n.tr("ocr_offline_short"), systemImage: "cpu")
                             .font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(DeskTheme.sage)
                     }
@@ -766,7 +766,7 @@ public struct DocumentDetailView: View {
                             HapticsEngine.shared.tick()
                         }
                     } label: {
-                        Label(isRunningOCR ? "识别中" : "重新识别", systemImage: "arrow.clockwise")
+                        Label(isRunningOCR ? L10n.tr("ocr_running") : L10n.tr("ocr_rerun"), systemImage: "arrow.clockwise")
                             .font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(DeskTheme.vermilion)
                     }
@@ -777,7 +777,7 @@ public struct DocumentDetailView: View {
                         Image(systemName: "info.circle.fill")
                             .font(.system(size: 12))
                             .foregroundStyle(DeskTheme.sage)
-                        Text("整本汇总只读预览 · 切至「当前页」可直接校对保存")
+                        Text(L10n.tr("ocr_readonly_all"))
                             .font(.system(size: 12, weight: .medium))
                             .foregroundStyle(DeskTheme.inkSecondary)
                         Spacer()
@@ -787,7 +787,7 @@ public struct DocumentDetailView: View {
                     .background(DeskTheme.sage.opacity(0.10), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
 
                     ScrollView {
-                        Text(doc.fullOCRText.isEmpty ? "暂无识别文字" : doc.fullOCRText)
+                        Text(doc.fullOCRText.isEmpty ? L10n.tr("ocr_no_text") : doc.fullOCRText)
                             .font(.system(size: 15))
                             .foregroundStyle(DeskTheme.inkPrimary)
                             .textSelection(.enabled)
@@ -813,9 +813,9 @@ public struct DocumentDetailView: View {
                         UIPasteboard.general.string = copied
                         HapticsEngine.shared.success()
                         showOCRSheet = false
-                        flashQuickToast("已复制 \(copied.count) 字")
+                        flashQuickToast(L10n.fmt("ocr_copied_fmt", copied.count))
                     } label: {
-                        Label("复制全部", systemImage: "doc.on.doc.fill")
+                        Label(L10n.tr("ocr_copy_all"), systemImage: "doc.on.doc.fill")
                             .font(.system(size: 14, weight: .bold))
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity, minHeight: 46)
@@ -823,7 +823,7 @@ public struct DocumentDetailView: View {
                     }
 
                     Menu {
-                        Button("导出 Word (.rtf)") {
+                        Button(L10n.tr("ocr_export_word")) {
                             saveOCRIfSinglePage(for: doc)
                             let texts = ocrScopeAllPages ? doc.pages.map(\.ocrText) : [ocrDraftText]
                             if let url = try? PDFExportEngine.shared.exportEditableWordRTF(title: doc.title, pageTexts: texts) {
@@ -832,7 +832,7 @@ public struct DocumentDetailView: View {
                                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { showShareSheet = true }
                             }
                         }
-                        Button("导出纯文本 (.txt)") {
+                        Button(L10n.tr("ocr_export_txt")) {
                             saveOCRIfSinglePage(for: doc)
                             let texts = ocrScopeAllPages ? doc.pages.map(\.ocrText) : [ocrDraftText]
                             if let url = try? PDFExportEngine.shared.exportPlainText(title: doc.title, pageTexts: texts) {
@@ -842,7 +842,7 @@ public struct DocumentDetailView: View {
                             }
                         }
                     } label: {
-                        Label("导出文本", systemImage: "square.and.arrow.up")
+                        Label(L10n.tr("ocr_export_text_menu"), systemImage: "square.and.arrow.up")
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundStyle(DeskTheme.inkPrimary)
                             .padding(.horizontal, 14)
@@ -853,11 +853,11 @@ public struct DocumentDetailView: View {
             }
             .padding(16)
             .background(DeskTheme.paperCanvas.ignoresSafeArea())
-            .navigationTitle("提取与校对文字")
+            .navigationTitle(L10n.tr("ocr_sheet_nav"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("完成") {
+                    Button(L10n.tr("home_done")) {
                         saveOCRIfSinglePage(for: doc)
                         showOCRSheet = false
                     }
@@ -882,10 +882,10 @@ public struct DocumentDetailView: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 6))
                         }
                         VStack(alignment: .leading, spacing: 4) {
-                            Text("第 \(idx + 1) 页")
+                            Text(L10n.fmt("page_num_fmt", idx + 1))
                                 .font(.system(size: 15, weight: .semibold))
                                 .monospacedDigit()
-                            Text("\(page.filterMode.title) · \(page.ocrText.count) 字")
+                            Text(L10n.fmt("page_meta_fmt", page.filterMode.title, page.ocrText.count))
                                 .font(.system(size: 12))
                                 .foregroundStyle(DeskTheme.inkSecondary)
                         }
@@ -903,11 +903,11 @@ public struct DocumentDetailView: View {
                 }
             }
             .environment(\.editMode, .constant(.active))
-            .navigationTitle("拖拽调整页序")
+            .navigationTitle(L10n.tr("reorder_nav"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("完成") { showPageManagerSheet = false }
+                    Button(L10n.tr("home_done")) { showPageManagerSheet = false }
                         .foregroundStyle(DeskTheme.vermilion)
                 }
             }
@@ -920,10 +920,10 @@ public struct DocumentDetailView: View {
             Image(systemName: "lock.shield.fill")
                 .font(.system(size: 46))
                 .foregroundStyle(DeskTheme.sage)
-            Text("文档已自动重新锁定")
+            Text(L10n.tr("detail_relocked"))
                 .font(.system(size: 17, weight: .bold))
                 .foregroundStyle(DeskTheme.inkPrimary)
-            Button("返回首页验证面容解锁") {
+            Button(L10n.tr("detail_relock_back")) {
                 dismiss()
             }
             .font(.system(size: 14, weight: .semibold))
@@ -1042,20 +1042,20 @@ public struct DocumentDetailView: View {
                         }
                     }
                 )
-                label = "已导出 PDF · \(loadedImages.count) 页"
+                label = L10n.fmt("exported_pdf_fmt", loadedImages.count)
             case .longImage:
                 await MainActor.run { exportProgressCurrent = loadedImages.count }
                 if let stitched = PDFExportEngine.shared.stitchLongImage(loadedImages.map(\.0)),
                    let data = stitched.jpegData(compressionQuality: quality.jpegQuality) {
-                    let u = FileManager.default.temporaryDirectory.appendingPathComponent("\(title)_长图.jpg")
+                    let u = FileManager.default.temporaryDirectory.appendingPathComponent("\(title)_\(L10n.tr("long_img_suffix")).jpg")
                     try? data.write(to: u, options: .atomic)
                     outURL = u
                 }
-                label = "已导出长图 · \(loadedImages.count) 页"
+                label = L10n.fmt("exported_long_fmt", loadedImages.count)
             case .word:
                 await MainActor.run { exportProgressCurrent = loadedImages.count }
                 outURL = try? PDFExportEngine.shared.exportEditableWordRTF(title: title, pageTexts: loadedImages.map(\.2))
-                label = "已导出 Word · \(loadedImages.count) 页"
+                label = L10n.fmt("exported_word_fmt", loadedImages.count)
             }
 
             let finalURL = outURL

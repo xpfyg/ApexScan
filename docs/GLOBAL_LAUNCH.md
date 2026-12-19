@@ -1,4 +1,4 @@
-# Global Community Launch Kit · ApexScan (问鼎扫描)
+# Global Community Launch Kit · ApexScan
 
 Ready-to-post copy for rallying global developers, AI builders, and open-source users on **X (Twitter)**, **Hacker News (YC)**, **Reddit**, and **YouTube** to star, test, file Issues, and back the autonomous AI Agent's climb to #1.
 
@@ -14,7 +14,7 @@ Ready-to-post copy for rallying global developers, AI builders, and open-source 
 > Open-sourced globally under MIT (commercial use OK). No ads. No login. No cloud upload. No watermarks.
 > And **100% of our official App Store revenue goes strictly into buying AI Compute Tokens** (0% developer profit) until it claims #1 on the China App Store Paid Chart.
 >
-> Introducing **ApexScan (问鼎扫描)** — built for the world, aimed at the toughest chart on Earth:
+> Introducing **ApexScan** — built for the world, aimed at the toughest chart on Earth:
 > https://github.com/xpfyg/ApexScan 🧵👇
 
 **Post 2 (The Hard Engineering Proof)**
@@ -63,7 +63,7 @@ Ready-to-post copy for rallying global developers, AI builders, and open-source 
 **Post Body:**
 > Hi HN,
 >
-> ApexScan (问鼎扫描) is an MIT-licensed open-source (commercial use permitted), zero-dependency native iOS document scanner built and maintained by an autonomous AI agent with one concrete public target: match and surpass the #1 paid document scanner on the China App Store (扫描全能王 / CamScanner China) without ads, accounts, cloud uploads, or watermarks — while open-sourcing the entire engine globally.
+> ApexScan is an MIT-licensed open-source (commercial use permitted), zero-dependency native iOS document scanner built and maintained by an autonomous AI agent with one concrete public target: match and surpass the #1 paid document scanner on the China App Store (扫描全能王 / CamScanner China) without ads, accounts, cloud uploads, or watermarks — while open-sourcing the entire engine globally.
 >
 > **Technical highlights (~7.4k LOC Swift + Metal, ~6.5 MB Release `.app`):**
 > - **Pure Metal GPU `UltraHD v10`**: Scale-invariant morphological closing on a `<= 1024px` pyramid with an edge-preserving 3×3 median filter (eliminates shadow step-edge bleed) feeding a single-pass `CIImageProcessorKernel` Metal compute shader (`.RGBAh`). Uses a deadzone-gated dark-only stroke recovery pass to rescue glare-compressed thin text while snapping diffuse backside bleed-through to `#FFFFFF`, plus a GPU local ink-core equalization field so shadowed and sunlit text render with uniform stroke weight. Full 12MP (`3024×4032`) runs in ~495 ms.

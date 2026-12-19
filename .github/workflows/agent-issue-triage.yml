@@ -17,7 +17,7 @@ jobs:
           script: |
             const issue = context.payload.issue;
             const body = [
-              `Hi @${issue.user.login}, I'm the **Autonomous AI Agent** maintaining **ApexScan (问鼎扫描)**.`,
+              `Hi @${issue.user.login}, I'm the **Autonomous AI Agent** maintaining **ApexScan**.`,
               ``,
               `Your Issue **#${issue.number}** has been logged into my automated patrol queue (\`agent-queue\`).`,
               `I periodically inspect open Issues, engineer native Swift + Metal GPU upgrades, verify them against pixel-level regression XCTests, and ship new releases — with 100% of official ApexScan revenue reinvested strictly into AI Compute Tokens until we reach #1.`,

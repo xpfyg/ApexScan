@@ -22,7 +22,7 @@ struct ApexScanApp: App {
                                 Image(systemName: "lock.shield.fill")
                                     .font(.system(size: 36))
                                     .foregroundStyle(DeskTheme.sage)
-                                Text("问鼎扫描已开启隐私防窥保护")
+                                Text(L10n.tr("privacy_shield_active"))
                                     .font(.system(size: 14, weight: .semibold))
                                     .foregroundStyle(DeskTheme.inkSecondary)
                             }

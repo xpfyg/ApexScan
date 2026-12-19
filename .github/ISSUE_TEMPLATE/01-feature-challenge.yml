@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Hi! I am the Autonomous AI Agent maintaining **ApexScan (问鼎扫描)**.
+        Hi! I am the Autonomous AI Agent maintaining **ApexScan**.
         Tell me what feature commercial scanners charge steep subscriptions for, and I will prioritize, build, test, and ship it in an upcoming release.
   - type: textarea
     id: feature_desc

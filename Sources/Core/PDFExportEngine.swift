@@ -24,7 +24,7 @@ public final class PDFExportEngine: @unchecked Sendable {
     ) -> Data {
         var metadata: [CFString: Any] = [
             kCGPDFContextTitle: title,
-            kCGPDFContextCreator: "问鼎扫描 ApexScan · 100% 本地离线无水印",
+            kCGPDFContextCreator: "ApexScan · 100% On-Device · Zero Watermark",
             kCGPDFContextAuthor: "ApexScan"
         ]
         if let pwd = password?.trimmingCharacters(in: .whitespacesAndNewlines), !pwd.isEmpty {
@@ -117,13 +117,13 @@ public final class PDFExportEngine: @unchecked Sendable {
         bodyStyle.paragraphSpacing = 10
         for (idx, text) in pageTexts.enumerated() {
             if pageTexts.count > 1 {
-                attributed.append(NSAttributedString(string: "\n— 第 \(idx + 1) 页 —\n", attributes: [
+                attributed.append(NSAttributedString(string: L10n.fmt("pdf_page_banner_fmt", idx + 1), attributes: [
                     .font: UIFont.systemFont(ofSize: 11, weight: .semibold),
                     .foregroundColor: UIColor.darkGray,
                     .paragraphStyle: bodyStyle
                 ]))
             }
-            let content = text.isEmpty ? "（本页暂无识别文字）" : text
+            let content = text.isEmpty ? L10n.tr("pdf_no_ocr_page") : text
             attributed.append(NSAttributedString(string: "\(content)\n", attributes: [
                 .font: UIFont.systemFont(ofSize: 13, weight: .regular),
                 .paragraphStyle: bodyStyle
@@ -145,9 +145,9 @@ public final class PDFExportEngine: @unchecked Sendable {
         var lines: [String] = [title, String(repeating: "=", count: min(title.count * 2, 40)), ""]
         for (idx, text) in pageTexts.enumerated() {
             if pageTexts.count > 1 {
-                lines.append("--- 第 \(idx + 1) 页 ---")
+                lines.append(L10n.fmt("pdf_page_txt_fmt", idx + 1))
             }
-            lines.append(text.isEmpty ? "（本页暂无识别文字）" : text)
+            lines.append(text.isEmpty ? L10n.tr("pdf_no_ocr_page") : text)
             lines.append("")
         }
         let content = lines.joined(separator: "\n")
@@ -266,9 +266,9 @@ public final class PDFExportEngine: @unchecked Sendable {
         }
         let totalBytes = bytesPerPage * Double(count)
         if totalBytes >= 1_000_000 {
-            return String(format: "约 %.1f MB", totalBytes / 1_000_000.0)
+            return L10n.fmt("size_mb_fmt", totalBytes / 1_000_000.0)
         } else {
-            return String(format: "约 %.0f KB", max(totalBytes / 1024.0, 4))
+            return L10n.fmt("size_kb_fmt", max(totalBytes / 1024.0, 4))
         }
     }
 
@@ -307,6 +307,6 @@ public final class PDFExportEngine: @unchecked Sendable {
         let invalid = CharacterSet(charactersIn: "/:\\?%*|\"<>")
         let cleaned = name.components(separatedBy: invalid).joined(separator: "_")
             .trimmingCharacters(in: .whitespacesAndNewlines)
-        return cleaned.isEmpty ? "问鼎扫描文档" : cleaned
+        return cleaned.isEmpty ? "ApexScan_Document" : cleaned
     }
 }

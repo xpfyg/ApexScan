@@ -87,14 +87,14 @@ public enum ScanFilterMode: String, Codable, CaseIterable, Identifiable, Sendabl
 
     public var title: String {
         switch self {
-        case .original: return "原图"
-        case .ultraHD: return "智能高清"
-        case .retypeset: return "智能重版"
-        case .magicClean: return "去阴影"
-        case .examClean: return "去除手写"
-        case .brighten: return "增亮"
-        case .crispBW: return "黑白"
-        case .inkSaver: return "省墨"
+        case .original: return L10n.tr("filter_original")
+        case .ultraHD: return L10n.tr("filter_ultrahd")
+        case .retypeset: return L10n.tr("filter_retypeset")
+        case .magicClean: return L10n.tr("filter_shadow")
+        case .examClean: return L10n.tr("filter_eraser")
+        case .brighten: return L10n.tr("filter_brighten")
+        case .crispBW: return L10n.tr("filter_bw")
+        case .inkSaver: return L10n.tr("filter_inksaver")
         }
     }
 
@@ -118,7 +118,7 @@ public enum ScanFilterMode: String, Codable, CaseIterable, Identifiable, Sendabl
 
 public struct WatermarkConfig: Codable, Equatable, Hashable, Sendable {
     public var isEnabled: Bool = false
-    public var text: String = "仅供办理本次业务使用 · 他用无效"
+    public var text: String = L10n.tr("wm_default")
     public var opacity: Double = 0.22
     public var angleDegrees: Double = -30
     public var density: Double = 1.0
@@ -126,7 +126,7 @@ public struct WatermarkConfig: Codable, Equatable, Hashable, Sendable {
 
     public init(
         isEnabled: Bool = false,
-        text: String = "仅供办理本次业务使用 · 他用无效",
+        text: String = L10n.tr("wm_default"),
         opacity: Double = 0.22,
         angleDegrees: Double = -30,
         density: Double = 1.0,
@@ -216,6 +216,16 @@ public enum DocumentCategory: String, Codable, CaseIterable, Identifiable, Senda
     case vault = "隐私保险箱"
 
     public var id: String { rawValue }
+
+    public var localizedTitle: String {
+        switch self {
+        case .all: return L10n.tr("cat_all")
+        case .contract: return L10n.tr("cat_contract")
+        case .identity: return L10n.tr("cat_idcard")
+        case .study: return L10n.tr("cat_notes")
+        case .vault: return L10n.tr("cat_vault")
+        }
+    }
 
     public var iconName: String {
         switch self {
@@ -380,11 +390,19 @@ public enum ExportFormat: String, CaseIterable, Identifiable, Sendable {
 
     public var id: String { rawValue }
 
+    public var localizedTitle: String {
+        switch self {
+        case .pdf: return L10n.tr("export_pdf")
+        case .longImage: return L10n.tr("export_long_image")
+        case .word: return L10n.tr("export_word")
+        }
+    }
+
     public var subtitle: String {
         switch self {
-        case .pdf: return "可搜索文字"
-        case .longImage: return "适合发微信"
-        case .word: return "可编辑"
+        case .pdf: return L10n.tr("export_pdf_sub")
+        case .longImage: return L10n.tr("export_long_sub")
+        case .word: return L10n.tr("export_word_sub")
         }
     }
 
@@ -398,9 +416,9 @@ public enum ExportFormat: String, CaseIterable, Identifiable, Sendable {
 
     public var actionLabel: String {
         switch self {
-        case .pdf: return "导出 PDF"
-        case .longImage: return "导出长图"
-        case .word: return "导出 Word"
+        case .pdf: return L10n.tr("export_btn_pdf")
+        case .longImage: return L10n.tr("export_btn_long")
+        case .word: return L10n.tr("export_btn_word")
         }
     }
 }
@@ -410,6 +428,13 @@ public enum PDFCompressionQuality: String, CaseIterable, Identifiable, Sendable 
     case crisp = "高清"
 
     public var id: String { rawValue }
+
+    public var localizedTitle: String {
+        switch self {
+        case .balanced: return L10n.tr("quality_standard")
+        case .crisp: return L10n.tr("quality_hd")
+        }
+    }
 
     public var jpegQuality: CGFloat {
         switch self {

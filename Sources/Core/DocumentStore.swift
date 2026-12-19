@@ -212,7 +212,9 @@ public final class DocumentStore {
 
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd HH:mm"
-        let prefix = category == .identity ? "证件" : (category == .study ? "笔记" : "扫描")
+        let prefix = category == .identity
+            ? L10n.tr("default_doc_prefix_id")
+            : (category == .study ? L10n.tr("default_doc_prefix_note") : L10n.tr("default_doc_prefix_scan"))
         let docTitle = title ?? "\(prefix) \(formatter.string(from: Date()))"
 
         let doc = ScanDocument(
@@ -418,7 +420,7 @@ public final class DocumentStore {
         if let custom = mergedTitle?.trimmingCharacters(in: .whitespacesAndNewlines), !custom.isEmpty {
             title = String(custom.prefix(40))
         } else {
-            title = "\(targets[0].title) 等\(targets.count)份合订本"
+            title = L10n.fmt("default_merged_fmt", targets[0].title, targets.count)
         }
         let merged = ScanDocument(
             title: title,
@@ -453,21 +455,39 @@ public final class DocumentStore {
     /// Optional sample seeding (ONLY invoked explicitly by user tap or `--seed-demo` QA flag — never pollutes cold launch).
     public func seedRealisticDemoIfEmpty() {
         guard documents.isEmpty else { return }
+        let isChinese = Locale.preferredLanguages.first?.hasPrefix("zh") == true
+        let demoTitle = L10n.tr("demo_doc_title")
         let contractRaw = ScanImageEngine.shared.generateRealisticSampleScan(
             includePerspectiveDesk: true,
             includeHardHandShadow: true,
             includeBleedThrough: true,
-            title: "静安工作室租赁与保密协议"
+            title: isChinese ? "静安工作室租赁与保密协议" : "ApexScan Studio Lease & NDA",
+            bodyLines: isChinese ? nil : [
+                "Agreement No.: AS-2026-08819",
+                "Lessor: ClearInk Architecture Studio",
+                "Lessee: Alex Chen",
+                "",
+                "Article 1. Definitions & Scope",
+                "1.1 Deliverable: Custom native Metal GPU document restoration engine.",
+                "1.2 Spec Sheet: Full offline UltraHD v10 shadow removal with razor-sharp ink.",
+                "",
+                "Article 2. Privacy & Zero-Cloud Guarantee",
+                "Monthly Retainer: USD 2,800 — zero hidden fees or recurring bloat.",
+                "All scanned archives stay 100% encrypted on-device with zero cloud uploads.",
+                "",
+                "ApexScan Verification Reference: ZERO-ADS-100X-LOCAL",
+                "Date Signed: December 19, 2026"
+            ]
         )
         let receiptRaw = ScanImageEngine.shared.generateRealisticSampleScan(
             includePerspectiveDesk: true,
             includeHardHandShadow: true,
             includeBleedThrough: false,
-            title: "2026 年度研发设备报销清单",
-            bodyLines: [
+            title: isChinese ? "2026 年度研发设备报销清单" : "2026 Hardware Expense Summary",
+            bodyLines: isChinese ? [
                 "报销单号：EXP-2026-1219",
                 "提交人：林清墨",
-                "项目：ApexScan 问鼎扫描引擎",
+                "项目：ApexScan Metal 扫描引擎",
                 "",
                 "1. Mac Studio M4 Max 测试主机        ¥ 18,999.00",
                 "2. iPhone 16 真机光学测试机          ¥  6,999.00",
@@ -475,14 +495,25 @@ public final class DocumentStore {
                 "",
                 "合计金额：人民币 27,278.00 元整",
                 "审批状态：财务已复核 · 本地零云端留存"
+            ] : [
+                "Voucher ID: EXP-2026-1219",
+                "Submitted By: Alex Chen",
+                "Project: ApexScan Metal GPU Engine",
+                "",
+                "1. Mac Studio M4 Max Dev Station       $ 2,699.00",
+                "2. iPhone 16 Optical Benchmark Unit    $   899.00",
+                "3. Color Calibration Chart & Softbox   $   189.00",
+                "",
+                "Total Approved: USD 3,787.00",
+                "Status: Verified · 100% Local Archive"
             ]
         )
-        createDocument(from: [contractRaw, receiptRaw], title: "静安工作室租赁与保密协议", category: .contract, autoDetectQuad: true)
+        createDocument(from: [contractRaw, receiptRaw], title: demoTitle, category: .contract, autoDetectQuad: true)
 
         let idFront = ScanImageEngine.shared.generateSampleIDCard(isFront: true)
         let idBack = ScanImageEngine.shared.generateSampleIDCard(isFront: false)
-        let wm = WatermarkConfig(isEnabled: true, text: "仅供办理宽带业务使用 · 他用无效", opacity: 0.22)
+        let wm = WatermarkConfig(isEnabled: true, text: L10n.tr("wm_preset_broadband"), opacity: 0.22)
         let a4ID = PDFExportEngine.shared.composeA4IDCardSheet(front: idFront, back: idBack, watermark: wm)
-        createDocument(from: [a4ID], title: "身份证 1:1 A4 防盗复印件", category: .identity, autoDetectQuad: false, defaultFilter: .original)
+        createDocument(from: [a4ID], title: L10n.tr("demo_id_title"), category: .identity, autoDetectQuad: false, defaultFilter: .original)
     }
 }

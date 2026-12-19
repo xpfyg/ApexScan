@@ -154,7 +154,7 @@ public struct InlineEditableTitle: View {
         Group {
             if isEditing {
                 VStack(spacing: 2) {
-                    TextField("输入文档名称", text: $draft)
+                    TextField(L10n.tr("editor_title_placeholder"), text: $draft)
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundStyle(DeskTheme.inkPrimary)
                         .multilineTextAlignment(.center)
@@ -366,7 +366,7 @@ public struct OpticalLaserSweepView: View {
 
 // MARK: - Museum-Grade Vermilion Seal Overlay (Designer Spec §4.4)
 
-/// Physical 88pt square Chinese seal ("净扫存档" 2×2 serif heavy) that slams down onto the lower-right
+/// Physical 88pt square Chinese seal ("APEX SCAN" 2×2 serif heavy) that slams down onto the lower-right
 /// corner of the document with rigid+soft haptics, 1.5pt paper dip callback, and 6 ink splatter droplets.
 public struct VermilionStampOverlay: View {
     public let labelTop: String
@@ -389,8 +389,8 @@ public struct VermilionStampOverlay: View {
     ]
 
     public init(
-        labelTop: String = "问鼎",
-        labelBottom: String = "存档",
+        labelTop: String = "APEX",
+        labelBottom: String = "SCAN",
         isPresented: Binding<Bool>,
         onPaperImpact: (() -> Void)? = nil
     ) {
@@ -420,7 +420,7 @@ public struct VermilionStampOverlay: View {
                         }
                     }
 
-                    // 88pt Authentic Square Vermilion Seal ("净扫存档" 2×2)
+                    // 88pt Authentic Square Vermilion Seal ("APEX SCAN" 2×2)
                     ZStack {
                         RoundedRectangle(cornerRadius: 10, style: .continuous)
                             .fill(DeskTheme.cardSurface.opacity(0.14))
@@ -436,11 +436,11 @@ public struct VermilionStampOverlay: View {
 
                         VStack(spacing: 2) {
                             Text(labelTop)
-                                .font(.system(size: 24, weight: .heavy, design: .serif))
-                                .tracking(4)
+                                .font(.system(size: 19, weight: .heavy, design: .serif))
+                                .tracking(2.5)
                             Text(labelBottom)
-                                .font(.system(size: 24, weight: .heavy, design: .serif))
-                                .tracking(4)
+                                .font(.system(size: 19, weight: .heavy, design: .serif))
+                                .tracking(2.5)
                         }
                         .foregroundStyle(DeskTheme.vermilionDeep)
 
@@ -668,7 +668,7 @@ public struct PaperStackCard: View {
                     Spacer()
                     HStack {
                         Spacer()
-                        Text("\(document.pageCount) 页")
+                        Text(L10n.fmt("page_count_fmt", document.pageCount))
                             .font(.system(size: 11, weight: .semibold))
                             .monospacedDigit()
                             .foregroundStyle(.white)
@@ -700,12 +700,12 @@ public struct PaperStackCard: View {
                     Circle()
                         .fill(document.category.dotColor)
                         .frame(width: 6, height: 6)
-                    Text(document.category.rawValue)
+                    Text(document.category.localizedTitle)
                         .font(.system(size: 12, weight: .medium))
                         .foregroundStyle(DeskTheme.inkSecondary)
                     Text("·")
                         .foregroundStyle(DeskTheme.inkTertiary)
-                    Text(Self.chineseTimeString(for: document.updatedAt))
+                    Text(Self.relativeTimeString(for: document.updatedAt))
                         .font(.system(size: 12))
                         .monospacedDigit()
                         .foregroundStyle(DeskTheme.inkSecondary)
@@ -739,17 +739,19 @@ public struct PaperStackCard: View {
         return Text(attr)
     }
 
-    private static func chineseTimeString(for date: Date) -> String {
+    private static func relativeTimeString(for date: Date) -> String {
         let delta = max(0, Int(Date().timeIntervalSince(date)))
-        if delta < 60 { return "刚刚" }
-        if delta < 3600 { return "\(delta / 60) 分钟前" }
+        if delta < 60 { return L10n.tr("time_just_now") }
+        if delta < 3600 { return L10n.fmt("time_mins_ago_fmt", delta / 60) }
         if Calendar.current.isDateInToday(date) {
             let f = DateFormatter()
-            f.dateFormat = "今天 HH:mm"
+            f.locale = Locale.current
+            f.dateFormat = L10n.tr("time_today_fmt")
             return f.string(from: date)
         }
         let f = DateFormatter()
-        f.dateFormat = "MM月dd日"
+        f.locale = Locale.current
+        f.dateFormat = L10n.tr("time_date_fmt")
         return f.string(from: date)
     }
 }

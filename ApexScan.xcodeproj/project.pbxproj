@@ -12,11 +12,13 @@
 		2185DA4BB8781005C15AA7EB /* UltraHDKernel.metal in Sources */ = {isa = PBXBuildFile; fileRef = B71B784EC6495B93B5835EF5 /* UltraHDKernel.metal */; };
 		3279B2A53D96FF2FDA61DFCB /* DeskTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60B906736C889DDBD8DF76D5 /* DeskTheme.swift */; };
 		3C083832B12969442B2F5128 /* HapticsEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C302B0AC1C99943E75C79B9 /* HapticsEngine.swift */; };
+		5A721040AB672ECEEF4FC0BC /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 293AEB05D5040FDE2B1518E6 /* L10n.swift */; };
 		5F224F97D44ED50B131900CB /* DocumentStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 739154C188612D7DDDA9045B /* DocumentStore.swift */; };
 		6537D1902A7E0D428F8116B3 /* PageEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B579FCE37D9ED131BD0B1BDA /* PageEditorView.swift */; };
 		668B1980E408C943B16FDDDB /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = E823EAC01F6824F89C98B886 /* InfoPlist.strings */; };
 		76B74F12581BDE9860F2C3A0 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7362C198C011808D9BFBCE7 /* Models.swift */; };
 		8544D04F067D2055D9163AC9 /* DocumentDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CE7DAA164DE86FF43C1215 /* DocumentDetailView.swift */; };
+		915114108B0CF0494591E117 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = D75AB038A0E6334849624903 /* Localizable.strings */; };
 		9B521502CC35617C9DC2A1C4 /* ApexScanApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A310FE71230A4C9BFDE2F07C /* ApexScanApp.swift */; };
 		A51D0BB096E7F77FB4874066 /* SignatureCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7CAA2347990D01BFF3814E9 /* SignatureCanvasView.swift */; };
 		C8DCADA1179F9593C98942E1 /* ApexScanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39555D791C1459016871B1ED /* ApexScanTests.swift */; };
@@ -41,23 +43,36 @@
 		00CE7DAA164DE86FF43C1215 /* DocumentDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentDetailView.swift; sourceTree = "<group>"; };
 		02BC47F78E59E17EC0905012 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		0C302B0AC1C99943E75C79B9 /* HapticsEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticsEngine.swift; sourceTree = "<group>"; };
+		0FEF2E636F35C9C6F3CD65DF /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		138B511DE62B9F741D1D3D24 /* PDFExportEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFExportEngine.swift; sourceTree = "<group>"; };
 		17FAECF8B539F6671EF9167B /* OCREngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OCREngine.swift; sourceTree = "<group>"; };
+		293AEB05D5040FDE2B1518E6 /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
 		2B61A2AB028DE8F6A2D71571 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		2BDD54259F55C1FA996057B8 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
+		346B2277B6E500C36E398AD4 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
+		36BC764277ACDB6921E97F2E /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
 		38B8C5901373BD1ECA79B835 /* ScanImageEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanImageEngine.swift; sourceTree = "<group>"; };
 		39555D791C1459016871B1ED /* ApexScanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApexScanTests.swift; sourceTree = "<group>"; };
+		45A9B710F552742F9E85B732 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		5A3BBDB2E3D23A77F3DB16AA /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		5D8273A1D943B449466681AF /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		60B906736C889DDBD8DF76D5 /* DeskTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeskTheme.swift; sourceTree = "<group>"; };
 		661FA47CB07D68A4B4F5B62D /* ApexScanTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ApexScanTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		739154C188612D7DDDA9045B /* DocumentStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentStore.swift; sourceTree = "<group>"; };
 		85721A84797944CFD50136C3 /* HomeDeskView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeDeskView.swift; sourceTree = "<group>"; };
 		87ADAB41C834F757EE96F3B4 /* CameraScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraScannerView.swift; sourceTree = "<group>"; };
 		A310FE71230A4C9BFDE2F07C /* ApexScanApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApexScanApp.swift; sourceTree = "<group>"; };
+		A38CB529F37FEC148FBD6468 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		AF2B3ECE7C4877B5BC298D27 /* IDCardStudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IDCardStudioView.swift; sourceTree = "<group>"; };
 		B579FCE37D9ED131BD0B1BDA /* PageEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageEditorView.swift; sourceTree = "<group>"; };
 		B71B784EC6495B93B5835EF5 /* UltraHDKernel.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = UltraHDKernel.metal; sourceTree = "<group>"; };
 		B7362C198C011808D9BFBCE7 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		C3F3415C4DB2C439C13A052A /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		CFA073FD6A33C7B39105539E /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		DA566D0451A03F6A421F1339 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		DAFF5332F35519042EF495C8 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		E7CAA2347990D01BFF3814E9 /* SignatureCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignatureCanvasView.swift; sourceTree = "<group>"; };
+		F20951B9403B77E083CB6BA5 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
 		FBCF922BE99192CA693BFADB /* ApexScan.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ApexScan.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -97,6 +112,7 @@
 			children = (
 				739154C188612D7DDDA9045B /* DocumentStore.swift */,
 				0C302B0AC1C99943E75C79B9 /* HapticsEngine.swift */,
+				293AEB05D5040FDE2B1518E6 /* L10n.swift */,
 				B7362C198C011808D9BFBCE7 /* Models.swift */,
 				17FAECF8B539F6671EF9167B /* OCREngine.swift */,
 				138B511DE62B9F741D1D3D24 /* PDFExportEngine.swift */,
@@ -119,6 +135,7 @@
 			children = (
 				2B61A2AB028DE8F6A2D71571 /* Assets.xcassets */,
 				E823EAC01F6824F89C98B886 /* InfoPlist.strings */,
+				D75AB038A0E6334849624903 /* Localizable.strings */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -207,7 +224,12 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
+				de,
 				en,
+				es,
+				fr,
+				ja,
+				ko,
 				"zh-Hans",
 			);
 			mainGroup = 483D8DD1B6169E738ACA855D;
@@ -230,6 +252,7 @@
 			files = (
 				CC9C883729D85388CF0886E5 /* Assets.xcassets in Resources */,
 				668B1980E408C943B16FDDDB /* InfoPlist.strings in Resources */,
+				915114108B0CF0494591E117 /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -248,6 +271,7 @@
 				3C083832B12969442B2F5128 /* HapticsEngine.swift in Sources */,
 				F519FE0C08A01AD2CE5438B1 /* HomeDeskView.swift in Sources */,
 				F92B90AFDA8E3A167D05B67B /* IDCardStudioView.swift in Sources */,
+				5A721040AB672ECEEF4FC0BC /* L10n.swift in Sources */,
 				76B74F12581BDE9860F2C3A0 /* Models.swift in Sources */,
 				2169903259DBCC47834E62A8 /* OCREngine.swift in Sources */,
 				FB6D2EB2BF78F6A005AC73FD /* PDFExportEngine.swift in Sources */,
@@ -277,10 +301,29 @@
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
+		D75AB038A0E6334849624903 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				346B2277B6E500C36E398AD4 /* de */,
+				5A3BBDB2E3D23A77F3DB16AA /* en */,
+				2BDD54259F55C1FA996057B8 /* es */,
+				A38CB529F37FEC148FBD6468 /* fr */,
+				36BC764277ACDB6921E97F2E /* ja */,
+				F20951B9403B77E083CB6BA5 /* ko */,
+				45A9B710F552742F9E85B732 /* zh-Hans */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
 		E823EAC01F6824F89C98B886 /* InfoPlist.strings */ = {
 			isa = PBXVariantGroup;
 			children = (
+				CFA073FD6A33C7B39105539E /* de */,
 				DA566D0451A03F6A421F1339 /* en */,
+				C3F3415C4DB2C439C13A052A /* es */,
+				0FEF2E636F35C9C6F3CD65DF /* fr */,
+				DAFF5332F35519042EF495C8 /* ja */,
+				5D8273A1D943B449466681AF /* ko */,
 				02BC47F78E59E17EC0905012 /* zh-Hans */,
 			);
 			name = InfoPlist.strings;
@@ -324,7 +367,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -345,7 +388,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.0.2;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -392,7 +435,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -407,7 +450,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.0.2;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -424,11 +467,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "问鼎扫描";
-				INFOPLIST_KEY_NSCameraUsageDescription = "问鼎扫描 (ApexScan) 仅在本地使用相机拍摄并实时矫正文档，照片绝不上传云端。";
-				INFOPLIST_KEY_NSFaceIDUsageDescription = "使用面容 ID 解锁问鼎扫描本地隐私保险箱。";
-				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "问鼎扫描 (ApexScan) 需要将高清无水印扫描件保存到您的相册。";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "问鼎扫描 (ApexScan) 需要访问相册以导入待扫描文档或保存高清无水印扫描件。";
+				INFOPLIST_KEY_CFBundleDisplayName = ApexScan;
+				INFOPLIST_KEY_NSCameraUsageDescription = "ApexScan uses your camera strictly on-device to scan and perspective-correct documents. Zero cloud upload.";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock your local encrypted ApexScan privacy vault with Face ID.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "ApexScan saves watermark-free HD scans to your photo library.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "ApexScan accesses your photo library to import documents for offline scanning.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -451,11 +494,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "问鼎扫描";
-				INFOPLIST_KEY_NSCameraUsageDescription = "问鼎扫描 (ApexScan) 仅在本地使用相机拍摄并实时矫正文档，照片绝不上传云端。";
-				INFOPLIST_KEY_NSFaceIDUsageDescription = "使用面容 ID 解锁问鼎扫描本地隐私保险箱。";
-				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "问鼎扫描 (ApexScan) 需要将高清无水印扫描件保存到您的相册。";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "问鼎扫描 (ApexScan) 需要访问相册以导入待扫描文档或保存高清无水印扫描件。";
+				INFOPLIST_KEY_CFBundleDisplayName = ApexScan;
+				INFOPLIST_KEY_NSCameraUsageDescription = "ApexScan uses your camera strictly on-device to scan and perspective-correct documents. Zero cloud upload.";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock your local encrypted ApexScan privacy vault with Face ID.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "ApexScan saves watermark-free HD scans to your photo library.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "ApexScan accesses your photo library to import documents for offline scanning.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

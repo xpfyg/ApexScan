@@ -16,9 +16,9 @@ public struct IDCardStudioView: View {
     @State private var backPicker: PhotosPickerItem?
     @State private var cameraTarget: CardSide? = nil
 
-    @State private var watermark = WatermarkConfig(isEnabled: true, text: "仅供办理本次业务使用 · 他用无效", opacity: 0.22)
+    @State private var watermark = WatermarkConfig(isEnabled: true, text: L10n.tr("wm_default"), opacity: 0.22)
     @State private var previewSheet: UIImage?
-    @State private var docTitle: String = "身份证 1:1 A4 复印件"
+    @State private var docTitle: String = L10n.tr("id_default_title")
 
     public let onCreated: (ScanDocument) -> Void
 
@@ -27,12 +27,14 @@ public struct IDCardStudioView: View {
         var id: Int { self == .front ? 0 : 1 }
     }
 
-    private let presets = [
-        "仅供办理入职使用 · 他用无效",
-        "仅供办理租房备案 · 他用无效",
-        "仅供办理银行开户 · 他用无效",
-        "仅供办理宽带业务 · 他用无效"
-    ]
+    private var presets: [(label: String, full: String)] {
+        [
+            (L10n.tr("wm_short_hr"), L10n.tr("wm_preset_hr")),
+            (L10n.tr("wm_short_rent"), L10n.tr("wm_preset_rent")),
+            (L10n.tr("wm_short_bank"), L10n.tr("wm_preset_bank")),
+            (L10n.tr("wm_short_broadband"), L10n.tr("wm_preset_broadband"))
+        ]
+    }
 
     public init(onCreated: @escaping (ScanDocument) -> Void) {
         self.onCreated = onCreated
@@ -45,11 +47,11 @@ public struct IDCardStudioView: View {
                     // Live A4 1:1 Preview Card with Authentic Dashed Card Position Guides
                     VStack(spacing: 12) {
                         HStack {
-                            Label("标准 A4 · 国标 1:1 实时排版", systemImage: "rectangle.portrait.on.rectangle.portrait")
+                            Label(L10n.tr("id_header_title"), systemImage: "rectangle.portrait.on.rectangle.portrait")
                                 .font(.system(size: 13, weight: .semibold))
                                 .foregroundStyle(DeskTheme.inkPrimary)
                             Spacer()
-                            Label("纯本机防泄露", systemImage: "lock.shield.fill")
+                            Label(L10n.tr("id_local_badge"), systemImage: "lock.shield.fill")
                                 .font(.system(size: 11, weight: .semibold))
                                 .foregroundStyle(DeskTheme.sage)
                         }
@@ -67,12 +69,11 @@ public struct IDCardStudioView: View {
                                     .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                                     .frame(width: 192, height: 274)
                             } else {
-                                // True 1:1 dashed card position outlines (85.6/210 width, 54/85.6 aspect)
                                 let cardW: CGFloat = 196 * PDFExportEngine.idCardWidthToA4Ratio
                                 let cardH: CGFloat = cardW * PDFExportEngine.idCardHeightToWidthRatio
                                 VStack(spacing: 28) {
-                                    dashedCardGuide(title: "人像面（1:1）", width: cardW, height: cardH)
-                                    dashedCardGuide(title: "国徽面（1:1）", width: cardW, height: cardH)
+                                    dashedCardGuide(title: L10n.tr("id_front_slot"), width: cardW, height: cardH)
+                                    dashedCardGuide(title: L10n.tr("id_back_slot"), width: cardW, height: cardH)
                                 }
                                 .frame(width: 196, height: 278)
                             }
@@ -81,7 +82,7 @@ public struct IDCardStudioView: View {
 
                         #if DEBUG
                         if frontImage == nil {
-                            Button("载入调试演示证件") {
+                            Button(L10n.tr("id_debug_demo")) {
                                 HapticsEngine.shared.tick()
                                 frontImage = ScanImageEngine.shared.generateSampleIDCard(isFront: true)
                                 backImage = ScanImageEngine.shared.generateSampleIDCard(isFront: false)
@@ -98,13 +99,13 @@ public struct IDCardStudioView: View {
                     // Dual Entry (Camera Scan + Photo Library) for Front & Back
                     HStack(spacing: 12) {
                         cardCaptureTile(
-                            title: "证件正面（人像）",
+                            title: L10n.tr("id_front_label"),
                             image: frontImage,
                             picker: $frontPicker,
                             onCamera: { cameraTarget = .front }
                         )
                         cardCaptureTile(
-                            title: "证件反面（国徽）",
+                            title: L10n.tr("id_back_label"),
                             image: backImage,
                             picker: $backPicker,
                             onCamera: { cameraTarget = .back }
@@ -114,31 +115,31 @@ public struct IDCardStudioView: View {
                     // Anti-Theft Watermark Controls
                     VStack(alignment: .leading, spacing: 12) {
                         Toggle(isOn: $watermark.isEnabled) {
-                            Label("加盖斜铺防盗安全水印", systemImage: "shield.lefthalf.filled")
+                            Label(L10n.tr("id_wm_toggle"), systemImage: "shield.lefthalf.filled")
                                 .font(.system(size: 14, weight: .semibold))
                                 .foregroundStyle(DeskTheme.inkPrimary)
                         }
                         .tint(DeskTheme.vermilion)
 
                         if watermark.isEnabled {
-                            TextField("输入防盗水印用途...", text: $watermark.text)
+                            TextField(L10n.tr("id_wm_placeholder"), text: $watermark.text)
                                 .font(.system(size: 14))
                                 .padding(10)
                                 .background(DeskTheme.subtleSurface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
 
                             ScrollView(.horizontal, showsIndicators: false) {
                                 HStack(spacing: 8) {
-                                    ForEach(presets, id: \.self) { preset in
-                                        Button(preset.replacingOccurrences(of: " · 他用无效", with: "")) {
+                                    ForEach(presets, id: \.full) { preset in
+                                        Button(preset.label) {
                                             HapticsEngine.shared.tick()
-                                            watermark.text = preset
+                                            watermark.text = preset.full
                                         }
                                         .font(.system(size: 12, weight: .medium))
-                                        .foregroundStyle(watermark.text == preset ? .white : DeskTheme.inkPrimary)
+                                        .foregroundStyle(watermark.text == preset.full ? .white : DeskTheme.inkPrimary)
                                         .padding(.horizontal, 10)
                                         .frame(minHeight: 34)
                                         .background(
-                                            Capsule().fill(watermark.text == preset ? DeskTheme.vermilion : DeskTheme.subtleSurface)
+                                            Capsule().fill(watermark.text == preset.full ? DeskTheme.vermilion : DeskTheme.subtleSurface)
                                         )
                                     }
                                 }
@@ -153,7 +154,7 @@ public struct IDCardStudioView: View {
                             )
 
                             HStack {
-                                Text("水印浓度")
+                                Text(L10n.tr("id_wm_opacity"))
                                     .font(.system(size: 12))
                                     .foregroundStyle(DeskTheme.inkSecondary)
                                 Slider(value: $watermark.opacity, in: 0.08...0.45)
@@ -167,14 +168,14 @@ public struct IDCardStudioView: View {
                 .padding(20)
             }
             .background(DeskTheme.paperCanvas.ignoresSafeArea())
-            .navigationTitle("证件 1:1 A4 拼版")
+            .navigationTitle(L10n.tr("id_studio_nav"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("关闭") { dismiss() }
+                    Button(L10n.tr("home_close")) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("生成复印件") {
+                    Button(L10n.tr("id_generate_btn")) {
                         saveSheet()
                     }
                     .fontWeight(.semibold)
@@ -251,7 +252,7 @@ public struct IDCardStudioView: View {
                         HapticsEngine.shared.tick()
                         onCamera()
                     } label: {
-                        Label("拍照", systemImage: "camera")
+                        Label(L10n.tr("id_cam_btn"), systemImage: "camera")
                             .font(.system(size: 11, weight: .semibold))
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity, minHeight: 34)
@@ -259,7 +260,7 @@ public struct IDCardStudioView: View {
                     }
                 }
                 PhotosPicker(selection: picker, matching: .images) {
-                    Label("相册", systemImage: "photo")
+                    Label(L10n.tr("id_photo_btn"), systemImage: "photo")
                         .font(.system(size: 11, weight: .semibold))
                         .foregroundStyle(DeskTheme.inkPrimary)
                         .frame(maxWidth: .infinity, minHeight: 34)

@@ -548,7 +548,7 @@ final class ApexScanTests: XCTestCase {
                 .foregroundColor: UIColor(white: 0.12, alpha: 1.0)
             ]
             ("CamScanner 智能高清 (Reference)" as NSString).draw(at: CGPoint(x: gap, y: 12), withAttributes: attrs)
-            ("问鼎扫描 ApexScan UltraHD v10 (Pure Metal GPU)" as NSString).draw(at: CGPoint(x: w + gap * 2, y: 12), withAttributes: attrs)
+            ("ApexScan UltraHD v10 (Pure Metal GPU)" as NSString).draw(at: CGPoint(x: w + gap * 2, y: 12), withAttributes: attrs)
             ref.draw(in: CGRect(x: gap, y: headerH, width: w, height: h))
             ours.draw(in: CGRect(x: w + gap * 2, y: headerH, width: w, height: h))
         }
@@ -580,7 +580,7 @@ final class ApexScanTests: XCTestCase {
                 .font: UIFont.systemFont(ofSize: 28, weight: .bold),
                 .foregroundColor: UIColor(white: 0.10, alpha: 1.0)
             ]
-            let labels = ["1. 实拍原图 (200%)", "2. 扫描全能王 智能高清 (200%)", "3. 问鼎扫描 ApexScan UltraHD v10 GPU (200%)"]
+            let labels = ["1. 实拍原图 (200%)", "2. 扫描全能王 智能高清 (200%)", "3. ApexScan UltraHD v10 GPU (200%)"]
             let imgs = [raw, ref, ours]
             for (idx, img) in imgs.enumerated() {
                 let x = gap + CGFloat(idx) * (pw + gap)
