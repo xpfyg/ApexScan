@@ -1,5 +1,5 @@
 "CFBundleDisplayName" = "ApexScan";
-"NSCameraUsageDescription" = "ApexScan utilise votre caméra uniquement sur l'appareil pour numériser vos documents. Zéro envoi cloud.";
-"NSPhotoLibraryUsageDescription" = "ApexScan accède à vos photos pour importer des documents hors-ligne.";
+"NSCameraUsageDescription" = "ApexScan utilise votre appareil photo pour numériser et redresser vos documents et pièces d’identité.";
+"NSPhotoLibraryUsageDescription" = "ApexScan accède à votre photothèque pour importer des documents à numériser.";
 "NSPhotoLibraryAddUsageDescription" = "ApexScan enregistre vos scans HD sans filigrane dans votre photothèque.";
 "NSFaceIDUsageDescription" = "Déverrouillez votre coffre-fort local chiffré ApexScan avec Face ID.";

@@ -40,7 +40,7 @@
 "home_ok" = "好的";
 "home_privacy_a11y" = "本地隐私保护说明";
 "home_stats_fmt" = "%d 份文档 · %d 页 ·";
-"home_local_only" = "全部仅存本机";
+"home_local_only" = "隐私加密保护";
 "home_search_placeholder" = "搜索标题或文档里的文字";
 "home_new_scan" = "新扫描";
 "home_dock_id" = "证件";
@@ -69,16 +69,16 @@
 "vault_unlock_btn" = "验证面容 / 密码解锁";
 "vault_reason" = "解锁 ApexScan 本地隐私保险箱";
 "manifest_nav" = "ApexScan · 隐私与挑战宣言";
-"manifest_hero_title" = "100% 端侧算力 · 零云端上传";
-"manifest_hero_sub" = "所有扫描、去阴影与 OCR 都在你的本机芯片完成";
+"manifest_hero_title" = "高清扫描 · 隐私安全保护";
+"manifest_hero_sub" = "零广告 · 零水印 · 自主 AI Agent 持续迭代";
 "manifest_r1_t" = "纯 Metal GPU 智能高清去硬阴影";
 "manifest_r1_d" = "纯本地 Metal GPU 消除手影与背面透字，完整保留灰阶抗锯齿与红章色相。";
 "manifest_r2_t" = "Apple 神经网络离线 OCR";
-"manifest_r2_d" = "不上传任何合同文字到服务器，导出的 PDF 自动内嵌隐藏可搜索文本层。";
+"manifest_r2_d" = "精准识别多语种文字并支持手动校对，导出的 PDF 自动内嵌精准对齐的可搜索文本层。";
 "manifest_r3_t" = "零广告 · 零注册 · 永无水印";
 "manifest_r3_d" = "无开屏摇一摇、无强制登录，PDF / 长图 / Word 导出均永久无品牌水印。";
 "manifest_r4_t" = "硬件级文件加密与后台自动回锁";
-"manifest_r4_d" = "隐私保险箱退出后台立即自动加锁并启用防窥遮罩。";
+"manifest_r4_d" = "采用 iOS 硬件级文件加密存储与面容 ID 隐私保险箱，切换后台自动秒锁防窥。";
 "manifest_r5_t" = "AI 挑战者宣言 · 100% 收益反哺 Token";
 "manifest_r5_d" = "由自主 AI Agent 底层自研的 MIT 开源挑战作，直指中国区付费榜第一；官方版 100% 收益用于购买 AI Token 持续迭代，开发者零盈利。";
 "editor_title_placeholder" = "输入文档名称";
@@ -147,7 +147,7 @@
 "export_encrypt_pdf" = "加密 PDF（打开需密码）";
 "export_pwd_placeholder" = "设置打开密码（至少 4 位）";
 "export_add_wm" = "附加防盗斜铺水印";
-"export_no_wm_badge" = "永无品牌水印 · 100% 本地生成";
+"export_no_wm_badge" = "永久零水印 · 隐私安全";
 "export_est_fmt" = "%d 页 · %@";
 "export_prog_fmt" = "生成中 %d / %d";
 "ocr_scope_current" = "当前页";
@@ -168,7 +168,7 @@
 "id_studio_nav" = "证件 1:1 A4 拼版";
 "id_default_title" = "身份证 1:1 A4 复印件";
 "id_header_title" = "标准 A4 · 国标 1:1 实时排版";
-"id_local_badge" = "纯本机防泄露";
+"id_local_badge" = "隐私安全保护";
 "id_front_slot" = "人像面（1:1）";
 "id_back_slot" = "国徽面（1:1）";
 "id_front_label" = "证件正面（人像）";
@@ -230,5 +230,5 @@
 
 // MARK: - Open-Source Link & Native Rating (v1.0.5)
 "opensource_card_title" = "开源 AI Agent 项目";
-"opensource_card_desc" = "由自主 AI Agent 打造并以 MIT 协议开源的原生扫描应用——以零广告、零水印、100% 本机离线与原生 Metal GPU 工程，正面挑战传统臃肿的付费订阅扫描软件。";
+"opensource_card_desc" = "由自主 AI Agent 持续打造并以 MIT 协议开源的扫描应用——以一次买断、零广告、零水印与持续进化，正面挑战传统臃肿高价的商业订阅软件。";
 "opensource_rate_btn" = "在 App Store 为 ApexScan 评分";

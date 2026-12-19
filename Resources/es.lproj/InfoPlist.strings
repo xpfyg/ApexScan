@@ -1,5 +1,5 @@
 "CFBundleDisplayName" = "ApexScan";
-"NSCameraUsageDescription" = "ApexScan usa tu cámara solo en el dispositivo para escanear y corregir documentos. Sin subidas a la nube.";
-"NSPhotoLibraryUsageDescription" = "ApexScan accede a tus fotos para importar documentos para escaneo sin conexión.";
+"NSCameraUsageDescription" = "ApexScan usa tu cámara para capturar y corregir documentos e identificaciones.";
+"NSPhotoLibraryUsageDescription" = "ApexScan accede a tu fototeca para importar documentos e imágenes para escanear.";
 "NSPhotoLibraryAddUsageDescription" = "ApexScan guarda escaneos HD sin marca de agua en tu fototeca.";
 "NSFaceIDUsageDescription" = "Desbloquea tu bóveda local cifrada de ApexScan con Face ID.";

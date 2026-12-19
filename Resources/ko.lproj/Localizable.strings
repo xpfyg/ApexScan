@@ -40,7 +40,7 @@
 "home_ok" = "확인";
 "home_privacy_a11y" = "로컬 개인정보 보호 안내";
 "home_stats_fmt" = "문서 %d개 · %d페이지 ·";
-"home_local_only" = "100% 기기 저장";
+"home_local_only" = "개인정보 보호";
 "home_search_placeholder" = "제목 또는 문서 텍스트 검색";
 "home_new_scan" = "새 스캔";
 "home_dock_id" = "신분증";
@@ -69,12 +69,12 @@
 "vault_unlock_btn" = "Face ID / 암호로 잠금 해제";
 "vault_reason" = "ApexScan 로컬 비밀 금고 잠금 해제";
 "manifest_nav" = "ApexScan · 개인정보 & 선언";
-"manifest_hero_title" = "100% 온디바이스 · 클라우드 제로";
+"manifest_hero_title" = "고화질 스캔 · 프라이버시 우선";
 "manifest_hero_sub" = "모든 스캔, 그림자 제거, OCR이 기기 칩에서 오프라인 처리됩니다";
 "manifest_r1_t" = "순수 Metal GPU 초고화질 그림자 제거";
 "manifest_r1_d" = "손 그림자와 뒷면 비침을 제거하고 선명한 글자와 붉은 도장을 보존합니다.";
 "manifest_r2_t" = "Apple Neural Engine 오프라인 OCR";
-"manifest_r2_d" = "문서 텍스트를 서버로 보내지 않으며 검색 가능한 PDF 텍스트 레이어를 생성합니다.";
+"manifest_r2_d" = "다국어 OCR로 문자를 정확히 인식하고 검색 가능한 텍스트 레이어를 PDF에 내장합니다.";
 "manifest_r3_t" = "광고 제로 · 로그인 없음 · 무워터마크";
 "manifest_r3_d" = "광고와 로그인 없이 PDF, 긴 이미지, Word를 워터마크 없이 내보냅니다.";
 "manifest_r4_t" = "하드웨어 암호화 및 즉시 자동 잠금";
@@ -147,7 +147,7 @@
 "export_encrypt_pdf" = "PDF 암호 보호";
 "export_pwd_placeholder" = "암호 설정 (4자 이상)";
 "export_add_wm" = "보안 사선 워터마크 추가";
-"export_no_wm_badge" = "브랜드 워터마크 없음 · 100% 로컬";
+"export_no_wm_badge" = "워터마크 제로 · 보안 보호";
 "export_est_fmt" = "%d페이지 · %@";
 "export_prog_fmt" = "생성 중 %d / %d";
 "ocr_scope_current" = "현재 페이지";
@@ -168,7 +168,7 @@
 "id_studio_nav" = "신분증 1:1 A4 복사";
 "id_default_title" = "신분증 1:1 A4 사본";
 "id_header_title" = "표준 A4 · 실제 1:1 비율 배치";
-"id_local_badge" = "100% 기기 보안";
+"id_local_badge" = "프라이버시 보호";
 "id_front_slot" = "앞면 (1:1)";
 "id_back_slot" = "뒷면 (1:1)";
 "id_front_label" = "신분증 앞면";
@@ -230,5 +230,5 @@
 
 // MARK: - Open-Source Link & Native Rating (v1.0.5)
 "opensource_card_title" = "오픈소스 AI Agent 프로젝트";
-"opensource_card_desc" = "자율 AI Agent가 MIT 라이선스로 제작한 네이티브 스캐너 — 광고·워터마크 없는 100% 오프라인 Metal GPU 기술로 무거운 구독형 앱에 도전합니다.";
+"opensource_card_desc" = "자율 AI Agent가 MIT 라이선스로 제작·진화시키는 오픈소스 스캐너 — 광고와 워터마크 없이 무거운 구독형 상용 앱에 도전합니다.";
 "opensource_rate_btn" = "App Store에서 ApexScan 평가하기";

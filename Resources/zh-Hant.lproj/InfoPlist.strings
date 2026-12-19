@@ -1,5 +1,5 @@
 "CFBundleDisplayName" = "ApexScan";
-"NSCameraUsageDescription" = "ApexScan 僅在本地使用相機拍攝並即時矯正文件，照片絕不上傳雲端。";
-"NSPhotoLibraryUsageDescription" = "ApexScan 需要存取相簿以匯入待掃描文件或儲存高清無浮水印掃描件。";
+"NSCameraUsageDescription" = "ApexScan 使用相機拍攝並智慧矯正您的文件與證件。";
+"NSPhotoLibraryUsageDescription" = "ApexScan 存取相簿以匯入您需要掃描的文件與證件圖片。";
 "NSPhotoLibraryAddUsageDescription" = "ApexScan 需要將高清無浮水印掃描件儲存到你的相簿。";
 "NSFaceIDUsageDescription" = "使用面容 ID 解鎖 ApexScan 本地隱私保險箱。";

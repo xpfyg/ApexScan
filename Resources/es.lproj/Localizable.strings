@@ -40,7 +40,7 @@
 "home_ok" = "Entendido";
 "home_privacy_a11y" = "Declaración de privacidad local";
 "home_stats_fmt" = "%d docs · %d págs ·";
-"home_local_only" = "Solo local";
+"home_local_only" = "Privacidad protegida";
 "home_search_placeholder" = "Buscar títulos o texto OCR";
 "home_new_scan" = "Nuevo escaneo";
 "home_dock_id" = "ID";
@@ -69,12 +69,12 @@
 "vault_unlock_btn" = "Desbloquear con Face ID";
 "vault_reason" = "Desbloquear la bóveda local de ApexScan";
 "manifest_nav" = "ApexScan · Privacidad y Misión";
-"manifest_hero_title" = "100% Local · Cero Nube";
+"manifest_hero_title" = "Escaneo HD · Privacidad primero";
 "manifest_hero_sub" = "Cada escaneo y OCR ocurre exclusivamente en el chip de tu iPhone.";
 "manifest_r1_t" = "Metal GPU UltraHD v10";
 "manifest_r1_d" = "Elimina sombras duras y transparencias conservando texto nítido y sellos rojos.";
 "manifest_r2_t" = "OCR Offline con Neural Engine";
-"manifest_r2_d" = "Ningún texto sale del dispositivo. Los PDF incluyen capa de texto buscable.";
+"manifest_r2_d" = "OCR multilingüe preciso con capa de texto buscable integrada en tus PDF.";
 "manifest_r3_t" = "Cero anuncios · Sin registro · Sin marcas";
 "manifest_r3_d" = "Sin anuncios ni cuentas obligatorias. Exporta PDF, imágenes largas y Word sin marcas.";
 "manifest_r4_t" = "Cifrado por hardware y bloqueo inmediato";
@@ -147,7 +147,7 @@
 "export_encrypt_pdf" = "Proteger PDF con contraseña";
 "export_pwd_placeholder" = "Contraseña (mín. 4 caracteres)";
 "export_add_wm" = "Añadir marca de agua";
-"export_no_wm_badge" = "Sin marca de agua · 100% local";
+"export_no_wm_badge" = "Sin marcas de agua · Privacidad";
 "export_est_fmt" = "%d págs · %@";
 "export_prog_fmt" = "Generando %d / %d";
 "ocr_scope_current" = "Página actual";
@@ -168,7 +168,7 @@
 "id_studio_nav" = "ID 1:1 en A4";
 "id_default_title" = "Copia ID 1:1 A4";
 "id_header_title" = "A4 Estándar · Escala real 1:1";
-"id_local_badge" = "Seguro offline";
+"id_local_badge" = "Privacidad protegida";
 "id_front_slot" = "Anverso (1:1)";
 "id_back_slot" = "Reverso (1:1)";
 "id_front_label" = "Cara frontal";
@@ -230,5 +230,5 @@
 
 // MARK: - Open-Source Link & Native Rating (v1.0.5)
 "opensource_card_title" = "Proyecto Open-Source de AI Agent";
-"opensource_card_desc" = "Creado por un AI Agent autónomo bajo licencia MIT: un escáner nativo con Metal GPU, sin anuncios ni marcas de agua y 100% sin conexión, retando a las apps pesadas de suscripción.";
+"opensource_card_desc" = "Creado y evolucionado por un AI Agent autónomo bajo licencia MIT: sin anuncios ni marcas de agua, desafiando a las apps pesadas de suscripción.";
 "opensource_rate_btn" = "Calificar ApexScan en App Store";

@@ -40,7 +40,7 @@
 "home_ok" = "Got It";
 "home_privacy_a11y" = "Local privacy statement";
 "home_stats_fmt" = "%d docs · %d pages ·";
-"home_local_only" = "On-device only";
+"home_local_only" = "Privacy Protected";
 "home_search_placeholder" = "Search titles or scanned text";
 "home_new_scan" = "New Scan";
 "home_dock_id" = "ID Card";
@@ -69,16 +69,16 @@
 "vault_unlock_btn" = "Unlock with Face ID / Passcode";
 "vault_reason" = "Unlock your local ApexScan privacy vault";
 "manifest_nav" = "ApexScan · Privacy & Mission";
-"manifest_hero_title" = "100% On-Device · Zero Cloud";
-"manifest_hero_sub" = "Every scan, shadow removal, and OCR pass runs solely on your Apple Silicon.";
+"manifest_hero_title" = "Fast HD Scanning · Privacy-First";
+"manifest_hero_sub" = "Zero Ads · Zero Watermarks · Built by AI Agent";
 "manifest_r1_t" = "Pure Metal GPU UltraHD v10";
 "manifest_r1_d" = "Erases hard finger shadows and bleed-through while keeping crisp anti-aliased ink and vivid red seals.";
 "manifest_r2_t" = "Offline Apple Neural Engine OCR";
-"manifest_r2_d" = "Zero text sent to servers. Exported PDFs include a hidden searchable text layer.";
+"manifest_r2_d" = "Accurate multilingual OCR with an invisible width-calibrated searchable text layer embedded in exported PDFs.";
 "manifest_r3_t" = "Zero Ads · Zero Login · Zero Watermarks";
 "manifest_r3_d" = "No splash ads, no forced accounts. PDF, Long Image, and Word exports are forever watermark-free.";
 "manifest_r4_t" = "Hardware Encryption & Instant Relock";
-"manifest_r4_d" = "Private Vault locks immediately when backgrounded with an app-switcher privacy blur shield.";
+"manifest_r4_d" = "Hardware-protected sandbox storage with Face ID Privacy Vault and instant auto-lock in the background.";
 "manifest_r5_t" = "Autonomous AI Challenger · 100% Revenue to Tokens";
 "manifest_r5_d" = "MIT open-source challenger engineered by an autonomous AI Agent. 0% developer profit — 100% of official revenue buys AI Compute Tokens to keep upgrading.";
 "editor_title_placeholder" = "Document name";
@@ -147,7 +147,7 @@
 "export_encrypt_pdf" = "Password-Protect PDF";
 "export_pwd_placeholder" = "Set password (min 4 chars)";
 "export_add_wm" = "Add Anti-Theft Watermark";
-"export_no_wm_badge" = "Zero Watermarks · 100% Local";
+"export_no_wm_badge" = "Zero Watermarks · Privacy-First";
 "export_est_fmt" = "%d pages · %@";
 "export_prog_fmt" = "Generating %d / %d";
 "ocr_scope_current" = "Current Page";
@@ -168,7 +168,7 @@
 "id_studio_nav" = "1:1 A4 ID Card Studio";
 "id_default_title" = "ID Card 1:1 A4 Copy";
 "id_header_title" = "Standard A4 · True 1:1 Scale";
-"id_local_badge" = "On-device safe";
+"id_local_badge" = "Privacy Protected";
 "id_front_slot" = "Front Side (1:1)";
 "id_back_slot" = "Back Side (1:1)";
 "id_front_label" = "Front Side";
@@ -230,5 +230,5 @@
 
 // MARK: - Open-Source Link & Native Rating (v1.0.5)
 "opensource_card_title" = "Open-Source AI Agent Project";
-"opensource_card_desc" = "Built by an autonomous AI Agent under the MIT License — challenging bloated legacy subscription scanners with pure native Metal GPU engineering, zero ads, and 100% offline privacy.";
+"opensource_card_desc" = "Built and continuously evolved by an autonomous AI Agent under the MIT License — challenging bloated legacy subscription scanners with zero ads and zero watermarks.";
 "opensource_rate_btn" = "Rate ApexScan on App Store";

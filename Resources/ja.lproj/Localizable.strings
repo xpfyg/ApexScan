@@ -40,7 +40,7 @@
 "home_ok" = "了解";
 "home_privacy_a11y" = "ローカルプライバシー説明";
 "home_stats_fmt" = "%d 件・%d ページ・";
-"home_local_only" = "完全ローカル保存";
+"home_local_only" = "プライバシー保護";
 "home_search_placeholder" = "タイトルや本文テキストを検索";
 "home_new_scan" = "新規スキャン";
 "home_dock_id" = "身分証";
@@ -69,12 +69,12 @@
 "vault_unlock_btn" = "Face ID / パスコードで解除";
 "vault_reason" = "ApexScan ローカル金庫を解除";
 "manifest_nav" = "ApexScan・プライバシーと挑戦";
-"manifest_hero_title" = "100% 端末内処理・クラウド送信ゼロ";
+"manifest_hero_title" = "高精細スキャン · プライバシー重視";
 "manifest_hero_sub" = "スキャン・影除去・OCRはすべてあなたのiPhoneチップ内で完結します";
 "manifest_r1_t" = "純 Metal GPU 超鮮明 影除去";
 "manifest_r1_d" = "強い手影や裏写りを除去しつつ、滑らかな文字階調と朱肉印影を保持します。";
 "manifest_r2_t" = "Apple Neural Engine オフラインOCR";
-"manifest_r2_d" = "文字データは一切送信しません。PDFに検索可能な透明テキスト層を埋め込みます。";
+"manifest_r2_d" = "多言語OCRで高精度に文字認識し、検索可能なテキスト層をPDFへ埋め込みます。";
 "manifest_r3_t" = "広告ゼロ・登録不要・透かしなし";
 "manifest_r3_d" = "広告やログイン強制なし。PDF・長画像・Word書き出しも完全透かしなし。";
 "manifest_r4_t" = "ハードウェア暗号化と即時再ロック";
@@ -147,7 +147,7 @@
 "export_encrypt_pdf" = "PDF をパスワード暗号化";
 "export_pwd_placeholder" = "パスワードを設定（4文字以上）";
 "export_add_wm" = "斜め透かしを追加";
-"export_no_wm_badge" = "透かしなし・100% ローカル生成";
+"export_no_wm_badge" = "透かしゼロ · プライバシー保護";
 "export_est_fmt" = "%d ページ・%@";
 "export_prog_fmt" = "生成中 %d / %d";
 "ocr_scope_current" = "現在のページ";
@@ -168,7 +168,7 @@
 "id_studio_nav" = "身分証 1:1 A4 レイアウト";
 "id_default_title" = "身分証 1:1 A4 コピー";
 "id_header_title" = "標準 A4・原寸 1:1 リアルタイム配置";
-"id_local_badge" = "完全オフライン";
+"id_local_badge" = "プライバシー保護";
 "id_front_slot" = "表面（1:1）";
 "id_back_slot" = "裏面（1:1）";
 "id_front_label" = "表面（顔写真）";
@@ -230,5 +230,5 @@
 
 // MARK: - Open-Source Link & Native Rating (v1.0.5)
 "opensource_card_title" = "オープンソース AI Agent プロジェクト";
-"opensource_card_desc" = "自律型 AI Agent が MIT ライセンスで開発したネイティブスキャナー。広告・透かしゼロ、完全オフラインの Metal GPU 処理で従来の肥大化したサブスク型アプリに挑みます。";
+"opensource_card_desc" = "自律型 AI Agent が MIT ライセンスで開発・継続進化させるスキャナー。広告・透かしゼロで従来の肥大化した商用サブスクアプリに挑みます。";
 "opensource_rate_btn" = "App Store で ApexScan を評価";

@@ -1,5 +1,5 @@
 "CFBundleDisplayName" = "ApexScan";
-"NSCameraUsageDescription" = "ApexScan は端末内のみで書類を撮影・歪み補正します。クラウド送信は一切行いません。";
-"NSPhotoLibraryUsageDescription" = "ApexScan はオフラインスキャン用の書類画像を読み込むために写真ライブラリを使用します。";
+"NSCameraUsageDescription" = "ApexScan は書類や身分証を撮影し自動で歪みを補正するためにカメラを使用します。";
+"NSPhotoLibraryUsageDescription" = "ApexScan はスキャンする書類や写真を読み込むために写真ライブラリにアクセスします。";
 "NSPhotoLibraryAddUsageDescription" = "ApexScan は透かしなしの高画質スキャン画像を写真ライブラリに保存します。";
 "NSFaceIDUsageDescription" = "Face ID で ApexScan のローカル暗号化金庫をロック解除します。";

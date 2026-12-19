@@ -1,5 +1,5 @@
 "CFBundleDisplayName" = "ApexScan";
-"NSCameraUsageDescription" = "ApexScan nutzt die Kamera ausschließlich lokal zum Scannen und Begradigen von Dokumenten. Kein Cloud-Upload.";
-"NSPhotoLibraryUsageDescription" = "ApexScan greift auf Fotos zu, um Dokumente offline zu importieren.";
+"NSCameraUsageDescription" = "ApexScan nutzt Ihre Kamera, um Dokumente und Ausweise aufzunehmen und geradezurichten.";
+"NSPhotoLibraryUsageDescription" = "ApexScan greift auf Ihre Fotomediathek zu, um Dokumente zum Scannen zu importieren.";
 "NSPhotoLibraryAddUsageDescription" = "ApexScan speichert wasserzeichenfreie HD-Scans in deiner Fotomediathek.";
 "NSFaceIDUsageDescription" = "Entsperre deinen lokal verschlüsselten ApexScan-Tresor mit Face ID.";

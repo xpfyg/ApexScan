@@ -43,6 +43,7 @@
 /* Begin PBXFileReference section */
 		00CE7DAA164DE86FF43C1215 /* DocumentDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentDetailView.swift; sourceTree = "<group>"; };
 		02BC47F78E59E17EC0905012 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		0A04AA8F685ED79F24259ACC /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		0C302B0AC1C99943E75C79B9 /* HapticsEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticsEngine.swift; sourceTree = "<group>"; };
 		0FEF2E636F35C9C6F3CD65DF /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		138B511DE62B9F741D1D3D24 /* PDFExportEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFExportEngine.swift; sourceTree = "<group>"; };
@@ -60,6 +61,7 @@
 		60B906736C889DDBD8DF76D5 /* DeskTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeskTheme.swift; sourceTree = "<group>"; };
 		661FA47CB07D68A4B4F5B62D /* ApexScanTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ApexScanTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		739154C188612D7DDDA9045B /* DocumentStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentStore.swift; sourceTree = "<group>"; };
+		7DB89A1778F554B2D2B49FC9 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		85721A84797944CFD50136C3 /* HomeDeskView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeDeskView.swift; sourceTree = "<group>"; };
 		87ADAB41C834F757EE96F3B4 /* CameraScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraScannerView.swift; sourceTree = "<group>"; };
 		A310FE71230A4C9BFDE2F07C /* ApexScanApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApexScanApp.swift; sourceTree = "<group>"; };
@@ -234,6 +236,7 @@
 				ja,
 				ko,
 				"zh-Hans",
+				"zh-Hant",
 			);
 			mainGroup = 483D8DD1B6169E738ACA855D;
 			minimizedProjectReferenceProxies = 1;
@@ -315,6 +318,7 @@
 				36BC764277ACDB6921E97F2E /* ja */,
 				F20951B9403B77E083CB6BA5 /* ko */,
 				45A9B710F552742F9E85B732 /* zh-Hans */,
+				0A04AA8F685ED79F24259ACC /* zh-Hant */,
 			);
 			name = Localizable.strings;
 			sourceTree = "<group>";
@@ -329,6 +333,7 @@
 				DAFF5332F35519042EF495C8 /* ja */,
 				5D8273A1D943B449466681AF /* ko */,
 				02BC47F78E59E17EC0905012 /* zh-Hans */,
+				7DB89A1778F554B2D2B49FC9 /* zh-Hant */,
 			);
 			name = InfoPlist.strings;
 			sourceTree = "<group>";
@@ -371,7 +376,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -439,7 +444,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -473,10 +478,10 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = ApexScan;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_NSCameraUsageDescription = "ApexScan uses your camera strictly on-device to scan and perspective-correct documents. Zero cloud upload.";
-				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock your local encrypted ApexScan privacy vault with Face ID.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "ApexScan uses your camera to capture and perspective-correct documents and ID cards.";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock your encrypted ApexScan privacy vault with Face ID.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "ApexScan saves watermark-free HD scans to your photo library.";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "ApexScan accesses your photo library to import documents for offline scanning.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "ApexScan accesses your photo library to import documents and ID cards for scanning.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -501,10 +506,10 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = ApexScan;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_NSCameraUsageDescription = "ApexScan uses your camera strictly on-device to scan and perspective-correct documents. Zero cloud upload.";
-				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock your local encrypted ApexScan privacy vault with Face ID.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "ApexScan uses your camera to capture and perspective-correct documents and ID cards.";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock your encrypted ApexScan privacy vault with Face ID.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "ApexScan saves watermark-free HD scans to your photo library.";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "ApexScan accesses your photo library to import documents for offline scanning.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "ApexScan accesses your photo library to import documents and ID cards for scanning.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

@@ -40,7 +40,7 @@
 "home_ok" = "Compris";
 "home_privacy_a11y" = "Confidentialité locale";
 "home_stats_fmt" = "%d docs · %d pages ·";
-"home_local_only" = "100% sur l'appareil";
+"home_local_only" = "Confidentialité protégée";
 "home_search_placeholder" = "Rechercher titres ou texte OCR";
 "home_new_scan" = "Nouveau scan";
 "home_dock_id" = "Pièce ID";
@@ -69,12 +69,12 @@
 "vault_unlock_btn" = "Déverrouiller avec Face ID";
 "vault_reason" = "Déverrouiller le coffre ApexScan";
 "manifest_nav" = "ApexScan · Confidentialité";
-"manifest_hero_title" = "100% Local · Zéro Cloud";
+"manifest_hero_title" = "Scan HD · Confidentialité d'abord";
 "manifest_hero_sub" = "Chaque scan, détourage et OCR s'exécute uniquement sur votre puce Apple.";
 "manifest_r1_t" = "Metal GPU UltraHD v10";
 "manifest_r1_d" = "Efface ombres portées et transparence tout en préservant l'encre et les tampons rouges.";
 "manifest_r2_t" = "OCR Hors-ligne Neural Engine";
-"manifest_r2_d" = "Aucun texte envoyé en ligne. Les PDF incluent une couche texte consultable.";
+"manifest_r2_d" = "OCR multilingue précis avec couche de texte consultable intégrée dans vos PDF.";
 "manifest_r3_t" = "Zéro pub · Sans compte · Sans filigrane";
 "manifest_r3_d" = "Aucune pub ni inscription. Exports PDF, image longue et Word sans filigrane.";
 "manifest_r4_t" = "Chiffrement matériel & verrouillage auto";
@@ -147,7 +147,7 @@
 "export_encrypt_pdf" = "Chiffrer le PDF par mot de passe";
 "export_pwd_placeholder" = "Mot de passe (4 car. min)";
 "export_add_wm" = "Ajouter un filigrane";
-"export_no_wm_badge" = "Sans filigrane · 100% local";
+"export_no_wm_badge" = "Zéro filigrane · Confidentialité";
 "export_est_fmt" = "%d pages · %@";
 "export_prog_fmt" = "Génération %d / %d";
 "ocr_scope_current" = "Page actuelle";
@@ -168,7 +168,7 @@
 "id_studio_nav" = "Carte d'ID 1:1 A4";
 "id_default_title" = "Copie ID 1:1 A4";
 "id_header_title" = "A4 Standard · Échelle réelle 1:1";
-"id_local_badge" = "100% hors-ligne";
+"id_local_badge" = "Confidentialité protégée";
 "id_front_slot" = "Recto (1:1)";
 "id_back_slot" = "Verso (1:1)";
 "id_front_label" = "Recto";
@@ -230,5 +230,5 @@
 
 // MARK: - Open-Source Link & Native Rating (v1.0.5)
 "opensource_card_title" = "Projet Open-Source par AI Agent";
-"opensource_card_desc" = "Conçu par un AI Agent autonome sous licence MIT : un scanner natif Metal GPU, sans pub ni filigrane et 100 % hors ligne, défiant les abonnements lourds traditionnels.";
+"opensource_card_desc" = "Conçu et amélioré en continu par un AI Agent autonome sous licence MIT : sans pub ni filigrane, défiant les abonnements commerciaux lourds.";
 "opensource_rate_btn" = "Noter ApexScan sur l’App Store";
