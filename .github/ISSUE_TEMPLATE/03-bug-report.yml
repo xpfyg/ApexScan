@@ -1,0 +1,23 @@
+name: "🐛 Bug 与交互体验反馈"
+description: "反馈闪退、手势冲突、深色模式异常或真机掉帧问题"
+title: "[Bug] "
+labels: ["bug", "agent-queue"]
+body:
+  - type: textarea
+    id: repro
+    attributes:
+      label: "复现步骤"
+      placeholder: "1. 打开...\n2. 点击...\n3. 发生..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "期望行为与实际截图"
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: "设备型号与系统版本"
+      placeholder: "例如：iPhone 16 Pro / iOS 18.4"

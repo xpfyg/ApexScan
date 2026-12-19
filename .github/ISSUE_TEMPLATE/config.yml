@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 非商用协议说明 (PolyForm Noncommercial 1.0.0)
+    url: https://polyformproject.org/licenses/noncommercial/1.0.0/
+    about: 本项目严格禁止商用，仅限个人免费使用、学习与非营利贡献

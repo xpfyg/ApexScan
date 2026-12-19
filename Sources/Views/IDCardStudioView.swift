@@ -1,0 +1,318 @@
+import SwiftUI
+import PhotosUI
+
+/// National-standard 1:1 A4 ID Card Studio (85.6mm × 54mm on 210mm × 297mm A4):
+/// - Supports both live camera capture AND photo library import for Front & Back
+/// - Automatically runs Vision quad detection, perspective deskew & shadow clean before layout
+/// - Empty A4 preview renders true 1:1 dashed card position guides (Designer Spec §5)
+/// - Debug sample helper strictly hidden behind `#if DEBUG`
+public struct IDCardStudioView: View {
+    @Environment(DocumentStore.self) private var store
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var frontImage: UIImage?
+    @State private var backImage: UIImage?
+    @State private var frontPicker: PhotosPickerItem?
+    @State private var backPicker: PhotosPickerItem?
+    @State private var cameraTarget: CardSide? = nil
+
+    @State private var watermark = WatermarkConfig(isEnabled: true, text: "仅供办理本次业务使用 · 他用无效", opacity: 0.22)
+    @State private var previewSheet: UIImage?
+    @State private var docTitle: String = "身份证 1:1 A4 复印件"
+
+    public let onCreated: (ScanDocument) -> Void
+
+    private enum CardSide: Identifiable {
+        case front, back
+        var id: Int { self == .front ? 0 : 1 }
+    }
+
+    private let presets = [
+        "仅供办理入职使用 · 他用无效",
+        "仅供办理租房备案 · 他用无效",
+        "仅供办理银行开户 · 他用无效",
+        "仅供办理宽带业务 · 他用无效"
+    ]
+
+    public init(onCreated: @escaping (ScanDocument) -> Void) {
+        self.onCreated = onCreated
+    }
+
+    public var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 18) {
+                    // Live A4 1:1 Preview Card with Authentic Dashed Card Position Guides
+                    VStack(spacing: 12) {
+                        HStack {
+                            Label("标准 A4 · 国标 1:1 实时排版", systemImage: "rectangle.portrait.on.rectangle.portrait")
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundStyle(DeskTheme.inkPrimary)
+                            Spacer()
+                            Label("纯本机防泄露", systemImage: "lock.shield.fill")
+                                .font(.system(size: 11, weight: .semibold))
+                                .foregroundStyle(DeskTheme.sage)
+                        }
+
+                        ZStack {
+                            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                .fill(Color.white)
+                                .frame(width: 196, height: 278)
+                                .paperElevation()
+
+                            if let previewSheet {
+                                Image(uiImage: previewSheet)
+                                    .resizable()
+                                    .scaledToFit()
+                                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                                    .frame(width: 192, height: 274)
+                            } else {
+                                // True 1:1 dashed card position outlines (85.6/210 width, 54/85.6 aspect)
+                                let cardW: CGFloat = 196 * PDFExportEngine.idCardWidthToA4Ratio
+                                let cardH: CGFloat = cardW * PDFExportEngine.idCardHeightToWidthRatio
+                                VStack(spacing: 28) {
+                                    dashedCardGuide(title: "人像面（1:1）", width: cardW, height: cardH)
+                                    dashedCardGuide(title: "国徽面（1:1）", width: cardW, height: cardH)
+                                }
+                                .frame(width: 196, height: 278)
+                            }
+                        }
+                        .frame(maxWidth: .infinity)
+
+                        #if DEBUG
+                        if frontImage == nil {
+                            Button("载入调试演示证件") {
+                                HapticsEngine.shared.tick()
+                                frontImage = ScanImageEngine.shared.generateSampleIDCard(isFront: true)
+                                backImage = ScanImageEngine.shared.generateSampleIDCard(isFront: false)
+                                rebuildPreview()
+                            }
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(DeskTheme.inkTertiary)
+                        }
+                        #endif
+                    }
+                    .padding(16)
+                    .background(DeskTheme.cardSurface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+
+                    // Dual Entry (Camera Scan + Photo Library) for Front & Back
+                    HStack(spacing: 12) {
+                        cardCaptureTile(
+                            title: "证件正面（人像）",
+                            image: frontImage,
+                            picker: $frontPicker,
+                            onCamera: { cameraTarget = .front }
+                        )
+                        cardCaptureTile(
+                            title: "证件反面（国徽）",
+                            image: backImage,
+                            picker: $backPicker,
+                            onCamera: { cameraTarget = .back }
+                        )
+                    }
+
+                    // Anti-Theft Watermark Controls
+                    VStack(alignment: .leading, spacing: 12) {
+                        Toggle(isOn: $watermark.isEnabled) {
+                            Label("加盖斜铺防盗安全水印", systemImage: "shield.lefthalf.filled")
+                                .font(.system(size: 14, weight: .semibold))
+                                .foregroundStyle(DeskTheme.inkPrimary)
+                        }
+                        .tint(DeskTheme.vermilion)
+
+                        if watermark.isEnabled {
+                            TextField("输入防盗水印用途...", text: $watermark.text)
+                                .font(.system(size: 14))
+                                .padding(10)
+                                .background(DeskTheme.subtleSurface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 8) {
+                                    ForEach(presets, id: \.self) { preset in
+                                        Button(preset.replacingOccurrences(of: " · 他用无效", with: "")) {
+                                            HapticsEngine.shared.tick()
+                                            watermark.text = preset
+                                        }
+                                        .font(.system(size: 12, weight: .medium))
+                                        .foregroundStyle(watermark.text == preset ? .white : DeskTheme.inkPrimary)
+                                        .padding(.horizontal, 10)
+                                        .frame(minHeight: 34)
+                                        .background(
+                                            Capsule().fill(watermark.text == preset ? DeskTheme.vermilion : DeskTheme.subtleSurface)
+                                        )
+                                    }
+                                }
+                                .padding(.trailing, 20)
+                            }
+                            .mask(
+                                HStack(spacing: 0) {
+                                    Rectangle()
+                                    LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing)
+                                        .frame(width: 24)
+                                }
+                            )
+
+                            HStack {
+                                Text("水印浓度")
+                                    .font(.system(size: 12))
+                                    .foregroundStyle(DeskTheme.inkSecondary)
+                                Slider(value: $watermark.opacity, in: 0.08...0.45)
+                                    .tint(DeskTheme.vermilion)
+                            }
+                        }
+                    }
+                    .padding(16)
+                    .background(DeskTheme.cardSurface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                }
+                .padding(20)
+            }
+            .background(DeskTheme.paperCanvas.ignoresSafeArea())
+            .navigationTitle("证件 1:1 A4 拼版")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("关闭") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("生成复印件") {
+                        saveSheet()
+                    }
+                    .fontWeight(.semibold)
+                    .foregroundStyle(DeskTheme.vermilion)
+                    .disabled(frontImage == nil)
+                }
+            }
+            .fullScreenCover(item: $cameraTarget) { side in
+                DocumentCameraScannerView(
+                    onScanComplete: { images in
+                        cameraTarget = nil
+                        guard let captured = images.first else { return }
+                        let cleaned = PDFExportEngine.shared.prepareIDCardImage(captured, autoDeskew: false)
+                        if side == .front { frontImage = cleaned } else { backImage = cleaned }
+                        rebuildPreview()
+                    },
+                    onCancel: { cameraTarget = nil }
+                )
+                .ignoresSafeArea()
+            }
+            .onChange(of: frontPicker) { _, item in
+                loadAndPrepareCard(from: item) { frontImage = $0; rebuildPreview() }
+            }
+            .onChange(of: backPicker) { _, item in
+                loadAndPrepareCard(from: item) { backImage = $0; rebuildPreview() }
+            }
+            .onChange(of: watermark) { _, _ in rebuildPreview() }
+        }
+    }
+
+    private func dashedCardGuide(title: String, width: CGFloat, height: CGFloat) -> some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 4, style: .continuous)
+                .strokeBorder(style: StrokeStyle(lineWidth: 0.75, dash: [3, 3]))
+                .foregroundStyle(DeskTheme.inkTertiary.opacity(0.65))
+                .frame(width: width, height: height)
+            Text(title)
+                .font(.system(size: 9, weight: .medium))
+                .foregroundStyle(DeskTheme.inkTertiary)
+        }
+    }
+
+    private func cardCaptureTile(
+        title: String,
+        image: UIImage?,
+        picker: Binding<PhotosPickerItem?>,
+        onCamera: @escaping () -> Void
+    ) -> some View {
+        VStack(spacing: 8) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .fill(DeskTheme.subtleSurface)
+                    .aspectRatio(85.6 / 54.0, contentMode: .fit)
+                if let image {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFill()
+                        .aspectRatio(85.6 / 54.0, contentMode: .fill)
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                } else {
+                    Image(systemName: "person.text.rectangle")
+                        .font(.system(size: 24))
+                        .foregroundStyle(DeskTheme.inkTertiary)
+                }
+            }
+
+            Text(title)
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(DeskTheme.inkPrimary)
+
+            HStack(spacing: 6) {
+                if DocumentCameraScannerView.isHardwareSupported {
+                    Button {
+                        HapticsEngine.shared.tick()
+                        onCamera()
+                    } label: {
+                        Label("拍照", systemImage: "camera")
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity, minHeight: 34)
+                            .background(DeskTheme.vermilion, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                    }
+                }
+                PhotosPicker(selection: picker, matching: .images) {
+                    Label("相册", systemImage: "photo")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(DeskTheme.inkPrimary)
+                        .frame(maxWidth: .infinity, minHeight: 34)
+                        .background(DeskTheme.subtleSurface, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                }
+            }
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity)
+        .background(DeskTheme.cardSurface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+
+    private func loadAndPrepareCard(from item: PhotosPickerItem?, completion: @escaping (UIImage?) -> Void) {
+        guard let item else { return }
+        Task {
+            if let data = try? await item.loadTransferable(type: Data.self),
+               let img = UIImage(data: data) {
+                let prepared = PDFExportEngine.shared.prepareIDCardImage(img, autoDeskew: true)
+                await MainActor.run {
+                    HapticsEngine.shared.softTap()
+                    completion(prepared)
+                }
+            }
+        }
+    }
+
+    private func rebuildPreview() {
+        guard let front = frontImage else { previewSheet = nil; return }
+        previewSheet = PDFExportEngine.shared.composeA4IDCardSheet(
+            front: front,
+            back: backImage,
+            watermark: watermark,
+            canvasWidth: 960
+        )
+    }
+
+    private func saveSheet() {
+        guard let front = frontImage else { return }
+        let hiRes = PDFExportEngine.shared.composeA4IDCardSheet(
+            front: front,
+            back: backImage,
+            watermark: watermark,
+            canvasWidth: 1654
+        )
+        let doc = store.createDocument(
+            from: [hiRes],
+            title: docTitle,
+            category: .identity,
+            autoDetectQuad: false,
+            defaultFilter: .original
+        )
+        HapticsEngine.shared.success()
+        onCreated(doc)
+        dismiss()
+    }
+}

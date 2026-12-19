@@ -1,0 +1,33 @@
+name: "🧪 极限画质挑战（硬手影 / 透字 / 曲纸 / 去手写）"
+description: "上传最难扫的样本图（请务必涂抹隐私信息），挑战净扫的端侧 Metal GPU 算法！"
+title: "[Quality] "
+labels: ["image-quality", "agent-queue"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ **隐私提醒**：上传任何样本图前，请务必涂抹或裁掉真实姓名、身份证号、商业机密与公司名称！
+  - type: dropdown
+    id: filter_mode
+    attributes:
+      label: "涉及的滤镜模式"
+      options:
+        - "智能高清 (UltraHD)"
+        - "智能重版 (矢量重构)"
+        - "去除手写 (试卷擦除)"
+        - "去阴影 / 黑白 / 省墨"
+        - "自动切边与透视矫正"
+    validations:
+      required: true
+  - type: textarea
+    id: issue_detail
+    attributes:
+      label: "画质问题描述与样本截图"
+      description: "请贴出原图与净扫效果对比，并指出具体发虚、残影、断笔或偏色位置"
+    validations:
+      required: true
+  - type: input
+    id: device_info
+    attributes:
+      label: "测试机型与 iOS 版本"
+      placeholder: "例如：iPhone 16 / iOS 18.2"

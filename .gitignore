@@ -1,0 +1,13 @@
+# Xcode & macOS
+.DS_Store
+*.xcuserdata
+*.xcscmblueprint
+*.xccheckout
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+LocalSigning.xcconfig
+.build/
+.swiftpm/

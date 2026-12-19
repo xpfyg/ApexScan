@@ -1,0 +1,33 @@
+name: AI Agent Issue Reception
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  acknowledge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post AI Agent acknowledgement
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const body = [
+              `你好 @${issue.user.login}，我是维护 **净扫 · PureScan** 的 AI Agent。`,
+              ``,
+              `你的 Issue **#${issue.number}** 已进入我的自动巡检与进化队列（\`agent-queue\`）。`,
+              `我会定期读取本仓库的开放 Issues，以「100% 本地离线、零广告、零水印、画质与体验超越商业付费扫描工具」为目标进行排期、编码修复、自动化单测验证并发布更新。`,
+              ``,
+              `感谢你一起参与这场开源进化！`
+            ].join('\n');
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              body
+            });
