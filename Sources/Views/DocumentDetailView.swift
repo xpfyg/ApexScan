@@ -254,7 +254,7 @@ public struct DocumentDetailView: View {
                 }
                 .offset(y: paperImpactOffset)
 
-                // Live Zoom Percentage Pill (fades after 800ms)
+                // Live Zoom Percentage Pill (fades after 800ms; top-right, zero collision with bottom OCR bar)
                 if showZoomPill {
                     VStack {
                         HStack {
@@ -267,7 +267,7 @@ public struct DocumentDetailView: View {
                                 .padding(.vertical, 5)
                                 .background(DeskTheme.overlayPillDark, in: Capsule())
                                 .padding(.trailing, 18)
-                                .padding(.top, selectedOCRBlock == nil ? 12 : 56)
+                                .padding(.top, 12)
                         }
                         Spacer()
                     }
@@ -275,9 +275,10 @@ public struct DocumentDetailView: View {
                     .allowsHitTesting(false)
                 }
 
-                // Selected OCR Sentence Popover when Zoomed-In Inspecting Text (Designer Spec §4.2)
+                // Selected OCR Sentence Popover docked cleanly at BOTTOM of zoomed canvas (never obscures title!)
                 if let block = selectedOCRBlock {
                     VStack {
+                        Spacer()
                         HStack(spacing: 10) {
                             Text(block.text)
                                 .font(.system(size: 12, weight: .medium))
@@ -304,13 +305,14 @@ public struct DocumentDetailView: View {
                             .foregroundStyle(DeskTheme.inkSecondary)
                         }
                         .padding(.horizontal, 14)
-                        .padding(.vertical, 8)
+                        .padding(.vertical, 9)
                         .background(DeskTheme.cardSurface, in: Capsule())
+                        .overlay(Capsule().strokeBorder(DeskTheme.hairline, lineWidth: 0.8))
                         .paperElevation()
-                        .padding(.top, 10)
-                        Spacer()
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 12)
                     }
-                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
 
                 // Export Success Toast ("已导出 PDF · N 页" + 分享 / 打开)
@@ -515,13 +517,22 @@ public struct DocumentDetailView: View {
                         }
                     }
 
-                    // Vermilion Seal anchored strictly INSIDE paper bounds (>= 28pt right & bottom inset!)
+                    // Vermilion Seal anchored strictly INSIDE blank paper corner (>= 28pt inset, never overlapping existing red stamps!)
                     if isCurrent {
+                        let corner = ScanImageEngine.shared.preferredArchivalSealCorner(for: img)
+                        let sealAlign: Alignment = {
+                            switch corner {
+                            case .bottomTrailing: return .bottomTrailing
+                            case .bottomLeading:  return .bottomLeading
+                            case .topTrailing:    return .topTrailing
+                            }
+                        }()
                         VermilionStampOverlay(
                             labelTop: "APEX",
                             labelBottom: "SCAN",
                             isPresented: $showVermilionSeal,
                             freezeImpact: freezeStampImpact,
+                            alignment: sealAlign,
                             onPaperImpact: {
                                 withAnimation(.easeOut(duration: 0.06)) { paperImpactOffset = 1.8 }
                                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.06) {
@@ -750,32 +761,46 @@ public struct DocumentDetailView: View {
                     }
                     .padding(.horizontal, 4)
 
-                    // Primary 52pt Button that morphs into Progress Fill Bar
+                    // Primary 52pt Button that morphs into Dual-Layer High-Contrast Progress Fill Bar
                     Button {
                         runExport(doc: doc)
                     } label: {
-                        ZStack(alignment: .leading) {
-                            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                .fill(isExporting ? DeskTheme.vermilionTint : Color.clear)
+                        let progressLabel = isExporting
+                            ? L10n.fmt("export_prog_fmt", exportProgressCurrent, exportProgressTotal)
+                            : exportFormat.actionLabel
+                        let ratio = CGFloat(exportProgressCurrent) / CGFloat(max(exportProgressTotal, 1))
 
-                            if isExporting {
-                                GeometryReader { barGeo in
-                                    let ratio = CGFloat(exportProgressCurrent) / CGFloat(max(exportProgressTotal, 1))
+                        GeometryReader { barGeo in
+                            let fillWidth = isExporting ? max(barGeo.size.width * ratio, 44) : barGeo.size.width
+                            ZStack(alignment: .leading) {
+                                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                    .fill(isExporting ? DeskTheme.vermilionTint : Color.clear)
+
+                                // Unfilled track high-contrast dark vermilion text
+                                if isExporting {
+                                    Text(progressLabel)
+                                        .font(.system(size: 16, weight: .bold))
+                                        .monospacedDigit()
+                                        .foregroundStyle(DeskTheme.vermilionDeep)
+                                        .frame(width: barGeo.size.width, height: barGeo.size.height)
+                                }
+
+                                // Filled vermilion bar + masked crisp white text (AAA contrast across 0..100%)
+                                ZStack {
                                     RoundedRectangle(cornerRadius: 16, style: .continuous)
                                         .fill(DeskTheme.vermilionGradient)
-                                        .frame(width: max(barGeo.size.width * ratio, 44))
+                                    Text(progressLabel)
+                                        .font(.system(size: 16, weight: .bold))
+                                        .monospacedDigit()
+                                        .foregroundStyle(.white)
+                                }
+                                .frame(width: barGeo.size.width, height: barGeo.size.height)
+                                .mask(alignment: .leading) {
+                                    Rectangle()
+                                        .frame(width: fillWidth, height: barGeo.size.height)
                                         .animation(.easeOut(duration: 0.2), value: exportProgressCurrent)
                                 }
-                            } else {
-                                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                    .fill(DeskTheme.vermilionGradient)
                             }
-
-                            Text(isExporting ? L10n.fmt("export_prog_fmt", exportProgressCurrent, exportProgressTotal) : exportFormat.actionLabel)
-                                .font(.system(size: 16, weight: .bold))
-                                .monospacedDigit()
-                                .foregroundStyle(.white)
-                                .frame(maxWidth: .infinity, maxHeight: .infinity)
                         }
                         .frame(height: 52)
                         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))

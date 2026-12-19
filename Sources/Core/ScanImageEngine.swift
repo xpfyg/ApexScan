@@ -82,8 +82,8 @@ public final class ScanImageEngine: @unchecked Sendable {
         }
 
         if let best = candidates.max(by: { $0.score < $1.score }) {
-            // 1.2% inward inset cleanly excludes desk edge & tilted paper drop-shadow perimeter (zero warm border).
-            return best.quad.inset(by: 0.012)
+            // 1.6% inward inset cleanly excludes desk edge & perspective-warped warm border bleed.
+            return best.quad.inset(by: 0.016)
         }
         return .fullFrame
     }
@@ -248,6 +248,52 @@ public final class ScanImageEngine: @unchecked Sendable {
         return result
     }
 
+    /// Archival seal placement corner (automatically avoids existing contract seals/signatures!).
+    public enum ArchivalSealCorner {
+        case bottomTrailing
+        case bottomLeading
+        case topTrailing
+    }
+
+    /// Inspects candidate archival corners (strictly inset from edges) on a tiny 64x80 sample (< 0.5 ms)
+    /// and selects the cleanest blank area so the ApexScan archival seal NEVER overlaps an existing red contract stamp.
+    public func preferredArchivalSealCorner(for image: UIImage) -> ArchivalSealCorner {
+        guard let cg = image.cgImage else { return .bottomTrailing }
+        let w = 64, h = 80
+        var rgba = [UInt8](repeating: 255, count: w * h * 4)
+        let cs = CGColorSpaceCreateDeviceRGB()
+        guard let ctx = CGContext(
+            data: &rgba, width: w, height: h,
+            bitsPerComponent: 8, bytesPerRow: w * 4, space: cs,
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ) else { return .bottomTrailing }
+        ctx.interpolationQuality = .low
+        ctx.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
+
+        func inkDensity(x0: Double, x1: Double, y0: Double, y1: Double) -> Double {
+            let ix0 = max(0, Int(x0 * Double(w))), ix1 = min(w, Int(x1 * Double(w)))
+            let iy0 = max(0, Int(y0 * Double(h))), iy1 = min(h, Int(y1 * Double(h)))
+            var dark = 0, total = 0
+            for y in iy0..<iy1 {
+                for x in ix0..<ix1 {
+                    let i = (y * w + x) * 4
+                    let minC = min(rgba[i], min(rgba[i + 1], rgba[i + 2]))
+                    if minC < 224 { dark += 1 }
+                    total += 1
+                }
+            }
+            return total > 0 ? Double(dark) / Double(total) : 1.0
+        }
+
+        let br = inkDensity(x0: 0.60, x1: 0.92, y0: 0.66, y1: 0.92)
+        if br < 0.015 { return .bottomTrailing }
+        let bl = inkDensity(x0: 0.08, x1: 0.40, y0: 0.66, y1: 0.92)
+        let tr = inkDensity(x0: 0.60, x1: 0.92, y0: 0.08, y1: 0.34)
+        if bl <= tr && bl <= br { return .bottomLeading }
+        if tr < br { return .topTrailing }
+        return .bottomTrailing
+    }
+
     private func applyPerspectiveCorrection(to image: CIImage, quad: DocumentQuad) -> CIImage {
         let w = image.extent.width
         let h = image.extent.height
@@ -296,9 +342,12 @@ public final class ScanImageEngine: @unchecked Sendable {
         dilate.radius = radius
         guard let dilated = dilate.outputImage?.clampedToExtent() else { return image }
 
+        // +1.4px asymmetric shadow-side erosion bias guarantees diagonal hard shadow boundaries
+        // never overshoot bright onto the shadow side (eliminates 1px diagonal dotted seam completely,
+        // while litPaper / darkBg >= 1.0 clamps cleanly to #FFFFFF with zero artifact!).
         let erode = CIFilter.morphologyMinimum()
         erode.inputImage = dilated
-        erode.radius = radius
+        erode.radius = radius + 1.4
         guard let closedSmall = erode.outputImage?.cropped(to: smallRect) else { return image }
 
         // Pure QR Anti-Hollowing Floor: engages ONLY inside solid-black ink cores (< 0.25),

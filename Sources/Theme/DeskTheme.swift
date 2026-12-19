@@ -272,8 +272,11 @@ private struct LaserSweepAnimatableLayer: View, Animatable {
                         }
                     )
 
-                if isSweeping {
+                if isSweeping && clamped < 0.995 {
                     let beamY = size.height * clamped
+                    let edgeFade = min(1.0, max(0.0, Double(1.0 - clamped) / 0.08))
+                    let startFade = min(1.0, max(0.0, Double(clamped) / 0.03))
+                    let effOpacity = beamOpacity * edgeFade * startFade
                     ZStack {
                         // Upward 22pt warm coral-amber trail
                         LinearGradient(
@@ -309,7 +312,7 @@ private struct LaserSweepAnimatableLayer: View, Animatable {
                                 )
                         }
                     }
-                    .opacity(beamOpacity)
+                    .opacity(effOpacity)
                     .allowsHitTesting(false)
                 }
             }
@@ -444,6 +447,7 @@ public struct VermilionStampOverlay: View {
     public let labelBottom: String
     @Binding public var isPresented: Bool
     public let freezeImpact: Bool
+    public let alignment: Alignment
     public let onPaperImpact: (() -> Void)?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -465,18 +469,20 @@ public struct VermilionStampOverlay: View {
         labelBottom: String = "SCAN",
         isPresented: Binding<Bool>,
         freezeImpact: Bool = false,
+        alignment: Alignment = .bottomTrailing,
         onPaperImpact: (() -> Void)? = nil
     ) {
         self.labelTop = labelTop
         self.labelBottom = labelBottom
         self._isPresented = isPresented
         self.freezeImpact = freezeImpact
+        self.alignment = alignment
         self.onPaperImpact = onPaperImpact
     }
 
     public var body: some View {
         if isPresented {
-            ZStack(alignment: .bottomTrailing) {
+            ZStack(alignment: alignment) {
                 Color.clear
 
                 ZStack {
@@ -541,9 +547,9 @@ public struct VermilionStampOverlay: View {
                     .rotationEffect(.degrees(freezeImpact ? -6 : sealRotation))
                     .opacity(freezeImpact ? 0.96 : sealOpacity)
                 }
-                // Strictly >= 24pt (28pt) inside paper right & bottom edge -> never overflows paper even at 1.6x!
-                .padding(.trailing, 28)
-                .padding(.bottom, 28)
+                // Strictly >= 28pt inside paper edges on whichever blank corner was selected (zero overlap & zero overhang!)
+                .padding(.horizontal, 28)
+                .padding(.vertical, 28)
             }
             .allowsHitTesting(false)
             .onAppear {
@@ -632,8 +638,9 @@ public struct PaperStackCard: View {
     public let isSelectionMode: Bool
     public let isPressed: Bool
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .body) private var rawCardTypeScale: CGFloat = 1.0
-    private var cardTypeScale: CGFloat { min(max(rawCardTypeScale, 0.95), 1.28) }
+    private var cardTypeScale: CGFloat { min(max(rawCardTypeScale, 0.95), 1.24) }
 
     public init(
         document: ScanDocument,
@@ -779,22 +786,43 @@ public struct PaperStackCard: View {
                         .lineLimit(2)
                 }
 
-                HStack(spacing: 5) {
-                    Circle()
-                        .fill(document.category.dotColor)
-                        .frame(width: 6, height: 6)
-                    Text(document.category.localizedTitle)
-                        .font(.system(size: 12 * cardTypeScale, weight: .medium))
-                        .foregroundStyle(DeskTheme.inkSecondary)
-                    Text("·")
-                        .foregroundStyle(DeskTheme.inkTertiary)
-                    Text(Self.relativeTimeString(for: document.updatedAt))
-                        .font(.system(size: 12 * cardTypeScale))
-                        .monospacedDigit()
-                        .foregroundStyle(DeskTheme.inkSecondary)
+                if dynamicTypeSize >= .xLarge {
+                    VStack(alignment: .leading, spacing: 2) {
+                        HStack(spacing: 5) {
+                            Circle()
+                                .fill(document.category.dotColor)
+                                .frame(width: 6, height: 6)
+                            Text(document.category.localizedTitle)
+                                .font(.system(size: 12 * cardTypeScale, weight: .medium))
+                                .foregroundStyle(DeskTheme.inkSecondary)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.82)
+                        }
+                        Text(Self.relativeTimeString(for: document.updatedAt))
+                            .font(.system(size: 11 * cardTypeScale))
+                            .monospacedDigit()
+                            .foregroundStyle(DeskTheme.inkTertiary)
+                            .lineLimit(1)
+                    }
+                } else {
+                    HStack(spacing: 5) {
+                        Circle()
+                            .fill(document.category.dotColor)
+                            .frame(width: 6, height: 6)
+                        Text(document.category.localizedTitle)
+                            .font(.system(size: 12 * cardTypeScale, weight: .medium))
+                            .foregroundStyle(DeskTheme.inkSecondary)
+                            .layoutPriority(1)
+                        Text("·")
+                            .foregroundStyle(DeskTheme.inkTertiary)
+                        Text(Self.relativeTimeString(for: document.updatedAt))
+                            .font(.system(size: 12 * cardTypeScale))
+                            .monospacedDigit()
+                            .foregroundStyle(DeskTheme.inkSecondary)
+                    }
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.85)
                 }
-                .lineLimit(1)
-                .minimumScaleFactor(0.85)
             }
             .padding(.horizontal, 4)
             .padding(.bottom, 2)

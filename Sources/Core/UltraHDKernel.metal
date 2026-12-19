@@ -78,22 +78,30 @@ kernel void ultraHDV10Kernel(
     //   Real edge text (e.g. "第一条", 18-36px wide connected strokes) always crosses the distance-2 ring and stays 100% intact.
     float nx = float(gid.x) / float(max(p.outSize.x, 1));
     float ny = float(gid.y) / float(max(p.outSize.y, 1));
-    bool inExtremeSideTrim = (nx < 0.016f || nx > 0.984f);
+    bool inExtremeBorder = (nx < 0.015f || nx > 0.985f || ny < 0.010f || ny > 0.990f);
     bool inOuterMargin = (nx < 0.026f || nx > 0.974f || ny < 0.020f || ny > 0.980f);
 
-    // Extreme 1.6% left/right paper-edge debris cleanup (e.g. next-sheet edge slivers; never touches top/bottom text)
-    if (inExtremeSideTrim && lum < whiteCutoff) {
-        int dark9x9 = 0;
+    // Extreme 1.5% side / 1.0% top-bottom paper-edge debris & warm wood-desk bleed cleanup.
+    // Strictly checks in-bounds coordinates (never inflated by edge clamping) so dense top-edge text ("第一条") stays 100% intact.
+    if (inExtremeBorder && lum < whiteCutoff) {
+        // Warm brownish/orange desk bleed on outer paper border (never a vivid crimson official seal)
+        bool isWarmEdgeBleed = (rgb.r > rgb.g + 0.02f) && (rgb.g >= rgb.b) && ((rgb.r - rgb.b) > 0.05f);
+        if (isWarmEdgeBleed) {
+            outTex.write(float4(1.0f, 1.0f, 1.0f, 1.0f), gid);
+            return;
+        }
+        int darkInBounds = 0;
         for (int dy = -4; dy <= 4; dy += 2) {
             for (int dx = -4; dx <= 4; dx += 2) {
-                uint2 nc = uint2(clamp(pNorm + int2(dx, dy), int2(0), maxNorm));
-                float3 nrgb = clamp(normTex.read(nc).rgb, 0.0f, 1.0f);
+                int2 coord = pNorm + int2(dx, dy);
+                if (coord.x < 0 || coord.x > maxNorm.x || coord.y < 0 || coord.y > maxNorm.y) continue;
+                float3 nrgb = clamp(normTex.read(uint2(coord)).rgb, 0.0f, 1.0f);
                 if (dot(nrgb, float3(0.2126f, 0.7152f, 0.0722f)) < 0.85f) {
-                    dark9x9 += 1;
+                    darkInBounds += 1;
                 }
             }
         }
-        if (dark9x9 < 16) {
+        if (darkInBounds < 14) {
             outTex.write(float4(1.0f, 1.0f, 1.0f, 1.0f), gid);
             return;
         }

@@ -676,5 +676,73 @@ final class ApexScanTests: XCTestCase {
             }
         }
         try? triImg.pngData()?.write(to: dirURL.appendingPathComponent("ultrahd_v11_3panel_200pct.png"))
+
+        // 3. Full-Page + 4-Edge 200% Macro Close-Up Proof Sheet (Real Contract + Perspective Auto-Cropped UI Sample)
+        let synthPerspective = ScanImageEngine.shared.generateRealisticSampleScan(
+            includePerspectiveDesk: true,
+            includeHardHandShadow: true,
+            includeBleedThrough: true,
+            title: "ApexScan Studio Lease & NDA"
+        )
+        let detectedQuad = ScanImageEngine.shared.detectDocumentQuad(in: synthPerspective)
+        let synthCleaned = ScanImageEngine.shared.processPage(
+            rawImage: synthPerspective,
+            quad: detectedQuad,
+            filterMode: .ultraHD,
+            filterIntensity: 0.70
+        )
+
+        // Verify smart archival seal avoids the existing bottom-right red contract seal!
+        XCTAssertEqual(
+            ScanImageEngine.shared.preferredArchivalSealCorner(for: synthCleaned),
+            .bottomLeading,
+            "Archival seal must automatically avoid existing bottom-right red contract seal"
+        )
+
+        let edgeSize = CGSize(width: 1960, height: 1520)
+        let edgeSheet = UIGraphicsImageRenderer(size: edgeSize, format: fmt).image { ctx in
+            UIColor(white: 0.90, alpha: 1.0).setFill()
+            ctx.fill(CGRect(origin: .zero, size: edgeSize))
+            let titleAttrs: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 22, weight: .bold), .foregroundColor: UIColor(white: 0.1, alpha: 1)]
+            let subAttrs: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 16, weight: .semibold), .foregroundColor: UIColor(white: 0.25, alpha: 1)]
+
+            // Left column: Real Contract Full Page + 4 Edge 200% Macro Crops
+            ("A. Real Contract Full Page (All 4 Borders Clean)" as NSString).draw(at: CGPoint(x: 24, y: 14), withAttributes: titleAttrs)
+            ours.draw(in: CGRect(x: 24, y: 50, width: 520, height: 700))
+            UIColor(white: 0.7, alpha: 1).setStroke()
+            ctx.stroke(CGRect(x: 24, y: 50, width: 520, height: 700))
+
+            ("Real Top Edge 200%" as NSString).draw(at: CGPoint(x: 564, y: 50), withAttributes: subAttrs)
+            crop2x(ours, normRect: CGRect(x: 0.0, y: 0.0, width: 1.0, height: 0.09)).draw(in: CGRect(x: 564, y: 74, width: 380, height: 110))
+            ("Real Bottom Edge 200%" as NSString).draw(at: CGPoint(x: 564, y: 204), withAttributes: subAttrs)
+            crop2x(ours, normRect: CGRect(x: 0.0, y: 0.91, width: 1.0, height: 0.09)).draw(in: CGRect(x: 564, y: 228, width: 380, height: 110))
+            ("Real Left Edge 200%" as NSString).draw(at: CGPoint(x: 564, y: 358), withAttributes: subAttrs)
+            crop2x(ours, normRect: CGRect(x: 0.0, y: 0.0, width: 0.12, height: 0.60)).draw(in: CGRect(x: 564, y: 382, width: 175, height: 368))
+            ("Real Right Edge 200%" as NSString).draw(at: CGPoint(x: 764, y: 358), withAttributes: subAttrs)
+            crop2x(ours, normRect: CGRect(x: 0.88, y: 0.0, width: 0.12, height: 0.60)).draw(in: CGRect(x: 764, y: 382, width: 175, height: 368))
+
+            // Right column: Perspective Desk Auto-Cropped UI Sample + 200% Seam & Edge Macro Crops
+            ("B. UI Auto-Cropped Perspective Sample (Zero Orange Edge / Zero Diagonal Seam)" as NSString).draw(at: CGPoint(x: 990, y: 14), withAttributes: titleAttrs)
+            synthCleaned.draw(in: CGRect(x: 990, y: 50, width: 520, height: 700))
+            ctx.stroke(CGRect(x: 990, y: 50, width: 520, height: 700))
+
+            ("UI Diagonal Shadow Zone 200%" as NSString).draw(at: CGPoint(x: 1530, y: 50), withAttributes: subAttrs)
+            crop2x(synthCleaned, normRect: CGRect(x: 0.18, y: 0.45, width: 0.35, height: 0.48)).draw(in: CGRect(x: 1530, y: 74, width: 390, height: 310))
+            ("UI Right Border 200%" as NSString).draw(at: CGPoint(x: 1530, y: 400), withAttributes: subAttrs)
+            crop2x(synthCleaned, normRect: CGRect(x: 0.88, y: 0.15, width: 0.12, height: 0.70)).draw(in: CGRect(x: 1530, y: 424, width: 180, height: 326))
+            ("UI Bottom-Right Corner 200%" as NSString).draw(at: CGPoint(x: 1730, y: 400), withAttributes: subAttrs)
+            crop2x(synthCleaned, normRect: CGRect(x: 0.75, y: 0.85, width: 0.25, height: 0.15)).draw(in: CGRect(x: 1730, y: 424, width: 190, height: 150))
+
+            // Bottom strip: Full bottom border of UI sample at 200%
+            ("UI Full Bottom Edge 200% (Zero Wood Bleed / Zero Glow Rim)" as NSString).draw(at: CGPoint(x: 24, y: 785), withAttributes: titleAttrs)
+            crop2x(synthCleaned, normRect: CGRect(x: 0.0, y: 0.90, width: 1.0, height: 0.10)).draw(in: CGRect(x: 24, y: 822, width: 1900, height: 220))
+            ctx.stroke(CGRect(x: 24, y: 822, width: 1900, height: 220))
+
+            ("Real Contract Full Right Edge 200% (Top to Bottom)" as NSString).draw(at: CGPoint(x: 24, y: 1074), withAttributes: titleAttrs)
+            crop2x(ours, normRect: CGRect(x: 0.88, y: 0.0, width: 0.12, height: 1.0)).draw(in: CGRect(x: 24, y: 1110, width: 220, height: 380))
+            ("Real Contract Full Bottom Edge 200% (Left to Right)" as NSString).draw(at: CGPoint(x: 280, y: 1074), withAttributes: titleAttrs)
+            crop2x(ours, normRect: CGRect(x: 0.0, y: 0.88, width: 1.0, height: 0.12)).draw(in: CGRect(x: 280, y: 1110, width: 1644, height: 240))
+        }
+        try? edgeSheet.pngData()?.write(to: dirURL.appendingPathComponent("ultrahd_v12_edge_closeup_proof.png"))
     }
 }

@@ -73,7 +73,7 @@ This is a transparent public experiment for the entire world to watch and partic
 
 ## Tactile Editorial Craft ("Warm Archival Paper × Vermilion Seal")
 
-Zero banner ads. Zero pop-up upsells. Built for 120Hz ProMotion on iPhone 16 in Light & Dark Mode:
+Zero banner ads. Zero pop-up upsells. Built for fluid 60Hz on iPhone 16 and up to 120Hz ProMotion on iPhone Pro models, in Light & Dark Mode:
 
 | Home Desk (Light) | Home Desk (Dark) | Live White-Line Split Compare |
 | :---: | :---: | :---: |
@@ -96,7 +96,7 @@ Zero banner ads. Zero pop-up upsells. Built for 120Hz ProMotion on iPhone 16 in 
 | **Handwriting / Exam Eraser** | Annual subscription paywall | **GPU Chromatic Ink Eraser (~56 ms)**: erases blue & red pen marks to `1.000` white while keeping printed black ink razor-sharp (`0.067`) |
 | **Offline OCR & Watermark-Free Exports** | Watermarked or capped free tier | On-device ANE multilingual OCR (EN / ZH / JA), **width-calibrated `3 Tr` invisible-layer searchable PDF**, **password-encrypted PDF**, seamless stitched long image, editable **Word (`.rtf`) & `.txt`** |
 | **1:1 Standard A4 ID Card Studio** | VIP print & watermark tier | Live camera + photo import, auto perspective deskew & shadow cleaning, exact `85.6mm × 54mm` 1:1 A4 composition + customizable diagonal anti-theft watermark |
-| **120Hz Motion & Haptics** | Static tool UI | Live 8-mode GPU thumbnail filmstrip, optical laser-sweep transition, hold-to-compare original, white-line split curtain, 1x–5x zoom & OCR sentence selection, CoreHaptics vermilion seal stamp (`APEX SCAN`) |
+| **Fluid Motion & Haptics** | Static tool UI | Live 8-mode GPU thumbnail filmstrip, optical laser-sweep transition, hold-to-compare original, white-line split curtain, 1x–5x zoom & OCR sentence selection, CoreHaptics vermilion seal stamp (`APEX SCAN`) |
 
 ---
 

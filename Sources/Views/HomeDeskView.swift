@@ -101,23 +101,32 @@ public struct HomeDeskView: View {
                             }
                             .padding(.top, 20)
 
-                            // Generous bottom clearance >= 72 dock + 16 spacing + 34 safe area + breathing room
+                            // Generous bottom clearance >= 72 dock + 12 dock padding + 34 safe area + 40 daylight
                             Color.clear
-                                .frame(height: 168)
+                                .frame(height: 156)
+                            Color.clear
+                                .frame(height: 1)
                                 .id("HOME_BOTTOM_ANCHOR")
                         }
                         .padding(.horizontal, 20)
                         .padding(.top, 6)
                     }
                     .clipped()
-                    .modifier(ScrollDirectionDockModifier(isSelectionMode: isSelectionMode, isDockHidden: $isDockHidden))
+                    .modifier(ScrollDirectionDockModifier(
+                        isSelectionMode: isSelectionMode || ProcessInfo.processInfo.arguments.contains("--verify-scroll-bottom"),
+                        isDockHidden: $isDockHidden
+                    ))
                     .onAppear {
                         let args = ProcessInfo.processInfo.arguments
                         if args.contains("--verify-scroll-bottom") {
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
-                                withAnimation(.easeOut(duration: 0.3)) {
+                            isDockHidden = false
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) {
+                                withAnimation(.easeOut(duration: 0.28)) {
                                     scrollProxy.scrollTo("HOME_BOTTOM_ANCHOR", anchor: .bottom)
                                 }
+                            }
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
+                                scrollProxy.scrollTo("HOME_BOTTOM_ANCHOR", anchor: .bottom)
                             }
                         } else if args.contains("--verify-drop-demo") {
                             // 1. Drop a brand-new scanned document onto the desk (t=1.5s)

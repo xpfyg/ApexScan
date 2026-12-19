@@ -1,9 +1,11 @@
 import SwiftUI
+import UIKit
 
 @main
 struct ApexScanApp: App {
     @State private var store = DocumentStore()
     @Environment(\.scenePhase) private var scenePhase
+    private let fpsMonitor = FramePacingProbe()
 
     var body: some Scene {
         WindowGroup {
@@ -43,6 +45,9 @@ struct ApexScanApp: App {
                 if ProcessInfo.processInfo.arguments.contains("--seed-demo") {
                     store.seedRealisticDemoIfEmpty()
                 }
+                if ProcessInfo.processInfo.arguments.contains("--verify-fps-log") {
+                    fpsMonitor.start(durationSeconds: 3.5)
+                }
             }
         }
     }
@@ -75,5 +80,57 @@ struct ApexScanApp: App {
         } else {
             HomeDeskView()
         }
+    }
+}
+
+/// Zero-overhead CADisplayLink frame pacing probe (activates only with `--verify-fps-log`).
+/// Measures real hardware display refresh rate & delivered frame timing (60Hz on standard iPhone 16; up to 120Hz on ProMotion Pro models).
+final class FramePacingProbe: NSObject {
+    private var link: CADisplayLink?
+    private var timestamps: [CFTimeInterval] = []
+    private var startTime: CFTimeInterval = 0
+    private var targetDuration: CFTimeInterval = 3.5
+
+    func start(durationSeconds: CFTimeInterval) {
+        stop()
+        targetDuration = durationSeconds
+        timestamps.removeAll(keepingCapacity: true)
+        startTime = CACurrentMediaTime()
+        let dl = CADisplayLink(target: self, selector: #selector(tick(_:)))
+        dl.add(to: .main, forMode: .common)
+        link = dl
+    }
+
+    @objc private func tick(_ dl: CADisplayLink) {
+        timestamps.append(dl.timestamp)
+        if CACurrentMediaTime() - startTime >= targetDuration {
+            finishAndReport()
+        }
+    }
+
+    private func finishAndReport() {
+        stop()
+        guard timestamps.count >= 5 else { return }
+        let deltas = zip(timestamps.dropFirst(), timestamps).map { ($0 - $1) * 1000.0 }.sorted()
+        let elapsed = timestamps.last! - timestamps.first!
+        let avgFPS = Double(timestamps.count - 1) / max(elapsed, 0.001)
+        let medMs = deltas[deltas.count / 2]
+        let p95Ms = deltas[min(Int(Double(deltas.count) * 0.95), deltas.count - 1)]
+        let maxHz = UIScreen.main.maximumFramesPerSecond
+        let budgetMs = (1000.0 / Double(max(maxHz, 60))) * 1.25
+        let dropped = deltas.filter { $0 > budgetMs }.count
+        let report = String(
+            format: "[FPS_PROBE] maxDisplayHz=%dHz | frames=%d | elapsed=%.2fs | avgFPS=%.2f | medianFrame=%.2fms | p95Frame=%.2fms | overBudgetFrames=%d",
+            maxHz, timestamps.count, elapsed, avgFPS, medMs, p95Ms, dropped
+        )
+        print(report)
+        let outURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("fps_probe_report.txt")
+        try? report.write(to: outURL, atomically: true, encoding: .utf8)
+    }
+
+    func stop() {
+        link?.invalidate()
+        link = nil
     }
 }
