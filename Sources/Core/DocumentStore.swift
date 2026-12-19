@@ -110,6 +110,10 @@ public final class DocumentStore {
         }
     }
 
+    public var unlockedDocuments: [ScanDocument] {
+        documents.filter { !$0.isLocked }
+    }
+
     public var totalPagesCount: Int {
         documents.reduce(0) { $0 + $1.pages.count }
     }
@@ -177,6 +181,7 @@ public final class DocumentStore {
         from rawImages: [UIImage],
         title: String? = nil,
         category: DocumentCategory = .contract,
+        isLocked: Bool? = nil,
         autoDetectQuad: Bool = true,
         defaultFilter: ScanFilterMode = .ultraHD,
         autoOCR: Bool = true
@@ -217,12 +222,14 @@ public final class DocumentStore {
             : (category == .study ? L10n.tr("default_doc_prefix_note") : L10n.tr("default_doc_prefix_scan"))
         let docTitle = title ?? "\(prefix) \(formatter.string(from: Date()))"
 
+        let lockedFlag = isLocked ?? (category == .vault)
+        let semanticCategory: DocumentCategory = category == .vault ? .contract : category
         let doc = ScanDocument(
             id: docID,
             title: docTitle,
-            category: category,
+            category: semanticCategory,
             pages: pages,
-            isLocked: category == .vault
+            isLocked: lockedFlag
         )
         documents.insert(doc, at: 0)
         recentlyAddedDocumentID = docID
@@ -381,13 +388,27 @@ public final class DocumentStore {
     public func toggleLock(id: UUID) {
         guard let idx = documents.firstIndex(where: { $0.id == id }) else { return }
         documents[idx].isLocked.toggle()
-        if documents[idx].isLocked {
-            documents[idx].category = .vault
-        } else if documents[idx].category == .vault {
+        if !documents[idx].isLocked && documents[idx].category == .vault {
             documents[idx].category = .contract
         }
         documents[idx].updatedAt = Date()
         saveIndex()
+    }
+
+    public func setLocked(ids: [UUID], locked: Bool) {
+        let idSet = Set(ids)
+        var changed = false
+        for i in documents.indices where idSet.contains(documents[i].id) {
+            if documents[i].isLocked != locked {
+                documents[i].isLocked = locked
+                if !locked && documents[i].category == .vault {
+                    documents[i].category = .contract
+                }
+                documents[i].updatedAt = Date()
+                changed = true
+            }
+        }
+        if changed { saveIndex() }
     }
 
     public func movePages(in documentID: UUID, from source: IndexSet, to destination: Int) {

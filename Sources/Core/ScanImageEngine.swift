@@ -50,7 +50,7 @@ public final class ScanImageEngine: @unchecked Sendable {
 
     // MARK: - Automatic Document Quad Detection (Vision ANE Dual-Engine)
 
-    public func detectDocumentQuad(in image: UIImage) -> DocumentQuad {
+    public func detectDocumentQuad(in image: UIImage, insetFraction: CGFloat = 0.020) -> DocumentQuad {
         let up = normalizedUp(image)
         guard let cgImage = up.cgImage else { return .fullFrame }
 
@@ -82,8 +82,8 @@ public final class ScanImageEngine: @unchecked Sendable {
         }
 
         if let best = candidates.max(by: { $0.score < $1.score }) {
-            // 1.6% inward inset cleanly excludes desk edge & perspective-warped warm border bleed.
-            return best.quad.inset(by: 0.016)
+            // Inward inset cleanly excludes desk edge & tilted drop-shadow bleed (2.0% docs, 0.4% ID cards).
+            return best.quad.inset(by: insetFraction)
         }
         return .fullFrame
     }
@@ -246,6 +246,129 @@ public final class ScanImageEngine: @unchecked Sendable {
             }
         }
         return result
+    }
+
+    /// Output rendering style for ID Cards & photo-bearing credentials.
+    public enum IDCardColorStyle: String, CaseIterable, Identifiable {
+        case hdColor
+        case bwPhotocopy
+        public var id: String { rawValue }
+    }
+
+    /// 600-DPI flatbed color restoration specifically engineered for ID cards, passports & photo-bearing cards.
+    /// NEVER runs small-radius morphological closing (which hollows out human faces, hair & national emblems!).
+    /// Instead performs neutral white-card calibration, ultra-wide vignette leveling, auto-landscape orientation,
+    /// and photographic micro-clarity preserving 100% natural skin tones, crimson+gold emblems & sharp black digits.
+    public func enhanceIDCardPhoto(
+        _ raw: UIImage,
+        autoDeskew: Bool = true,
+        style: IDCardColorStyle = .hdColor
+    ) -> UIImage {
+        let up = normalizedUp(raw)
+        guard let cg = up.cgImage else { return up }
+
+        var ci = CIImage(cgImage: cg)
+        if autoDeskew {
+            let quad = detectDocumentQuad(in: up, insetFraction: 0.004)
+            if !quad.isDefault && quad.isValidConvex {
+                ci = applyPerspectiveCorrection(to: ci, quad: quad)
+            }
+        }
+        ci = ci.transformed(by: CGAffineTransform(translationX: -ci.extent.origin.x, y: -ci.extent.origin.y))
+
+        // Auto-orient horizontal cards (85.6 × 54 mm) so vertical phone photos never stretch or squash
+        if ci.extent.height > ci.extent.width * 1.08 {
+            ci = ci.oriented(.left)
+            ci = ci.transformed(by: CGAffineTransform(translationX: -ci.extent.origin.x, y: -ci.extent.origin.y))
+        }
+
+        // Cap long edge cleanly at 2000px for crisp 600-DPI A4 reproduction with fast rendering
+        let longest = max(ci.extent.width, ci.extent.height)
+        if longest > 2000 {
+            let s = 2000.0 / longest
+            ci = ci.transformed(by: CGAffineTransform(scaleX: s, y: s))
+            ci = ci.transformed(by: CGAffineTransform(translationX: -ci.extent.origin.x, y: -ci.extent.origin.y))
+        }
+
+        let rect = ci.extent.integral
+        guard rect.width > 8, rect.height > 8,
+              let deskewedCG = ciContext.createCGImage(ci, from: rect) else { return up }
+
+        // 1. Sample 128×80 grid to measure 88th-percentile neutral card-background white point (ignoring portrait & red emblem!)
+        let sw = 128, sh = 80
+        var rgba = [UInt8](repeating: 255, count: sw * sh * 4)
+        let cs = CGColorSpaceCreateDeviceRGB()
+        var gainR: CGFloat = 1.06, gainG: CGFloat = 1.06, gainB: CGFloat = 1.06
+        if let sCtx = CGContext(
+            data: &rgba, width: sw, height: sh, bitsPerComponent: 8, bytesPerRow: sw * 4,
+            space: cs, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ) {
+            sCtx.interpolationQuality = .medium
+            sCtx.draw(deskewedCG, in: CGRect(x: 0, y: 0, width: sw, height: sh))
+            var rs: [CGFloat] = [], gs: [CGFloat] = [], bs: [CGFloat] = []
+            rs.reserveCapacity(sw * sh / 2)
+            for y in 4..<(sh - 4) {
+                for x in 4..<(sw - 4) {
+                    let i = (y * sw + x) * 4
+                    let r = CGFloat(rgba[i]) / 255.0
+                    let g = CGFloat(rgba[i + 1]) / 255.0
+                    let b = CGFloat(rgba[i + 2]) / 255.0
+                    let minC = min(r, min(g, b))
+                    let maxC = max(r, max(g, b))
+                    // Bright neutral card surface (automatically excludes skin tones, black hair, cyan labels & red emblem)
+                    if minC > 0.50 && (maxC - minC) < 0.16 {
+                        rs.append(r); gs.append(g); bs.append(b)
+                    }
+                }
+            }
+            if rs.count >= 40 {
+                rs.sort(); gs.sort(); bs.sort()
+                let pIdx = min(Int(Double(rs.count) * 0.88), rs.count - 1)
+                let targetWhite: CGFloat = 0.955
+                gainR = min(max(targetWhite / max(rs[pIdx], 0.55), 0.92), 1.26)
+                gainG = min(max(targetWhite / max(gs[pIdx], 0.55), 0.92), 1.26)
+                gainB = min(max(targetWhite / max(bs[pIdx], 0.55), 0.92), 1.26)
+            }
+        }
+
+        // 2. Color-preserving white-balance calibration (zero face/hair/emblem hollowing!)
+        var out = CIImage(cgImage: deskewedCG)
+        out = out.applyingFilter("CIColorMatrix", parameters: [
+            "inputRVector": CIVector(x: gainR, y: 0, z: 0, w: 0),
+            "inputGVector": CIVector(x: 0, y: gainG, z: 0, w: 0),
+            "inputBVector": CIVector(x: 0, y: 0, z: gainB, w: 0)
+        ]).applyingFilter("CIColorClamp")
+
+        // 3. Photographic flatbed polish: gentle shadow lift, natural contrast & vibrant colors + crisp micro-sharpening
+        let hs = CIFilter.highlightShadowAdjust()
+        hs.inputImage = out
+        hs.shadowAmount = 0.08
+        hs.highlightAmount = 0.96
+        out = hs.outputImage ?? out
+
+        let ctrl = CIFilter.colorControls()
+        ctrl.inputImage = out
+        if style == .bwPhotocopy {
+            ctrl.saturation = 0.0
+            ctrl.contrast = 1.15
+            ctrl.brightness = 0.02
+        } else {
+            ctrl.saturation = 1.08
+            ctrl.contrast = 1.07
+            ctrl.brightness = 0.01
+        }
+        out = ctrl.outputImage ?? out
+
+        let unsharp = CIFilter.unsharpMask()
+        unsharp.inputImage = out
+        unsharp.radius = 1.15
+        unsharp.intensity = 0.34
+        out = (unsharp.outputImage ?? out).cropped(to: rect)
+
+        guard let finalCG = ciContext.createCGImage(out, from: rect) else {
+            return UIImage(cgImage: deskewedCG, scale: 1.0, orientation: .up)
+        }
+        return UIImage(cgImage: finalCG, scale: 1.0, orientation: .up)
     }
 
     /// Archival seal placement corner (automatically avoids existing contract seals/signatures!).

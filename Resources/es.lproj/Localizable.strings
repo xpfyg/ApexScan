@@ -206,3 +206,24 @@
 "size_kb_fmt" = "~%.0f KB";
 "demo_doc_title" = "Contrato de Arrendamiento y NDA";
 "demo_id_title" = "Copia Protegida ID 1:1 A4";
+
+// MARK: - ID Card True Color & Privacy Vault Workflow (v1.0.4)
+"id_color_mode" = "Color de escaneo";
+"id_mode_color" = "Color HD";
+"id_mode_bw" = "Blanco y negro";
+"id_vault_toggle" = "Guardar en Bóveda Privada";
+"id_vault_sub" = "Oculto del escritorio, protegido con Face ID";
+"vault_unlocked_count_fmt" = "Bóveda desbloqueada · %d privados";
+"vault_add_btn" = "Añadir";
+"vault_lock_now" = "Bloquear";
+"vault_empty_title" = "Tu Bóveda Privada está vacía";
+"vault_empty_desc" = "Los archivos movidos o escaneados aquí se ocultan del escritorio, se cifran localmente y se bloquean al salir.";
+"vault_import_existing_fmt" = "Mover documentos existentes (%d)";
+"vault_import_existing" = "Mover documentos existentes";
+"vault_scan_direct" = "Escanear directo a la Bóveda";
+"vault_picker_nav" = "Mover a la Bóveda Privada";
+"vault_picker_empty_title" = "No hay documentos sin bloquear";
+"vault_picker_empty_desc" = "Escanea un documento directo a la Bóveda o muévelo aquí en cualquier momento.";
+"vault_picker_confirm_fmt" = "Mover a la Bóveda (%d)";
+"vault_batch_move" = "Bóveda";
+"vault_batch_remove" = "Sacar";

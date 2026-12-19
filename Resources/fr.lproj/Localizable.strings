@@ -206,3 +206,24 @@
 "size_kb_fmt" = "~%.0f Ko";
 "demo_doc_title" = "Bail de Studio & Accord NDA";
 "demo_id_title" = "Copie Protégée ID 1:1 A4";
+
+// MARK: - ID Card True Color & Privacy Vault Workflow (v1.0.4)
+"id_color_mode" = "Couleur du scan";
+"id_mode_color" = "Couleur HD";
+"id_mode_bw" = "Copie N&B";
+"id_vault_toggle" = "Enregistrer dans le Coffre";
+"id_vault_sub" = "Masqué du bureau, protégé par Face ID";
+"vault_unlocked_count_fmt" = "Coffre déverrouillé · %d privés";
+"vault_add_btn" = "Ajouter";
+"vault_lock_now" = "Verrouiller";
+"vault_empty_title" = "Votre Coffre Privé est vide";
+"vault_empty_desc" = "Les documents déplacés ou scannés ici sont masqués du bureau, chiffrés localement et verrouillés en arrière-plan.";
+"vault_import_existing_fmt" = "Déplacer des documents (%d)";
+"vault_import_existing" = "Déplacer des documents";
+"vault_scan_direct" = "Scanner dans le Coffre";
+"vault_picker_nav" = "Déplacer dans le Coffre";
+"vault_picker_empty_title" = "Aucun document disponible";
+"vault_picker_empty_desc" = "Scannez un document directement dans le Coffre ou déplacez-le ici à tout moment.";
+"vault_picker_confirm_fmt" = "Déplacer (%d)";
+"vault_batch_move" = "Coffre";
+"vault_batch_remove" = "Retirer";

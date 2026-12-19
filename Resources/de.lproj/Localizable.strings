@@ -206,3 +206,24 @@
 "size_kb_fmt" = "~%.0f KB";
 "demo_doc_title" = "Studio-Mietvertrag & NDA";
 "demo_id_title" = "Ausweis-Schutzkopie 1:1 A4";
+
+// MARK: - ID Card True Color & Privacy Vault Workflow (v1.0.4)
+"id_color_mode" = "Scan-Farbe";
+"id_mode_color" = "HD-Farbe";
+"id_mode_bw" = "S/W-Kopie";
+"id_vault_toggle" = "Im Tresor speichern";
+"id_vault_sub" = "Vom Schreibtisch ausgeblendet, Face ID geschützt";
+"vault_unlocked_count_fmt" = "Tresor entsperrt · %d privat";
+"vault_add_btn" = "Hinzufügen";
+"vault_lock_now" = "Sperren";
+"vault_empty_title" = "Privater Tresor ist leer";
+"vault_empty_desc" = "Hierher verschobene oder gescannte Dateien werden ausgeblendet, lokal verschlüsselt und im Hintergrund sofort gesperrt.";
+"vault_import_existing_fmt" = "Vorhandene Dokumente verschieben (%d)";
+"vault_import_existing" = "Vorhandene Dokumente verschieben";
+"vault_scan_direct" = "Direkt in den Tresor scannen";
+"vault_picker_nav" = "In den Tresor verschieben";
+"vault_picker_empty_title" = "Keine offenen Dokumente";
+"vault_picker_empty_desc" = "Scannen Sie direkt in den Tresor oder verschieben Sie Dokumente jederzeit hierher.";
+"vault_picker_confirm_fmt" = "In Tresor verschieben (%d)";
+"vault_batch_move" = "Tresor";
+"vault_batch_remove" = "Entfernen";

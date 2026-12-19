@@ -206,3 +206,24 @@
 "size_kb_fmt" = "~%.0f KB";
 "demo_doc_title" = "Studio Lease & NDA Agreement";
 "demo_id_title" = "ID Card 1:1 A4 Protected Copy";
+
+// MARK: - ID Card True Color & Privacy Vault Workflow (v1.0.4)
+"id_color_mode" = "Scan Color";
+"id_mode_color" = "HD Color";
+"id_mode_bw" = "B&W Copy";
+"id_vault_toggle" = "Save to Privacy Vault";
+"id_vault_sub" = "Hidden from main desk, protected by Face ID";
+"vault_unlocked_count_fmt" = "Vault Unlocked · %d private";
+"vault_add_btn" = "Move In";
+"vault_lock_now" = "Lock Vault";
+"vault_empty_title" = "Privacy Vault is Empty";
+"vault_empty_desc" = "Files moved or scanned here are hidden from your main desk, stored with on-device hardware encryption, and auto-lock the moment you leave the app.";
+"vault_import_existing_fmt" = "Move Existing Documents (%d)";
+"vault_import_existing" = "Move Existing Documents";
+"vault_scan_direct" = "Scan Directly into Vault";
+"vault_picker_nav" = "Move into Privacy Vault";
+"vault_picker_empty_title" = "No Unlocked Documents Yet";
+"vault_picker_empty_desc" = "Scan a document or ID card directly into your Privacy Vault, or move files here anytime.";
+"vault_picker_confirm_fmt" = "Move to Vault (%d)";
+"vault_batch_move" = "Vault";
+"vault_batch_remove" = "Unvault";

@@ -738,11 +738,114 @@ final class ApexScanTests: XCTestCase {
             crop2x(synthCleaned, normRect: CGRect(x: 0.0, y: 0.90, width: 1.0, height: 0.10)).draw(in: CGRect(x: 24, y: 822, width: 1900, height: 220))
             ctx.stroke(CGRect(x: 24, y: 822, width: 1900, height: 220))
 
-            ("Real Contract Full Right Edge 200% (Top to Bottom)" as NSString).draw(at: CGPoint(x: 24, y: 1074), withAttributes: titleAttrs)
+            ("Real Right Edge 200%" as NSString).draw(at: CGPoint(x: 24, y: 1074), withAttributes: subAttrs)
             crop2x(ours, normRect: CGRect(x: 0.88, y: 0.0, width: 0.12, height: 1.0)).draw(in: CGRect(x: 24, y: 1110, width: 220, height: 380))
             ("Real Contract Full Bottom Edge 200% (Left to Right)" as NSString).draw(at: CGPoint(x: 280, y: 1074), withAttributes: titleAttrs)
             crop2x(ours, normRect: CGRect(x: 0.0, y: 0.88, width: 1.0, height: 0.12)).draw(in: CGRect(x: 280, y: 1110, width: 1644, height: 240))
         }
         try? edgeSheet.pngData()?.write(to: dirURL.appendingPathComponent("ultrahd_v12_edge_closeup_proof.png"))
+    }
+
+    // MARK: - 13. True-Color 600-DPI Flatbed ID Card Photo Restoration (Zero Portrait Hollowing!)
+
+    func testIDCardFlatbedColorRestorationPreservesPortraitAndEmblem() {
+        let fmt = UIGraphicsImageRendererFormat()
+        fmt.scale = 1.0
+        fmt.opaque = true
+        // Synthetic ID card with warm skin-tone face, pitch-black hair, vivid crimson emblem & crisp digits on dark mat
+        let cardW: CGFloat = 1200, cardH: CGFloat = 1600
+        let shot = UIGraphicsImageRenderer(size: CGSize(width: cardW, height: cardH), format: fmt).image { ctx in
+            let cg = ctx.cgContext
+            UIColor(red: 0.18, green: 0.22, blue: 0.14, alpha: 1.0).setFill()
+            cg.fill(CGRect(x: 0, y: 0, width: cardW, height: cardH))
+
+            // Horizontal 85.6x54mm card centered on dark green desk
+            let cardRect = CGRect(x: 110, y: 490, width: 980, height: 618)
+            let path = UIBezierPath(roundedRect: cardRect, cornerRadius: 34)
+            UIColor(red: 0.90, green: 0.91, blue: 0.93, alpha: 1.0).setFill()
+            path.fill()
+
+            // Pitch-black hair block + warm natural skin face oval (right third of card)
+            let hairRect = CGRect(x: cardRect.minX + 660, y: cardRect.minY + 110, width: 220, height: 110)
+            UIColor(red: 0.08, green: 0.08, blue: 0.09, alpha: 1.0).setFill()
+            cg.fill(hairRect)
+
+            let faceRect = CGRect(x: cardRect.minX + 680, y: cardRect.minY + 210, width: 180, height: 190)
+            UIColor(red: 0.85, green: 0.64, blue: 0.54, alpha: 1.0).setFill()
+            cg.fillEllipse(in: faceRect)
+
+            // Vivid crimson emblem (left corner)
+            let emblemRect = CGRect(x: cardRect.minX + 65, y: cardRect.minY + 65, width: 130, height: 130)
+            UIColor(red: 0.86, green: 0.14, blue: 0.14, alpha: 1.0).setFill()
+            cg.fillEllipse(in: emblemRect)
+
+            ("123456199508130000" as NSString).draw(
+                at: CGPoint(x: cardRect.minX + 180, y: cardRect.maxY - 95),
+                withAttributes: [.font: UIFont.monospacedSystemFont(ofSize: 38, weight: .bold), .foregroundColor: UIColor.black]
+            )
+        }
+
+        let restored = PDFExportEngine.shared.prepareIDCardImage(shot, autoDeskew: true, style: .hdColor)
+        XCTAssertGreaterThan(restored.size.width, restored.size.height, "ID card must be auto-oriented landscape")
+
+        let hairSample = averageRGB(in: restored, normalizedRect: CGRect(x: 0.72, y: 0.22, width: 0.12, height: 0.08))
+        let faceSample = averageRGB(in: restored, normalizedRect: CGRect(x: 0.74, y: 0.44, width: 0.08, height: 0.12))
+        let emblemSample = averageRGB(in: restored, normalizedRect: CGRect(x: 0.10, y: 0.16, width: 0.06, height: 0.08))
+        let cardBg = averageRGB(in: restored, normalizedRect: CGRect(x: 0.35, y: 0.35, width: 0.15, height: 0.15))
+
+        print(String(format: "[BENCH] ID Card Flatbed Color: HairLum=%.3f | FaceRGB=(%.2f,%.2f,%.2f) | EmblemR-G=%.2f | CardBg=%.3f",
+                     hairSample.luminance, faceSample.r, faceSample.g, faceSample.b, emblemSample.r - emblemSample.g, cardBg.luminance))
+
+        XCTAssertLessThan(hairSample.luminance, 0.30, "Human hair must stay rich dark, never hollowed out to white")
+        XCTAssertGreaterThan(faceSample.r - faceSample.b, 0.12, "Human face skin tone must retain natural warm color")
+        XCTAssertGreaterThan(emblemSample.r - emblemSample.g, 0.45, "National emblem must retain vivid crimson fidelity")
+        XCTAssertGreaterThan(cardBg.luminance, 0.88, "ID card surface must be clean bright flatbed white")
+
+        // Optional local-only verification on user-supplied ID photo paths (strictly via env, NEVER committed!)
+        let env = ProcessInfo.processInfo.environment
+        if let fPath = env["PURESCAN_LOCAL_ID_FRONT"], let bPath = env["PURESCAN_LOCAL_ID_BACK"], let outPath = env["PURESCAN_LOCAL_ID_OUT"],
+           let fRaw = UIImage(contentsOfFile: fPath), let bRaw = UIImage(contentsOfFile: bPath) {
+            let fClean = PDFExportEngine.shared.prepareIDCardImage(fRaw, autoDeskew: true, style: .hdColor)
+            let bClean = PDFExportEngine.shared.prepareIDCardImage(bRaw, autoDeskew: true, style: .hdColor)
+            let sheet = PDFExportEngine.shared.composeA4IDCardSheet(
+                front: fClean,
+                back: bClean,
+                watermark: WatermarkConfig(isEnabled: true, text: "仅供办理本次业务使用，他用无效", opacity: 0.18),
+                canvasWidth: 1654
+            )
+            try? sheet.jpegData(compressionQuality: 0.90)?.write(to: URL(fileURLWithPath: outPath))
+        }
+    }
+
+    // MARK: - 14. Privacy Vault Batch Move-In, Direct-to-Vault Scan & Category Preservation
+
+    @MainActor
+    func testPrivacyVaultBatchMoveAndCategoryPreservation() {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("ApexScanVaultTest_\(UUID().uuidString)", isDirectory: true)
+        let store = DocumentStore(storageDirectory: dir)
+        let img = ScanImageEngine.shared.generateSampleIDCard(isFront: true)
+
+        let idDoc = store.createDocument(from: [img], title: "My ID Card", category: .identity, autoDetectQuad: false, defaultFilter: .original, autoOCR: false)
+        let directVaultDoc = store.createDocument(from: [img], title: "Secret NDA", category: .contract, isLocked: true, autoDetectQuad: false, defaultFilter: .original, autoOCR: false)
+
+        XCTAssertEqual(store.count(for: .vault), 1)
+        XCTAssertEqual(store.unlockedDocuments.count, 1)
+        XCTAssertEqual(store.count(for: .identity), 1)
+
+        // Move existing ID card into Privacy Vault
+        store.setLocked(ids: [idDoc.id], locked: true)
+        XCTAssertEqual(store.count(for: .vault), 2)
+        XCTAssertEqual(store.count(for: .all), 0)
+        XCTAssertEqual(store.count(for: .identity), 0)
+        XCTAssertTrue(store.unlockedDocuments.isEmpty)
+
+        // Move ID card back out -> restores semantic category .identity!
+        store.setLocked(ids: [idDoc.id], locked: false)
+        XCTAssertEqual(store.count(for: .vault), 1)
+        XCTAssertEqual(store.count(for: .identity), 1)
+        XCTAssertEqual(store.documents.first(where: { $0.id == idDoc.id })?.category, .identity)
+        XCTAssertTrue(store.documents.first(where: { $0.id == directVaultDoc.id })?.isLocked == true)
+
+        try? FileManager.default.removeItem(at: dir)
     }
 }

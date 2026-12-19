@@ -206,3 +206,24 @@
 "size_kb_fmt" = "약 %.0f KB";
 "demo_doc_title" = "스튜디오 임대 및 비밀유지 계약서";
 "demo_id_title" = "신분증 1:1 A4 보안 사본";
+
+// MARK: - ID Card True Color & Privacy Vault Workflow (v1.0.4)
+"id_color_mode" = "스캔 색상";
+"id_mode_color" = "HD 컬러";
+"id_mode_bw" = "흑백 복사";
+"id_vault_toggle" = "보안 보관함에 저장";
+"id_vault_sub" = "홈 화면에서 숨김 · Face ID 보호";
+"vault_unlocked_count_fmt" = "보관함 잠금 해제됨 · %d개";
+"vault_add_btn" = "문서 넣기";
+"vault_lock_now" = "지금 잠금";
+"vault_empty_title" = "보안 보관함이 비어 있습니다";
+"vault_empty_desc" = "여기로 옮기거나 스캔한 문서는 홈에서 숨겨지며 기기 내 암호화 저장되고 백그라운드 전환 시 즉시 잠깁니다.";
+"vault_import_existing_fmt" = "기존 문서에서 옮기기 (%d개)";
+"vault_import_existing" = "기존 문서에서 옮기기";
+"vault_scan_direct" = "보관함으로 바로 스캔";
+"vault_picker_nav" = "보안 보관함으로 이동";
+"vault_picker_empty_title" = "이동할 문서가 없습니다";
+"vault_picker_empty_desc" = "보안 보관함으로 바로 스캔하거나 나중에 문서를 이동할 수 있습니다.";
+"vault_picker_confirm_fmt" = "보관함으로 이동 (%d)";
+"vault_batch_move" = "보관함";
+"vault_batch_remove" = "꺼내기";

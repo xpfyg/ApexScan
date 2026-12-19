@@ -157,16 +157,14 @@ public final class PDFExportEngine: @unchecked Sendable {
         return url
     }
 
-    /// Auto-deskews & cleans an ID card photo before composing onto exact 1:1 national-standard A4 sheet.
-    public func prepareIDCardImage(_ raw: UIImage, autoDeskew: Bool = true) -> UIImage {
-        let up = ScanImageEngine.shared.normalizedUp(raw)
-        let quad = autoDeskew ? ScanImageEngine.shared.detectDocumentQuad(in: up) : .fullFrame
-        return ScanImageEngine.shared.processPage(
-            rawImage: up,
-            quad: quad,
-            filterMode: .magicClean,
-            filterIntensity: 0.65
-        )
+    /// Auto-deskews & restores an ID card photo using true 600-DPI color-faithful flatbed restoration
+    /// (never hollows out human portraits, hair, or national emblems!).
+    public func prepareIDCardImage(
+        _ raw: UIImage,
+        autoDeskew: Bool = true,
+        style: ScanImageEngine.IDCardColorStyle = .hdColor
+    ) -> UIImage {
+        ScanImageEngine.shared.enhanceIDCardPhoto(raw, autoDeskew: autoDeskew, style: style)
     }
 
     /// Composes front + back ID card photos at exact 1:1 national standard size (85.6mm x 54mm)

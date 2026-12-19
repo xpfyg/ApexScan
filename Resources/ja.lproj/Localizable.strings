@@ -206,3 +206,24 @@
 "size_kb_fmt" = "約 %.0f KB";
 "demo_doc_title" = "スタジオ賃貸・秘密保持契約書";
 "demo_id_title" = "身分証 1:1 A4 透かしコピー";
+
+// MARK: - ID Card True Color & Privacy Vault Workflow (v1.0.4)
+"id_color_mode" = "スキャン色";
+"id_mode_color" = "HDカラー";
+"id_mode_bw" = "白黒コピー";
+"id_vault_toggle" = "プライバシー保管庫に保存";
+"id_vault_sub" = "メイン画面から非表示・Face ID保護";
+"vault_unlocked_count_fmt" = "保管庫を解除中 · %d 件";
+"vault_add_btn" = "追加";
+"vault_lock_now" = "今すぐロック";
+"vault_empty_title" = "保管庫にファイルがありません";
+"vault_empty_desc" = "ここに移動またはスキャンした書類はメイン画面から隠され、端末内で暗号化され、バックグラウンド時に自動ロックされます。";
+"vault_import_existing_fmt" = "既存の書類から移動（%d 件）";
+"vault_import_existing" = "既存の書類から移動";
+"vault_scan_direct" = "保管庫へ直接スキャン";
+"vault_picker_nav" = "保管庫へ移動する書類を選択";
+"vault_picker_empty_title" = "移動できる書類がありません";
+"vault_picker_empty_desc" = "保管庫へ直接スキャンするか、後から書類を移動できます。";
+"vault_picker_confirm_fmt" = "保管庫へ移動 (%d)";
+"vault_batch_move" = "保管庫へ";
+"vault_batch_remove" = "取り出す";

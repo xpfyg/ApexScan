@@ -206,3 +206,24 @@
 "size_kb_fmt" = "约 %.0f KB";
 "demo_doc_title" = "静安工作室租赁与保密协议";
 "demo_id_title" = "身份证 1:1 A4 防盗复印件";
+
+// MARK: - ID Card True Color & Privacy Vault Workflow (v1.0.4)
+"id_color_mode" = "扫描色彩";
+"id_mode_color" = "高清彩色";
+"id_mode_bw" = "黑白复印";
+"id_vault_toggle" = "存入隐私保险箱";
+"id_vault_sub" = "从主桌面隐藏，面容 ID 加密保护";
+"vault_unlocked_count_fmt" = "保险箱已解锁 · %d 份私密文档";
+"vault_add_btn" = "移入文档";
+"vault_lock_now" = "立即上锁";
+"vault_empty_title" = "隐私保险箱暂无文件";
+"vault_empty_desc" = "移入或扫描进来的证件与合同将自动从主桌面隐藏，仅本机硬件加密存储，切回后台自动秒锁。";
+"vault_import_existing_fmt" = "从已有文档移入（%d 份可选）";
+"vault_import_existing" = "从已有文档移入";
+"vault_scan_direct" = "直接扫描存入保险箱";
+"vault_picker_nav" = "选择要移入保险箱的文件";
+"vault_picker_empty_title" = "主桌面暂无可移入文档";
+"vault_picker_empty_desc" = "你可以直接扫描证件或合同存入保险箱，后续也可随时将任意文档移入。";
+"vault_picker_confirm_fmt" = "移入隐私保险箱 (%d)";
+"vault_batch_move" = "进保险箱";
+"vault_batch_remove" = "移出";

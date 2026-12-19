@@ -53,11 +53,44 @@ kernel void ultraHDV10Kernel(
     // Clean white cutoff separating glare thin strokes (0.840..0.916) from diffuse bleed-through (>= 0.930)
     float whiteCutoff = clamp(0.940f - 0.036f * t - p.brightness * 0.14f, 0.855f, 0.955f); // t=0.70 -> 0.9148
 
+    float nx = float(gid.x) / float(max(p.outSize.x, 1));
+    float ny = float(gid.y) / float(max(p.outSize.y, 1));
+    bool inExtremeBorder = (nx < 0.016f || nx > 0.984f || ny < 0.012f || ny > 0.988f);
+    bool inOuterMargin = (nx < 0.026f || nx > 0.974f || ny < 0.020f || ny > 0.980f);
+
+    // 0. Extreme Paper-Edge Debris & Warm Wood-Desk Bleed Cleanup (RUNS BEFORE RED-SEAL BRANCH!)
+    // Prevents tilted walnut/wood desk edge slivers from ever matching isRedSeal and surviving as orange border dots.
+    // Strictly checks in-bounds coordinates (never inflated by clamping) so dense top-edge text ("第一条") stays 100% intact.
+    if (inExtremeBorder && lum < whiteCutoff) {
+        bool isWarmEdgeBleed = (rgb.r > rgb.g + 0.015f) && (rgb.g >= rgb.b - 0.02f) && ((rgb.r - rgb.b) > 0.045f);
+        if (isWarmEdgeBleed) {
+            outTex.write(float4(1.0f, 1.0f, 1.0f, 1.0f), gid);
+            return;
+        }
+        int darkInBounds = 0;
+        for (int dy = -4; dy <= 4; dy += 2) {
+            for (int dx = -4; dx <= 4; dx += 2) {
+                int2 coord = pNorm + int2(dx, dy);
+                if (coord.x < 0 || coord.x > maxNorm.x || coord.y < 0 || coord.y > maxNorm.y) continue;
+                float3 nrgb = clamp(normTex.read(uint2(coord)).rgb, 0.0f, 1.0f);
+                if (dot(nrgb, float3(0.2126f, 0.7152f, 0.0722f)) < 0.86f) {
+                    darkInBounds += 1;
+                }
+            }
+        }
+        if (darkInBounds < 15) {
+            outTex.write(float4(1.0f, 1.0f, 1.0f, 1.0f), gid);
+            return;
+        }
+    }
+
     // 1. Hue-Ratio-Guarded Vivid Red Official Seal & Blue Pen Signature Preservation Branch
-    bool isRedSeal = (rgb.r > rgb.g + 0.16f) && (rgb.r > rgb.b + 0.22f)
+    bool isRedSeal = !inExtremeBorder
+                  && (rgb.r > rgb.g + 0.16f) && (rgb.r > rgb.b + 0.22f)
                   && ((rgb.r - rgb.g) > 1.8f * max(rgb.g - rgb.b, 0.0f))
                   && (lum < 0.84f);
-    bool isBlueInk = (rgb.b > rgb.r + 0.15f) && (rgb.b > rgb.g + 0.05f)
+    bool isBlueInk = !inExtremeBorder
+                  && (rgb.b > rgb.r + 0.15f) && (rgb.b > rgb.g + 0.05f)
                   && ((rgb.b - rgb.r) > 1.4f * max(rgb.r - rgb.g, 0.0f))
                   && (lum < 0.84f);
     if (isRedSeal || isBlueInk) {
@@ -71,42 +104,6 @@ kernel void ultraHDV10Kernel(
     }
 
     // 2. Ring-Gated Isolated Dust & Page-Margin Speckle Rejection (zero damage to strokes, endpoints, or edge text!)
-    // Checks the 16 pixels on the Chebyshev-distance-2 ring (5x5 perimeter):
-    // - Anywhere on page: faint isolated 1x1..2x2 gray specks (lum > 0.36) surrounded by all-white ring (>= 0.925) -> #FFFFFF.
-    //   Bold decimal points (lum < 0.30) and all connected strokes are 100% untouched.
-    // - Outer 2.6% page margin: tiny isolated <=3x3px border dust specks surrounded by all-white ring (>= 0.915) -> #FFFFFF.
-    //   Real edge text (e.g. "第一条", 18-36px wide connected strokes) always crosses the distance-2 ring and stays 100% intact.
-    float nx = float(gid.x) / float(max(p.outSize.x, 1));
-    float ny = float(gid.y) / float(max(p.outSize.y, 1));
-    bool inExtremeBorder = (nx < 0.015f || nx > 0.985f || ny < 0.010f || ny > 0.990f);
-    bool inOuterMargin = (nx < 0.026f || nx > 0.974f || ny < 0.020f || ny > 0.980f);
-
-    // Extreme 1.5% side / 1.0% top-bottom paper-edge debris & warm wood-desk bleed cleanup.
-    // Strictly checks in-bounds coordinates (never inflated by edge clamping) so dense top-edge text ("第一条") stays 100% intact.
-    if (inExtremeBorder && lum < whiteCutoff) {
-        // Warm brownish/orange desk bleed on outer paper border (never a vivid crimson official seal)
-        bool isWarmEdgeBleed = (rgb.r > rgb.g + 0.02f) && (rgb.g >= rgb.b) && ((rgb.r - rgb.b) > 0.05f);
-        if (isWarmEdgeBleed) {
-            outTex.write(float4(1.0f, 1.0f, 1.0f, 1.0f), gid);
-            return;
-        }
-        int darkInBounds = 0;
-        for (int dy = -4; dy <= 4; dy += 2) {
-            for (int dx = -4; dx <= 4; dx += 2) {
-                int2 coord = pNorm + int2(dx, dy);
-                if (coord.x < 0 || coord.x > maxNorm.x || coord.y < 0 || coord.y > maxNorm.y) continue;
-                float3 nrgb = clamp(normTex.read(uint2(coord)).rgb, 0.0f, 1.0f);
-                if (dot(nrgb, float3(0.2126f, 0.7152f, 0.0722f)) < 0.85f) {
-                    darkInBounds += 1;
-                }
-            }
-        }
-        if (darkInBounds < 14) {
-            outTex.write(float4(1.0f, 1.0f, 1.0f, 1.0f), gid);
-            return;
-        }
-    }
-
     if (lum < whiteCutoff && (lum > 0.36f || inOuterMargin)) {
         float ringThresh = inOuterMargin ? 0.915f : 0.925f;
         bool ringAllWhite = true;

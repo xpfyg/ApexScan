@@ -24,6 +24,8 @@ public struct HomeDeskView: View {
     @State private var showCameraScanner: Bool = false
     @State private var showIDCardStudio: Bool = false
     @State private var showPrivacySheet: Bool = false
+    @State private var showVaultImportSheet: Bool = false
+    @State private var vaultImportSelection: Set<UUID> = []
     @State private var photoPickerItems: [PhotosPickerItem] = []
 
     @State private var isSelectionMode: Bool = false
@@ -87,13 +89,26 @@ public struct HomeDeskView: View {
                                 .opacity(hasAppeared || reduceMotion ? 1 : 0)
                                 .animation(.easeOut(duration: 0.22).delay(reduceMotion ? 0 : 0.08), value: hasAppeared)
 
-                            // 5. Vault Gate / Empty Desk / 2-Column Tactile Paper Stacks
+                            // 5. Vault Gate / Unlocked Vault Controls / Empty Desk / 2-Column Tactile Paper Stacks
                             Group {
                                 if store.selectedCategory == .vault && !store.isVaultUnlocked {
                                     vaultLockedView
+                                } else if store.selectedCategory == .vault && store.isVaultUnlocked {
+                                    VStack(spacing: 14) {
+                                        vaultUnlockedActionBar
+                                        if store.filteredDocuments.isEmpty {
+                                            if !store.searchQuery.isEmpty {
+                                                emptySearchView
+                                            } else {
+                                                vaultEmptyUnlockedView
+                                            }
+                                        } else {
+                                            documentGrid
+                                        }
+                                    }
                                 } else if store.filteredDocuments.isEmpty && !store.searchQuery.isEmpty {
                                     emptySearchView
-                                } else if store.documents.isEmpty && store.selectedCategory != .vault {
+                                } else if store.documents.isEmpty {
                                     emptyFreshDeskView
                                 } else {
                                     documentGrid
@@ -182,7 +197,14 @@ public struct HomeDeskView: View {
                     onScanComplete: { images in
                         showCameraScanner = false
                         guard !images.isEmpty else { return }
-                        let doc = store.createDocument(from: images, autoDetectQuad: false, defaultFilter: .ultraHD)
+                        let inUnlockedVault = (store.selectedCategory == .vault && store.isVaultUnlocked)
+                        let doc = store.createDocument(
+                            from: images,
+                            category: .contract,
+                            isLocked: inUnlockedVault,
+                            autoDetectQuad: false,
+                            defaultFilter: .ultraHD
+                        )
                         if let first = doc.pages.first {
                             freshCapturedEditorTarget = FreshEditTarget(documentID: doc.id, page: first)
                         }
@@ -197,10 +219,13 @@ public struct HomeDeskView: View {
                 }
             }
             .sheet(isPresented: $showIDCardStudio) {
-                IDCardStudioView { doc in
+                IDCardStudioView(defaultLockToVault: store.selectedCategory == .vault && store.isVaultUnlocked) { doc in
                     triggerCardDropLanding(for: doc.id)
                     navigationPath.append(doc.id)
                 }
+            }
+            .sheet(isPresented: $showVaultImportSheet) {
+                vaultImportSheet
             }
             .sheet(isPresented: $showPrivacySheet) {
                 privacyManifestoSheet
@@ -230,7 +255,14 @@ public struct HomeDeskView: View {
                     await MainActor.run {
                         photoPickerItems = []
                         guard !loaded.isEmpty else { return }
-                        let doc = store.createDocument(from: loaded, autoDetectQuad: true, defaultFilter: .ultraHD)
+                        let inUnlockedVault = (store.selectedCategory == .vault && store.isVaultUnlocked)
+                        let doc = store.createDocument(
+                            from: loaded,
+                            category: .contract,
+                            isLocked: inUnlockedVault,
+                            autoDetectQuad: true,
+                            defaultFilter: .ultraHD
+                        )
                         if let first = doc.pages.first {
                             freshCapturedEditorTarget = FreshEditTarget(documentID: doc.id, page: first)
                         }
@@ -249,6 +281,13 @@ public struct HomeDeskView: View {
                 if ProcessInfo.processInfo.arguments.contains("--verify-multiselect") {
                     isSelectionMode = true
                     selectedDocIDs = Set(store.documents.prefix(2).map(\.id))
+                } else if ProcessInfo.processInfo.arguments.contains("--verify-vault-unlocked") {
+                    store.selectedCategory = .vault
+                    store.isVaultUnlocked = true
+                } else if ProcessInfo.processInfo.arguments.contains("--verify-vault-picker") {
+                    store.selectedCategory = .vault
+                    store.isVaultUnlocked = true
+                    showVaultImportSheet = true
                 }
             }
         }
@@ -590,6 +629,27 @@ public struct HomeDeskView: View {
             .disabled(selectedDocIDs.count < 2)
 
             Button {
+                let targetLock = store.selectedCategory != .vault
+                HapticsEngine.shared.success()
+                withAnimation(DeskTheme.snappySpring) {
+                    store.setLocked(ids: Array(selectedDocIDs), locked: targetLock)
+                    selectedDocIDs.removeAll()
+                    isSelectionMode = false
+                }
+            } label: {
+                let inVault = store.selectedCategory == .vault
+                VStack(spacing: 3) {
+                    Image(systemName: inVault ? "lock.open" : "lock.shield")
+                        .font(.system(size: 19, weight: .semibold))
+                    Text(L10n.tr(inVault ? "vault_batch_remove" : "vault_batch_move"))
+                        .font(.system(size: 11, weight: .semibold))
+                }
+                .foregroundStyle(selectedDocIDs.isEmpty ? DeskTheme.inkTertiary : DeskTheme.sage)
+                .frame(maxWidth: .infinity, minHeight: 52)
+            }
+            .disabled(selectedDocIDs.isEmpty)
+
+            Button {
                 exportSelectedBatchPDF()
             } label: {
                 VStack(spacing: 3) {
@@ -681,6 +741,209 @@ public struct HomeDeskView: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 56)
         .background(DeskTheme.cardSurface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
+
+    private var vaultUnlockedActionBar: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "lock.open.fill")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(DeskTheme.sage)
+            Text(L10n.fmt("vault_unlocked_count_fmt", store.count(for: .vault)))
+                .font(.system(size: 13, weight: .semibold))
+                .monospacedDigit()
+                .foregroundStyle(DeskTheme.inkPrimary)
+            Spacer()
+            Button {
+                HapticsEngine.shared.tick()
+                vaultImportSelection.removeAll()
+                showVaultImportSheet = true
+            } label: {
+                Label(L10n.tr("vault_add_btn"), systemImage: "plus")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 12)
+                    .frame(height: 32)
+                    .background(DeskTheme.sage, in: Capsule())
+            }
+            Button {
+                HapticsEngine.shared.tick()
+                withAnimation(DeskTheme.snappySpring) {
+                    store.lockVaultImmediately()
+                }
+            } label: {
+                Image(systemName: "lock.fill")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(DeskTheme.inkSecondary)
+                    .frame(width: 32, height: 32)
+                    .background(DeskTheme.subtleSurface, in: Circle())
+            }
+            .accessibilityLabel(L10n.tr("vault_lock_now"))
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .background(DeskTheme.cardSurface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(DeskTheme.sage.opacity(0.28), lineWidth: 1))
+    }
+
+    private var vaultEmptyUnlockedView: some View {
+        let unlockedCount = store.unlockedDocuments.count
+        return VStack(spacing: 14) {
+            Image(systemName: "lock.open.fill")
+                .font(.system(size: 40))
+                .foregroundStyle(DeskTheme.sage)
+            Text(L10n.tr("vault_empty_title"))
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(DeskTheme.inkPrimary)
+            Text(L10n.tr("vault_empty_desc"))
+                .font(.system(size: 13))
+                .foregroundStyle(DeskTheme.inkSecondary)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 16)
+
+            VStack(spacing: 10) {
+                Button {
+                    HapticsEngine.shared.tick()
+                    vaultImportSelection.removeAll()
+                    showVaultImportSheet = true
+                } label: {
+                    Label(
+                        unlockedCount > 0
+                            ? L10n.fmt("vault_import_existing_fmt", unlockedCount)
+                            : L10n.tr("vault_import_existing"),
+                        systemImage: "folder.badge.plus"
+                    )
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 46)
+                    .background(DeskTheme.sage, in: Capsule())
+                }
+
+                Button {
+                    triggerScanAction()
+                } label: {
+                    Label(L10n.tr("vault_scan_direct"), systemImage: "camera.viewfinder")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(DeskTheme.vermilion)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 44)
+                        .background(DeskTheme.vermilionTint, in: Capsule())
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 4)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 36)
+        .padding(.horizontal, 12)
+        .background(DeskTheme.cardSurface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(DeskTheme.hairline, lineWidth: 1))
+    }
+
+    private var vaultImportSheet: some View {
+        let candidates = store.unlockedDocuments
+        return NavigationStack {
+            Group {
+                if candidates.isEmpty {
+                    VStack(spacing: 14) {
+                        Image(systemName: "doc.badge.plus")
+                            .font(.system(size: 40))
+                            .foregroundStyle(DeskTheme.inkTertiary)
+                        Text(L10n.tr("vault_picker_empty_title"))
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundStyle(DeskTheme.inkPrimary)
+                        Text(L10n.tr("vault_picker_empty_desc"))
+                            .font(.system(size: 13))
+                            .foregroundStyle(DeskTheme.inkSecondary)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 28)
+                        Button {
+                            showVaultImportSheet = false
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                                triggerScanAction()
+                            }
+                        } label: {
+                            Label(L10n.tr("vault_scan_direct"), systemImage: "camera.viewfinder")
+                                .font(.system(size: 14, weight: .semibold))
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, 22)
+                                .frame(height: 44)
+                                .background(DeskTheme.vermilionGradient, in: Capsule())
+                        }
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else {
+                    VStack(spacing: 0) {
+                        List {
+                            ForEach(candidates) { doc in
+                                let picked = vaultImportSelection.contains(doc.id)
+                                Button {
+                                    HapticsEngine.shared.tick()
+                                    if picked { vaultImportSelection.remove(doc.id) } else { vaultImportSelection.insert(doc.id) }
+                                } label: {
+                                    HStack(spacing: 12) {
+                                        if let cover = doc.pages.first.flatMap({ store.loadImage(filename: $0.processedImageFilename) }) {
+                                            Image(uiImage: cover)
+                                                .resizable()
+                                                .scaledToFill()
+                                                .frame(width: 44, height: 58)
+                                                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(DeskTheme.hairline, lineWidth: 0.6))
+                                        }
+                                        VStack(alignment: .leading, spacing: 4) {
+                                            Text(doc.title)
+                                                .font(.system(size: 15, weight: .semibold))
+                                                .foregroundStyle(DeskTheme.inkPrimary)
+                                                .lineLimit(1)
+                                            Text("\(doc.category.localizedTitle) · \(L10n.fmt("page_count_fmt", doc.pageCount))")
+                                                .font(.system(size: 12))
+                                                .foregroundStyle(DeskTheme.inkSecondary)
+                                        }
+                                        Spacer()
+                                        Image(systemName: picked ? "checkmark.circle.fill" : "circle")
+                                            .font(.system(size: 22))
+                                            .foregroundStyle(picked ? DeskTheme.sage : DeskTheme.inkTertiary)
+                                    }
+                                    .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                        .listStyle(.insetGrouped)
+
+                        Button {
+                            HapticsEngine.shared.success()
+                            store.setLocked(ids: Array(vaultImportSelection), locked: true)
+                            vaultImportSelection.removeAll()
+                            showVaultImportSheet = false
+                        } label: {
+                            Text(L10n.fmt("vault_picker_confirm_fmt", vaultImportSelection.count))
+                                .font(.system(size: 16, weight: .bold))
+                                .foregroundStyle(.white)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 50)
+                                .background(
+                                    vaultImportSelection.isEmpty ? AnyShapeStyle(DeskTheme.inkTertiary.opacity(0.4)) : AnyShapeStyle(DeskTheme.sage),
+                                    in: RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                )
+                        }
+                        .disabled(vaultImportSelection.isEmpty)
+                        .padding(16)
+                        .background(DeskTheme.paperCanvas)
+                    }
+                }
+            }
+            .background(DeskTheme.paperCanvas.ignoresSafeArea())
+            .navigationTitle(L10n.tr("vault_picker_nav"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(L10n.tr("home_cancel")) { showVaultImportSheet = false }
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+        .presentationCornerRadius(24)
     }
 
     private var vaultLockedView: some View {
@@ -810,6 +1073,7 @@ public struct HomeDeskView: View {
 
     private func triggerScanAction() {
         HapticsEngine.shared.tick()
+        let inUnlockedVault = (store.selectedCategory == .vault && store.isVaultUnlocked)
         if DocumentCameraScannerView.isHardwareSupported {
             showCameraScanner = true
         } else {
@@ -819,7 +1083,14 @@ public struct HomeDeskView: View {
                 includeBleedThrough: true,
                 title: L10n.fmt("default_live_scan_fmt", Int.random(in: 100...999))
             )
-            let doc = store.createDocument(from: [synthetic], title: nil, category: .contract, autoDetectQuad: true, defaultFilter: .ultraHD)
+            let doc = store.createDocument(
+                from: [synthetic],
+                title: nil,
+                category: .contract,
+                isLocked: inUnlockedVault,
+                autoDetectQuad: true,
+                defaultFilter: .ultraHD
+            )
             if let first = doc.pages.first {
                 freshCapturedEditorTarget = FreshEditTarget(documentID: doc.id, page: first)
             }

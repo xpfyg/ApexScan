@@ -10,13 +10,19 @@ public struct IDCardStudioView: View {
     @Environment(DocumentStore.self) private var store
     @Environment(\.dismiss) private var dismiss
 
+    @State private var rawFrontImage: UIImage?
+    @State private var rawBackImage: UIImage?
     @State private var frontImage: UIImage?
     @State private var backImage: UIImage?
+    @State private var frontAutoDeskew: Bool = true
+    @State private var backAutoDeskew: Bool = true
     @State private var frontPicker: PhotosPickerItem?
     @State private var backPicker: PhotosPickerItem?
     @State private var cameraTarget: CardSide? = nil
 
-    @State private var watermark = WatermarkConfig(isEnabled: true, text: L10n.tr("wm_default"), opacity: 0.22)
+    @State private var colorStyle: ScanImageEngine.IDCardColorStyle = .hdColor
+    @State private var saveToVault: Bool
+    @State private var watermark = WatermarkConfig(isEnabled: true, text: L10n.tr("wm_default"), opacity: 0.18)
     @State private var previewSheet: UIImage?
     @State private var docTitle: String = L10n.tr("id_default_title")
 
@@ -36,7 +42,8 @@ public struct IDCardStudioView: View {
         ]
     }
 
-    public init(onCreated: @escaping (ScanDocument) -> Void) {
+    public init(defaultLockToVault: Bool = false, onCreated: @escaping (ScanDocument) -> Void) {
+        self._saveToVault = State(initialValue: defaultLockToVault)
         self.onCreated = onCreated
     }
 
@@ -84,14 +91,52 @@ public struct IDCardStudioView: View {
                         if frontImage == nil {
                             Button(L10n.tr("id_debug_demo")) {
                                 HapticsEngine.shared.tick()
-                                frontImage = ScanImageEngine.shared.generateSampleIDCard(isFront: true)
-                                backImage = ScanImageEngine.shared.generateSampleIDCard(isFront: false)
-                                rebuildPreview()
+                                rawFrontImage = ScanImageEngine.shared.generateSampleIDCard(isFront: true)
+                                rawBackImage = ScanImageEngine.shared.generateSampleIDCard(isFront: false)
+                                frontAutoDeskew = false
+                                backAutoDeskew = false
+                                reprocessCardsAndPreview()
                             }
                             .font(.system(size: 12, weight: .medium))
                             .foregroundStyle(DeskTheme.inkTertiary)
                         }
                         #endif
+                    }
+                    .padding(16)
+                    .background(DeskTheme.cardSurface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+
+                    // Color Mode (600-DPI True Color Portrait vs B&W Photocopy) + Privacy Vault Lock
+                    VStack(spacing: 12) {
+                        HStack {
+                            Label(L10n.tr("id_color_mode"), systemImage: "paintpalette")
+                                .font(.system(size: 14, weight: .semibold))
+                                .foregroundStyle(DeskTheme.inkPrimary)
+                            Spacer()
+                            Picker(L10n.tr("id_color_mode"), selection: $colorStyle) {
+                                Text(L10n.tr("id_mode_color")).tag(ScanImageEngine.IDCardColorStyle.hdColor)
+                                Text(L10n.tr("id_mode_bw")).tag(ScanImageEngine.IDCardColorStyle.bwPhotocopy)
+                            }
+                            .pickerStyle(.segmented)
+                            .frame(width: 176)
+                        }
+
+                        Divider()
+
+                        Toggle(isOn: $saveToVault) {
+                            HStack(spacing: 8) {
+                                Image(systemName: "lock.shield.fill")
+                                    .foregroundStyle(DeskTheme.sage)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(L10n.tr("id_vault_toggle"))
+                                        .font(.system(size: 14, weight: .semibold))
+                                        .foregroundStyle(DeskTheme.inkPrimary)
+                                    Text(L10n.tr("id_vault_sub"))
+                                        .font(.system(size: 11))
+                                        .foregroundStyle(DeskTheme.inkSecondary)
+                                }
+                            }
+                        }
+                        .tint(DeskTheme.sage)
                     }
                     .padding(16)
                     .background(DeskTheme.cardSurface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
@@ -188,19 +233,36 @@ public struct IDCardStudioView: View {
                     onScanComplete: { images in
                         cameraTarget = nil
                         guard let captured = images.first else { return }
-                        let cleaned = PDFExportEngine.shared.prepareIDCardImage(captured, autoDeskew: false)
-                        if side == .front { frontImage = cleaned } else { backImage = cleaned }
-                        rebuildPreview()
+                        if side == .front {
+                            rawFrontImage = captured
+                            frontAutoDeskew = false
+                        } else {
+                            rawBackImage = captured
+                            backAutoDeskew = false
+                        }
+                        reprocessCardsAndPreview()
                     },
                     onCancel: { cameraTarget = nil }
                 )
                 .ignoresSafeArea()
             }
             .onChange(of: frontPicker) { _, item in
-                loadAndPrepareCard(from: item) { frontImage = $0; rebuildPreview() }
+                loadRawCard(from: item) { img in
+                    rawFrontImage = img
+                    frontAutoDeskew = true
+                    reprocessCardsAndPreview()
+                }
             }
             .onChange(of: backPicker) { _, item in
-                loadAndPrepareCard(from: item) { backImage = $0; rebuildPreview() }
+                loadRawCard(from: item) { img in
+                    rawBackImage = img
+                    backAutoDeskew = true
+                    reprocessCardsAndPreview()
+                }
+            }
+            .onChange(of: colorStyle) { _, _ in
+                HapticsEngine.shared.tick()
+                reprocessCardsAndPreview()
             }
             .onChange(of: watermark) { _, _ in rebuildPreview() }
         }
@@ -273,16 +335,32 @@ public struct IDCardStudioView: View {
         .background(DeskTheme.cardSurface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
-    private func loadAndPrepareCard(from item: PhotosPickerItem?, completion: @escaping (UIImage?) -> Void) {
+    private func loadRawCard(from item: PhotosPickerItem?, completion: @escaping (UIImage?) -> Void) {
         guard let item else { return }
         Task {
             if let data = try? await item.loadTransferable(type: Data.self),
                let img = UIImage(data: data) {
-                let prepared = PDFExportEngine.shared.prepareIDCardImage(img, autoDeskew: true)
                 await MainActor.run {
                     HapticsEngine.shared.softTap()
-                    completion(prepared)
+                    completion(img)
                 }
+            }
+        }
+    }
+
+    private func reprocessCardsAndPreview() {
+        let style = colorStyle
+        let rf = rawFrontImage
+        let rb = rawBackImage
+        let fDeskew = frontAutoDeskew
+        let bDeskew = backAutoDeskew
+        Task.detached(priority: .userInitiated) {
+            let fOut = rf.map { PDFExportEngine.shared.prepareIDCardImage($0, autoDeskew: fDeskew, style: style) }
+            let bOut = rb.map { PDFExportEngine.shared.prepareIDCardImage($0, autoDeskew: bDeskew, style: style) }
+            await MainActor.run {
+                frontImage = fOut
+                backImage = bOut
+                rebuildPreview()
             }
         }
     }
@@ -305,10 +383,14 @@ public struct IDCardStudioView: View {
             watermark: watermark,
             canvasWidth: 1654
         )
+        if saveToVault {
+            store.isVaultUnlocked = true
+        }
         let doc = store.createDocument(
             from: [hiRes],
             title: docTitle,
             category: .identity,
+            isLocked: saveToVault,
             autoDetectQuad: false,
             defaultFilter: .original
         )

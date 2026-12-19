@@ -119,9 +119,27 @@ final class FramePacingProbe: NSObject {
         let maxHz = UIScreen.main.maximumFramesPerSecond
         let budgetMs = (1000.0 / Double(max(maxHz, 60))) * 1.25
         let dropped = deltas.filter { $0 > budgetMs }.count
+
+        // Warmed steady-state window (excluding initial 0.50s cold-start launch frames)
+        let warmStart = timestamps.first! + 0.50
+        let warmTs = timestamps.filter { $0 >= warmStart }
+        var warmSummary = ""
+        if warmTs.count >= 5 {
+            let warmDeltas = zip(warmTs.dropFirst(), warmTs).map { ($0 - $1) * 1000.0 }.sorted()
+            let warmElapsed = warmTs.last! - warmTs.first!
+            let warmFPS = Double(warmTs.count - 1) / max(warmElapsed, 0.001)
+            let warmMed = warmDeltas[warmDeltas.count / 2]
+            let warmP95 = warmDeltas[min(Int(Double(warmDeltas.count) * 0.95), warmDeltas.count - 1)]
+            let warmDropped = warmDeltas.filter { $0 > budgetMs }.count
+            warmSummary = String(
+                format: "\n[FPS_PROBE_WARM] frames=%d | elapsed=%.2fs | avgFPS=%.2f | medianFrame=%.2fms | p95Frame=%.2fms | overBudgetFrames=%d",
+                warmTs.count, warmElapsed, warmFPS, warmMed, warmP95, warmDropped
+            )
+        }
+
         let report = String(
-            format: "[FPS_PROBE] maxDisplayHz=%dHz | frames=%d | elapsed=%.2fs | avgFPS=%.2f | medianFrame=%.2fms | p95Frame=%.2fms | overBudgetFrames=%d",
-            maxHz, timestamps.count, elapsed, avgFPS, medMs, p95Ms, dropped
+            format: "[FPS_PROBE] maxDisplayHz=%dHz | frames=%d | elapsed=%.2fs | avgFPS=%.2f | medianFrame=%.2fms | p95Frame=%.2fms | overBudgetFrames=%d%@",
+            maxHz, timestamps.count, elapsed, avgFPS, medMs, p95Ms, dropped, warmSummary
         )
         print(report)
         let outURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
