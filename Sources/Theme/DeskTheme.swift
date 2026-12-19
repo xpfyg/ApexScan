@@ -632,6 +632,9 @@ public struct PaperStackCard: View {
     public let isSelectionMode: Bool
     public let isPressed: Bool
 
+    @ScaledMetric(relativeTo: .body) private var rawCardTypeScale: CGFloat = 1.0
+    private var cardTypeScale: CGFloat { min(max(rawCardTypeScale, 0.95), 1.28) }
+
     public init(
         document: ScanDocument,
         coverImage: UIImage?,
@@ -763,15 +766,16 @@ public struct PaperStackCard: View {
             // Title (up to 2 crisp lines) + Category Dot & Relative Time
             VStack(alignment: .leading, spacing: 5) {
                 Text(document.title)
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(.system(size: 15 * cardTypeScale, weight: .semibold))
                     .foregroundStyle(DeskTheme.inkPrimary)
                     .lineLimit(2)
                     .lineSpacing(2)
+                    .minimumScaleFactor(0.88)
                     .fixedSize(horizontal: false, vertical: true)
 
                 if let snippet = searchHighlightLine, !searchQuery.isEmpty {
                     highlightedSnippet(snippet, query: searchQuery)
-                        .font(.system(size: 11))
+                        .font(.system(size: 11 * cardTypeScale))
                         .lineLimit(2)
                 }
 
@@ -780,16 +784,17 @@ public struct PaperStackCard: View {
                         .fill(document.category.dotColor)
                         .frame(width: 6, height: 6)
                     Text(document.category.localizedTitle)
-                        .font(.system(size: 12, weight: .medium))
+                        .font(.system(size: 12 * cardTypeScale, weight: .medium))
                         .foregroundStyle(DeskTheme.inkSecondary)
                     Text("·")
                         .foregroundStyle(DeskTheme.inkTertiary)
                     Text(Self.relativeTimeString(for: document.updatedAt))
-                        .font(.system(size: 12))
+                        .font(.system(size: 12 * cardTypeScale))
                         .monospacedDigit()
                         .foregroundStyle(DeskTheme.inkSecondary)
                 }
                 .lineLimit(1)
+                .minimumScaleFactor(0.85)
             }
             .padding(.horizontal, 4)
             .padding(.bottom, 2)

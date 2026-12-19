@@ -1004,25 +1004,25 @@ public struct PageEditorView: View {
 
     private func loupeView(rawImage: UIImage, fitted: CGSize, focus: CGPoint) -> some View {
         let zoom: CGFloat = 2.5
-        return ZStack {
-            Image(uiImage: rawImage)
-                .resizable()
-                .frame(width: fitted.width * zoom, height: fitted.height * zoom)
-                .offset(
-                    x: (fitted.width / 2 - focus.x) * zoom,
-                    y: (fitted.height / 2 - focus.y) * zoom
-                )
-            Path { p in
-                p.move(to: CGPoint(x: 48, y: 28)); p.addLine(to: CGPoint(x: 48, y: 68))
-                p.move(to: CGPoint(x: 28, y: 48)); p.addLine(to: CGPoint(x: 68, y: 48))
+        return Image(uiImage: rawImage)
+            .resizable()
+            .frame(width: fitted.width * zoom, height: fitted.height * zoom)
+            .offset(
+                x: (fitted.width / 2 - focus.x) * zoom,
+                y: (fitted.height / 2 - focus.y) * zoom
+            )
+            .frame(width: 96, height: 96)
+            .clipShape(Circle())
+            .overlay {
+                Path { p in
+                    p.move(to: CGPoint(x: 48, y: 26)); p.addLine(to: CGPoint(x: 48, y: 70))
+                    p.move(to: CGPoint(x: 26, y: 48)); p.addLine(to: CGPoint(x: 70, y: 48))
+                }
+                .stroke(DeskTheme.vermilion, lineWidth: 1.6)
             }
-            .stroke(DeskTheme.vermilion, lineWidth: 1.5)
-        }
-        .frame(width: 96, height: 96)
-        .clipShape(Circle())
-        .overlay(Circle().strokeBorder(Color.white, lineWidth: 3))
-        .overlay(Circle().strokeBorder(DeskTheme.vermilion, lineWidth: 1.5))
-        .paperElevation()
+            .overlay(Circle().strokeBorder(Color.white, lineWidth: 3))
+            .overlay(Circle().strokeBorder(DeskTheme.vermilion, lineWidth: 1.5))
+            .paperElevation()
     }
 
     private var cropBottomBar: some View {

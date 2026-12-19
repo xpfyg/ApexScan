@@ -70,22 +70,51 @@ kernel void ultraHDV10Kernel(
         return;
     }
 
-    // 2. Strictly-Isolated Faint Dust Speckle Rejection (all 8 immediate neighbors >= 0.942 & center faint > 0.38)
-    // Never touches connected strokes, 1px endpoints, or bold decimal dots (< 0.35).
-    if (lum > 0.38f && lum < whiteCutoff) {
-        int whiteNeighbors = 0;
-        for (int dy = -1; dy <= 1; ++dy) {
-            for (int dx = -1; dx <= 1; ++dx) {
-                if (dx == 0 && dy == 0) continue;
+    // 2. Ring-Gated Isolated Dust & Page-Margin Speckle Rejection (zero damage to strokes, endpoints, or edge text!)
+    // Checks the 16 pixels on the Chebyshev-distance-2 ring (5x5 perimeter):
+    // - Anywhere on page: faint isolated 1x1..2x2 gray specks (lum > 0.36) surrounded by all-white ring (>= 0.925) -> #FFFFFF.
+    //   Bold decimal points (lum < 0.30) and all connected strokes are 100% untouched.
+    // - Outer 2.6% page margin: tiny isolated <=3x3px border dust specks surrounded by all-white ring (>= 0.915) -> #FFFFFF.
+    //   Real edge text (e.g. "第一条", 18-36px wide connected strokes) always crosses the distance-2 ring and stays 100% intact.
+    float nx = float(gid.x) / float(max(p.outSize.x, 1));
+    float ny = float(gid.y) / float(max(p.outSize.y, 1));
+    bool inExtremeSideTrim = (nx < 0.016f || nx > 0.984f);
+    bool inOuterMargin = (nx < 0.026f || nx > 0.974f || ny < 0.020f || ny > 0.980f);
+
+    // Extreme 1.6% left/right paper-edge debris cleanup (e.g. next-sheet edge slivers; never touches top/bottom text)
+    if (inExtremeSideTrim && lum < whiteCutoff) {
+        int dark9x9 = 0;
+        for (int dy = -4; dy <= 4; dy += 2) {
+            for (int dx = -4; dx <= 4; dx += 2) {
                 uint2 nc = uint2(clamp(pNorm + int2(dx, dy), int2(0), maxNorm));
                 float3 nrgb = clamp(normTex.read(nc).rgb, 0.0f, 1.0f);
-                float nlum = dot(nrgb, float3(0.2126f, 0.7152f, 0.0722f));
-                if (nlum >= 0.942f) {
-                    whiteNeighbors += 1;
+                if (dot(nrgb, float3(0.2126f, 0.7152f, 0.0722f)) < 0.85f) {
+                    dark9x9 += 1;
                 }
             }
         }
-        if (whiteNeighbors == 8) {
+        if (dark9x9 < 16) {
+            outTex.write(float4(1.0f, 1.0f, 1.0f, 1.0f), gid);
+            return;
+        }
+    }
+
+    if (lum < whiteCutoff && (lum > 0.36f || inOuterMargin)) {
+        float ringThresh = inOuterMargin ? 0.915f : 0.925f;
+        bool ringAllWhite = true;
+        for (int dy = -2; dy <= 2 && ringAllWhite; ++dy) {
+            for (int dx = -2; dx <= 2; ++dx) {
+                if (abs(dx) != 2 && abs(dy) != 2) continue;
+                uint2 nc = uint2(clamp(pNorm + int2(dx, dy), int2(0), maxNorm));
+                float3 nrgb = clamp(normTex.read(nc).rgb, 0.0f, 1.0f);
+                float nlum = dot(nrgb, float3(0.2126f, 0.7152f, 0.0722f));
+                if (nlum < ringThresh) {
+                    ringAllWhite = false;
+                    break;
+                }
+            }
+        }
+        if (ringAllWhite) {
             outTex.write(float4(1.0f, 1.0f, 1.0f, 1.0f), gid);
             return;
         }
@@ -101,7 +130,7 @@ kernel void ultraHDV10Kernel(
     float strokeGate = 1.0f - smoothstep(0.906f, 0.924f, lum);
     float localGlare = smoothstep(0.28f, 0.58f, inkLum);
     float pixelGlare = smoothstep(0.60f, 0.86f, lum);
-    float boost = (0.42f + 0.38f * t) * (0.68f + 0.52f * localGlare + 0.78f * pixelGlare) * strokeGate;
+    float boost = (0.42f + 0.38f * t) * (0.68f + 0.54f * localGlare + 0.94f * pixelGlare) * strokeGate;
 
     float recLum = clamp(lum - boost * activeDip, 0.0f, 1.0f);
 

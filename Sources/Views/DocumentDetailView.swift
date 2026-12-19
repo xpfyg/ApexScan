@@ -31,8 +31,8 @@ public struct DocumentDetailView: View {
 
     // Paper dip impact animation synced with Vermilion Seal
     @State private var paperImpactOffset: CGFloat = 0
-    @State private var showVermilionSeal: Bool = false
-    @State private var freezeStampImpact: Bool = false
+    @State private var showVermilionSeal: Bool = ProcessInfo.processInfo.arguments.contains("--verify-stamp-impact")
+    @State private var freezeStampImpact: Bool = ProcessInfo.processInfo.arguments.contains("--verify-stamp-impact")
 
     // Export Sheet State
     @State private var exportFormat: ExportFormat = .pdf
@@ -122,9 +122,13 @@ public struct DocumentDetailView: View {
                             if let target = blocks.first(where: { $0.text.count >= 8 && $0.y > 0.25 && $0.y < 0.65 })
                                 ?? blocks.first(where: { $0.text.count >= 6 }) {
                                 selectedOCRBlock = target
-                                // Center zoomed viewport cleanly onto the highlighted sentence
+                                // Center zoomed viewport horizontally & vertically onto the highlighted sentence
+                                let dx = (0.50 - (CGFloat(target.x) + CGFloat(target.width) / 2)) * 305 * zoomScale
                                 let dy = (0.50 - (CGFloat(target.y) + CGFloat(target.height) / 2)) * 420 * zoomScale
-                                panOffset = CGSize(width: 0, height: min(max(dy, -220), 220))
+                                panOffset = CGSize(
+                                    width: min(max(dx, -220), 220),
+                                    height: min(max(dy, -220), 220)
+                                )
                                 basePanOffset = panOffset
                             }
                         }
@@ -263,7 +267,7 @@ public struct DocumentDetailView: View {
                                 .padding(.vertical, 5)
                                 .background(DeskTheme.overlayPillDark, in: Capsule())
                                 .padding(.trailing, 18)
-                                .padding(.top, 12)
+                                .padding(.top, selectedOCRBlock == nil ? 12 : 56)
                         }
                         Spacer()
                     }

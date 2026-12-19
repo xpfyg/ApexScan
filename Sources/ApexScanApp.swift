@@ -55,7 +55,7 @@ struct ApexScanApp: App {
     }
 
     private var forcedDynamicTypeSize: DynamicTypeSize {
-        ProcessInfo.processInfo.arguments.contains("--verify-large-type") ? .xLarge : .large
+        ProcessInfo.processInfo.arguments.contains("--verify-large-type") ? .xxLarge : .large
     }
 
     @ViewBuilder

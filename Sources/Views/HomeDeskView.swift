@@ -15,6 +15,9 @@ public struct HomeDeskView: View {
     @Environment(DocumentStore.self) private var store
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .body) private var rawTypeScale: CGFloat = 1.0
+
+    private var typeScale: CGFloat { min(max(rawTypeScale, 0.95), 1.32) }
 
     @Namespace private var categoryNS
 
@@ -106,8 +109,8 @@ public struct HomeDeskView: View {
                         .padding(.horizontal, 20)
                         .padding(.top, 6)
                     }
+                    .clipped()
                     .modifier(ScrollDirectionDockModifier(isSelectionMode: isSelectionMode, isDockHidden: $isDockHidden))
-                    .background(DeskTheme.paperCanvas.ignoresSafeArea())
                     .onAppear {
                         let args = ProcessInfo.processInfo.arguments
                         if args.contains("--verify-scroll-bottom") {
@@ -117,23 +120,38 @@ public struct HomeDeskView: View {
                                 }
                             }
                         } else if args.contains("--verify-drop-demo") {
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) {
-                                if let firstID = store.documents.first?.id {
-                                    triggerCardDropLanding(for: firstID)
-                                }
+                            // 1. Drop a brand-new scanned document onto the desk (t=1.5s)
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                                let freshImg = ScanImageEngine.shared.generateRealisticSampleScan(
+                                    includePerspectiveDesk: false,
+                                    includeHardHandShadow: false,
+                                    includeBleedThrough: false,
+                                    title: "Q4 Architecture Brief"
+                                )
+                                let freshDoc = store.createDocument(
+                                    from: [freshImg],
+                                    title: "Q4 Architecture Brief",
+                                    category: .study,
+                                    autoDetectQuad: false,
+                                    defaultFilter: .ultraHD
+                                )
+                                triggerCardDropLanding(for: freshDoc.id)
                             }
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                            // 2. Enter multi-select (t=3.0s)
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
                                 withAnimation(DeskTheme.snappySpring) {
                                     isSelectionMode = true
                                     selectedDocIDs = Set(store.documents.prefix(2).map(\.id))
                                 }
                             }
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 3.2) {
+                            // 3. Staple-merge selected documents into a multi-page stack (t=4.2s)
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 4.2) {
                                 performStapleMerge()
                             }
                         }
                     }
                 }
+                .background(DeskTheme.paperCanvas.ignoresSafeArea())
 
                 // Floating Capture Dock OR Multi-Select Action Bar
                 if isSelectionMode {
@@ -232,8 +250,10 @@ public struct HomeDeskView: View {
     private var headerRow: some View {
         HStack(alignment: .center) {
             Text("ApexScan")
-                .font(.system(size: 30, weight: .heavy))
+                .font(.system(size: 30 * typeScale, weight: .heavy))
                 .foregroundStyle(DeskTheme.inkPrimary)
+                .minimumScaleFactor(0.85)
+                .lineLimit(1)
 
             Spacer()
 
@@ -245,7 +265,7 @@ public struct HomeDeskView: View {
                         selectedDocIDs.removeAll()
                     }
                 }
-                .font(.system(size: 15, weight: .semibold))
+                .font(.system(size: 15 * typeScale, weight: .semibold))
                 .foregroundStyle(DeskTheme.vermilion)
                 .frame(minWidth: 44, minHeight: 44)
             } else {
@@ -263,7 +283,7 @@ public struct HomeDeskView: View {
                 .accessibilityLabel(L10n.tr("home_privacy_a11y"))
             }
         }
-        .frame(height: 52)
+        .frame(minHeight: 52)
     }
 
     private var subtitleRow: some View {
@@ -272,12 +292,14 @@ public struct HomeDeskView: View {
                 .monospacedDigit()
                 .contentTransition(.numericText())
             Image(systemName: "lock.fill")
-                .font(.system(size: 10, weight: .semibold))
+                .font(.system(size: 10 * typeScale, weight: .semibold))
                 .foregroundStyle(DeskTheme.sage)
             Text(L10n.tr("home_local_only"))
         }
-        .font(.system(size: 13, weight: .regular))
+        .font(.system(size: 13 * typeScale, weight: .regular))
         .foregroundStyle(DeskTheme.inkSecondary)
+        .lineLimit(2)
+        .minimumScaleFactor(0.9)
     }
 
     // MARK: - Search & Category Strip (Designer Spec §2.3)
@@ -288,7 +310,7 @@ public struct HomeDeskView: View {
                 .font(.system(size: 16, weight: .medium))
                 .foregroundStyle(DeskTheme.inkTertiary)
             TextField(L10n.tr("home_search_placeholder"), text: query)
-                .font(.system(size: 15))
+                .font(.system(size: 15 * typeScale))
                 .foregroundStyle(DeskTheme.inkPrimary)
             if !query.wrappedValue.isEmpty {
                 Button {
@@ -301,7 +323,7 @@ public struct HomeDeskView: View {
             }
         }
         .padding(.horizontal, 14)
-        .frame(height: 44)
+        .frame(minHeight: max(44, 42 * typeScale))
         .background(DeskTheme.subtleSurface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 
@@ -317,17 +339,17 @@ public struct HomeDeskView: View {
                     } label: {
                         HStack(spacing: 5) {
                             Text(cat.localizedTitle)
-                                .font(.system(size: 13, weight: .semibold))
+                                .font(.system(size: 13 * typeScale, weight: .semibold))
                             if count > 0 {
                                 Text("\(count)")
-                                    .font(.system(size: 12, weight: .medium))
+                                    .font(.system(size: 12 * typeScale, weight: .medium))
                                     .monospacedDigit()
                                     .foregroundStyle(active ? DeskTheme.paperCanvas.opacity(0.75) : DeskTheme.inkTertiary)
                             }
                         }
                         .foregroundStyle(active ? DeskTheme.paperCanvas : DeskTheme.inkPrimary)
                         .padding(.horizontal, 14)
-                        .frame(height: 34)
+                        .frame(height: max(34, 32 * typeScale))
                         .background {
                             if active {
                                 Capsule()
@@ -452,7 +474,7 @@ public struct HomeDeskView: View {
                     .font(.system(size: 28, weight: .light))
                     .foregroundStyle(DeskTheme.inkTertiary)
                 Text(L10n.tr("home_new_scan"))
-                    .font(.system(size: 13, weight: .medium))
+                    .font(.system(size: 13 * typeScale, weight: .medium))
                     .foregroundStyle(DeskTheme.inkSecondary)
                 Spacer()
             }
