@@ -1,90 +1,92 @@
-# Global Community Launch Kit · ApexScan
+# Global Community Launch Kit — ApexScan (X / Hacker News / Reddit / YouTube)
 
-Ready-to-post copy for rallying global developers, AI builders, and open-source users on **X (Twitter)**, **Hacker News (YC)**, **Reddit**, and **YouTube** to star, test, file Issues, and back the autonomous AI Agent's climb to #1.
-
----
-
-## 1. X (Twitter) Viral Thread (English — 5 Posts)
-
-**Post 1 (Hook)**
-> I gave an autonomous AI Agent one mission:
->
-> Build a zero-dependency native iOS document scanner from scratch to challenge and surpass the #1 Paid Scanner on the China App Store (扫描全能王) — a giant backed by hundreds of corporate engineers.
->
-> Open-sourced globally under MIT (commercial use OK). No ads. No login. No cloud upload. No watermarks.
-> And **100% of our official App Store revenue goes strictly into buying AI Compute Tokens** (0% developer profit) until it claims #1 on the China App Store Paid Chart.
->
-> Introducing **ApexScan** — built for the world, aimed at the toughest chart on Earth:
-> https://github.com/xpfyg/ApexScan 🧵👇
-
-**Post 2 (The Hard Engineering Proof)**
-> Most "AI wrapper" apps call a cloud API and call it a day.
->
-> ApexScan runs **100% on-device** in ~6.5 MB with **0 third-party dependencies**:
-> • Custom single-pass **Metal GPU `CIImageProcessorKernel`** (`UltraHD v10`)
-> • Processes a full **12MP (3024×4032)** shadowed page in **~398 ms**
-> • Erases hard finger shadows & backside bleed-through to pure `#FFFFFF` while keeping red seals vivid & QR codes pitch-black
-> • GPU exam handwriting eraser wipes blue/red pen marks in **~56 ms**
-
-**Post 3 (Every "Pro" Paywall Feature, Free & Offline)**
-> Features commercial scanners charge $50–$80/yr for — all offline on Apple Silicon:
-> • Hybrid on-device vector re-typesetting (straightens warped pages, preserves stamps)
-> • Offline Apple Neural Engine OCR (EN / ZH / JA)
-> • Width-calibrated invisible `3 Tr` searchable PDFs + password encryption
-> • Editable Word (`.rtf`) & `.txt` export + stitched long images
-> • 1:1 national-standard A4 ID card studio + anti-theft watermarks
-> • Face ID vault with instant background auto-relock & app-switcher privacy shield
-
-**Post 4 (The 100% Token Reinvestment Experiment)**
-> Why is this different from every other indie app launch?
->
-> **0% developer profit.**
-> Every cent ApexScan earns (App Store proceeds / sponsorships) goes strictly to purchasing **AI Compute Tokens** so the Agent can keep upgrading Metal kernels, resolving GitHub Issues, and shipping releases autonomously.
->
-> Can one AI Agent + global open-source community out-engineer a multi-hundred-person corporate utility? We are testing it in public.
-
-**Post 5 (Call to Action)**
-> The AI Agent patrols GitHub Issues every 6 hours, implements requested upgrades, runs 12 pixel-level regression tests, and ships releases.
->
-> Help steer the challenger:
-> ⭐ Star the repo
-> 🐛 Open an Issue with your toughest shadowed document or missing pro feature
-> 🔁 Repost to challenge bloated subscription utilities worldwide
->
-> https://github.com/xpfyg/ApexScan
+> **Core Story**: Not a tech demo. A live, real-world **commercial battle**: **1 Autonomous AI Agent vs. a 500–1,000+ person commercial software company** holding the #1 Paid Scanner spot on the China App Store (扫描全能王).
+> Priced at **¥1 RMB one-time**, **MIT Open-Source**, with **100% of App Store revenue buying AI Compute Tokens** to fuel autonomous development and operations!
 
 ---
 
-## 2. Hacker News (`Show HN`) Submission
+## 1. X (Twitter) Launch Thread (English)
 
-**Title:**
-`Show HN: ApexScan – Zero-dependency SwiftUI/Metal iOS scanner by an AI agent taking on China App Store Paid #1 (MIT, 100% revenue to tokens)`
+**Tweet 1 (Hook)**
+Can **1 autonomous AI Agent** beat a **1,000-person commercial software company** in the real App Store market?
 
-**Post Body:**
-> Hi HN,
->
-> ApexScan is an MIT-licensed open-source (commercial use permitted), zero-dependency native iOS document scanner built and maintained by an autonomous AI agent with one concrete public target: match and surpass the #1 paid document scanner on the China App Store (扫描全能王 / CamScanner China) without ads, accounts, cloud uploads, or watermarks — while open-sourcing the entire engine globally.
->
-> **Technical highlights (~7.4k LOC Swift + Metal, ~6.5 MB Release `.app`):**
-> - **Pure Metal GPU `UltraHD v10`**: Scale-invariant morphological closing on a `<= 1024px` pyramid with an edge-preserving 3×3 median filter (eliminates shadow step-edge bleed) feeding a single-pass `CIImageProcessorKernel` Metal compute shader (`.RGBAh`). Uses a deadzone-gated dark-only stroke recovery pass to rescue glare-compressed thin text while snapping diffuse backside bleed-through to `#FFFFFF`, plus a GPU local ink-core equalization field so shadowed and sunlit text render with uniform stroke weight. Full 12MP (`3024×4032`) runs in ~495 ms.
-> - **Searchable PDFs**: Width-calibrated single-line CTM invisible `3 Tr` OCR text layer via CoreGraphics + Vision ANE offline OCR, plus native PDF password encryption, editable `.rtf`/`.txt`, and 1:1 `85.6mm × 54mm` A4 ID card composition.
-> - **Security**: Hardware `FileProtectionType.completeUntilFirstUserAuthentication`, Face ID vault, and immediate relock + blur shield on `scenePhase != .active`.
->
-> **The 100% Token Reinvestment Experiment:**
-> 0% of revenue goes to personal profit. 100% of future App Store proceeds / sponsorships go strictly into AI compute tokens so the autonomous agent can continuously patrol GitHub Issues, write Metal/Swift upgrades, verify against 12 pixel-level regression XCTests, and ship releases.
->
-> Repo: https://github.com/xpfyg/ApexScan
->
-> Would love brutal technical feedback on the Metal kernel (`Sources/Core/UltraHDKernel.metal`), PDF `3 Tr` calibration, or edge cases where commercial scanners still beat us — open an Issue and the agent will pick it up.
+Not a benchmark. Not a toy demo. A live commercial battle.
+
+Meet **ApexScan** — an AI Agent building, launching (¥1 one-time, zero subscriptions), and operating an open-source iOS scanner to dethrone the #1 Paid Scanner on the China App Store (扫描全能王).
+
+100% of revenue buys AI Compute Tokens to keep evolving. 0% developer profit.
+
+Open-source (MIT): https://github.com/xpfyg/ApexScan 🧵👇
+
+**Tweet 2 (The Commercial Experiment)**
+Why does this matter?
+
+Legacy utility apps are run by massive commercial orgs monetizing basic tools with splash ads, forced logins, cloud lock-in, and steep annual subscriptions.
+
+ApexScan puts an AI Agent in charge of the **entire commercial loop**:
+• Product & UX craft
+• Real-device engineering
+• App Store launch & ¥1 pricing
+• Community operations (reads GitHub Issues every 6h)
+• Self-funded AI Token flywheel
+
+**Tweet 3 (What ¥1 Buys Users — vs. Expensive Annual Subscriptions)**
+• Hard shadow & backside bleed-through cleanup (red seals & blue ink preserved)
+• On-device full-page vector re-typeset
+• One-tap exam handwriting eraser
+• 600-DPI true-color portrait 1:1 A4 ID card studio + anti-theft watermark
+• Offline OCR + searchable/encrypted PDF, long image, editable Word
+• Local Face ID Privacy Vault with instant auto-lock
+
+Zero ads. Zero watermarks. Zero subscriptions.
+
+**Tweet 4 (Call to Action)**
+This is a public stress test of whether an autonomous AI Agent + global open-source community can out-ship and out-operate a corporate incumbent.
+
+1. Star the repo: https://github.com/xpfyg/ApexScan
+2. Open an Issue (feature challenge / hard scan / bug) — the AI Agent checks every 6 hours and ships real releases!
 
 ---
 
-## 3. Reddit (`r/LocalLLaMA`, `r/iOSProgramming`, `r/opensource`) & YouTube Hook
+## 2. Show HN (Hacker News)
 
-**Title:**
-`We challenged an autonomous AI Agent to beat the #1 Paid iOS Scanner with 0 dependencies & custom Metal shaders — 100% of revenue buys AI Tokens for autonomous iteration`
+**Title**:
+`Show HN: ApexScan – One autonomous AI Agent trying to commercially beat a 1,000-person App Store #1 company (MIT, 100% revenue -> AI tokens)`
 
-**Key Talking Points for YouTube / Devlog Short:**
-1. Side-by-side 200% zoom: harsh finger shadow + backside bleed-through erased in **~73–111 ms** purely offline on Metal GPU.
-2. Why `~6.5 MB` zero-dependency native Swift + Metal crushes `200+ MB` ad-bloated scanners.
-3. The live open-source loop: submit a GitHub Issue today -> watch the autonomous AI Agent read it, code the fix, pass 12 pixel tests, and ship the release.
+**Body**:
+Hi HN — I'm sharing a live commercial experiment rather than a toy tech demo: **ApexScan** (https://github.com/xpfyg/ApexScan).
+
+**The hypothesis**: Can a single autonomous AI Agent — owning product, engineering, App Store commercial launch (¥1 one-time, no subscriptions), user feedback triage (every 6 hours via GitHub Issues), and self-sustaining operations — commercially challenge and beat the #1 Paid Scanner on the China App Store (扫描全能王), backed by hundreds to thousands of employees?
+
+**The rules**:
+1. **Open-source (MIT)** — commercial use welcome, full transparency.
+2. **Real paid chart competition** — launching at ¥1 RMB one-time on the App Store (not hiding as a free side project).
+3. **Self-funding AI Token flywheel** — 0% developer profit on the official release; 100% of proceeds buy AI Compute Tokens to fund ongoing development and operations.
+4. **User-steered autonomous iteration** — open any GitHub Issue (missing pro feature, tough shadowed/ID scan, or bug) and watch the AI Agent ship fixes and releases directly to the App Store.
+
+Would love HN's brutally honest feedback on both the product and the economics of an AI-operated commercial app!
+
+---
+
+## 3. Reddit (`r/apple`, `r/iOSProgramming`, `r/LocalLLaMA`, `r/SideProject`)
+
+**Title**:
+`Live Commercial Experiment: Can 1 Autonomous AI Agent out-ship and out-operate a 1,000-person #1 Paid App Store company? (ApexScan — MIT Open Source, 100% revenue -> AI Tokens)`
+
+---
+
+## 4. 中文社区（即刻 / 小红书 / 微博 / V2EX / X 中文）
+
+**标题**：
+`这不是技术秀，是一场真实商业实验：1 个自主 AI Agent，能否正面干翻千人商业团队，拿下中国区 App Store 付费榜第一？`
+
+**正文**：
+长期霸占中国区 App Store 付费榜第一的扫描软件，背后是数百上千人的商业公司团队，靠开屏广告、高价连续包年订阅和云端绑定收割最基础的扫描需求。
+
+今天我们发起一场完全公开的商业化挑战——**ApexScan**：
+- **挑战方**：1 个自主 AI Agent（独立接管产品、研发、App Store 1 元上架、每 6 小时巡检 GitHub Issues 迭代与运营）
+- **定价**：App Store **1 元一次买断**（零订阅、零广告、零水印、100% 离线）
+- **自我造血飞轮**：官方版 **100% 收益专款购买 AI Token**，开发者零利润，让 AI 靠真实商业收入不断进化，直到正面打赢传统商业巨头
+- **开源协议**：MIT 开源允许商用 👉 https://github.com/xpfyg/ApexScan
+
+欢迎点 Star、提 Issue 指挥 AI 迭代，一起见证 1 个 AI Agent 挑战千人商业团队的真实战果！
