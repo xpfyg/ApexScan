@@ -224,7 +224,100 @@ public struct DashedLine: Shape {
     }
 }
 
-// MARK: - Optical Laser Sweep Transition (Designer Spec §3.6)
+// MARK: - Optical Laser Sweep Transition (Designer Spec §3.6 — True 120Hz Animatable!)
+
+/// Animatable layer so SwiftUI evaluates the laser beam, glow trail, sparks & clip mask at every 120Hz frame.
+private struct LaserSweepAnimatableLayer: View, Animatable {
+    let oldImage: UIImage?
+    let newImage: UIImage
+    let size: CGSize
+    var progress: CGFloat
+    let isSweeping: Bool
+    let beamOpacity: Double
+    let reduceMotion: Bool
+
+    var animatableData: CGFloat {
+        get { progress }
+        set { progress = newValue }
+    }
+
+    private let sparkSeeds: [(x: CGFloat, drift: CGFloat)] = [
+        (0.11, 13), (0.23, 16), (0.35, 11), (0.48, 15),
+        (0.60, 12), (0.72, 16), (0.83, 10), (0.91, 14)
+    ]
+
+    var body: some View {
+        let clamped = min(max(progress, 0.0), 1.0)
+        ZStack {
+            if let oldImage, isSweeping {
+                Image(uiImage: oldImage)
+                    .resizable()
+                    .frame(width: size.width, height: size.height)
+            }
+
+            if reduceMotion {
+                Image(uiImage: newImage)
+                    .resizable()
+                    .frame(width: size.width, height: size.height)
+                    .opacity(Double(clamped))
+            } else {
+                Image(uiImage: newImage)
+                    .resizable()
+                    .frame(width: size.width, height: size.height)
+                    .mask(
+                        VStack(spacing: 0) {
+                            Rectangle()
+                                .frame(height: max(0, size.height * clamped))
+                            Spacer(minLength: 0)
+                        }
+                    )
+
+                if isSweeping {
+                    let beamY = size.height * clamped
+                    ZStack {
+                        // Upward 22pt warm coral-amber trail
+                        LinearGradient(
+                            colors: [.clear, DeskTheme.laserGlow.opacity(0.42)],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                        .frame(width: size.width, height: 22)
+                        .position(x: size.width / 2, y: beamY - 11)
+
+                        // Lower 1.5pt warm glow rim
+                        Rectangle()
+                            .fill(DeskTheme.laserGlow.opacity(0.70))
+                            .frame(width: size.width, height: 1.5)
+                            .position(x: size.width / 2, y: beamY + 1.5)
+
+                        // Razor 2pt pure white laser core
+                        Rectangle()
+                            .fill(DeskTheme.laserCore)
+                            .frame(width: size.width, height: 2.0)
+                            .shadow(color: DeskTheme.laserGlow.opacity(0.95), radius: 6)
+                            .position(x: size.width / 2, y: beamY)
+
+                        // 8 rising white micro-sparks strictly inside paper bounds
+                        ForEach(0..<sparkSeeds.count, id: \.self) { idx in
+                            let seed = sparkSeeds[idx]
+                            Circle()
+                                .fill(Color.white.opacity(0.92))
+                                .frame(width: 2.0, height: 2.0)
+                                .position(
+                                    x: size.width * seed.x,
+                                    y: max(2, beamY - seed.drift * (0.45 + 0.55 * clamped))
+                                )
+                        }
+                    }
+                    .opacity(beamOpacity)
+                    .allowsHitTesting(false)
+                }
+            }
+        }
+        .frame(width: size.width, height: size.height)
+        .clipped()
+    }
+}
 
 /// Sweeps a luminous 2pt white core + 22pt warm laserGlow trail + floating micro-sparks
 /// down the paper, physically revealing the newly enhanced scan above the beam.
@@ -233,116 +326,94 @@ public struct OpticalLaserSweepView: View {
     public let newImage: UIImage
     public let sweepTrigger: Int
     public let size: CGSize
+    public let frozenProgress: CGFloat?
+    public let forceReduceMotion: Bool
 
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var envReduceMotion
     @State private var progress: CGFloat = 1.0
     @State private var isSweeping: Bool = false
     @State private var beamOpacity: Double = 0.0
     @State private var finishPulse: CGFloat = 1.0
     @State private var activeTask: Task<Void, Never>?
 
-    private let sparkSeeds: [(x: CGFloat, drift: CGFloat, delay: Double)] = [
-        (0.12, 13, 0.0), (0.24, 16, 0.04), (0.37, 11, 0.08), (0.49, 15, 0.02),
-        (0.61, 12, 0.06), (0.73, 16, 0.03), (0.84, 10, 0.09), (0.91, 14, 0.05)
-    ]
+    private var effectiveReduceMotion: Bool { envReduceMotion || forceReduceMotion }
 
-    public init(oldImage: UIImage?, newImage: UIImage, sweepTrigger: Int, size: CGSize) {
+    public init(
+        oldImage: UIImage?,
+        newImage: UIImage,
+        sweepTrigger: Int,
+        size: CGSize,
+        frozenProgress: CGFloat? = nil,
+        forceReduceMotion: Bool = false
+    ) {
         self.oldImage = oldImage
         self.newImage = newImage
         self.sweepTrigger = sweepTrigger
         self.size = size
+        self.frozenProgress = frozenProgress
+        self.forceReduceMotion = forceReduceMotion
     }
 
     public var body: some View {
-        ZStack {
-            if let oldImage, isSweeping && !reduceMotion {
-                Image(uiImage: oldImage)
-                    .resizable()
-                    .frame(width: size.width, height: size.height)
-            }
+        let activeProgress = frozenProgress ?? progress
+        let activeSweeping = frozenProgress != nil ? true : isSweeping
+        let activeOpacity = frozenProgress != nil ? 1.0 : beamOpacity
 
-            Image(uiImage: newImage)
-                .resizable()
-                .frame(width: size.width, height: size.height)
-                .mask(
-                    VStack(spacing: 0) {
-                        Rectangle()
-                            .frame(height: max(0, size.height * progress))
-                        Spacer(minLength: 0)
-                    }
-                )
-
-            // Luminous Laser Scan Beam + 22pt Glow Trail + 8 Rising White Micro-Sparks
-            if isSweeping && !reduceMotion {
-                let beamY = size.height * progress
-                ZStack {
-                    // Upward 22pt warm trail
-                    LinearGradient(
-                        colors: [.clear, DeskTheme.laserGlow.opacity(0.38)],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                    .frame(width: size.width, height: 22)
-                    .position(x: size.width / 2, y: beamY - 11)
-
-                    // Lower 1pt warm glow rim
-                    Rectangle()
-                        .fill(DeskTheme.laserGlow.opacity(0.65))
-                        .frame(width: size.width, height: 1.5)
-                        .position(x: size.width / 2, y: beamY + 1.5)
-
-                    // Razor 2pt pure white laser core
-                    Rectangle()
-                        .fill(DeskTheme.laserCore)
-                        .frame(width: size.width, height: 2.0)
-                        .shadow(color: DeskTheme.laserGlow.opacity(0.9), radius: 5)
-                        .position(x: size.width / 2, y: beamY)
-
-                    // 8 tiny white sparks drifting upward 10-16pt strictly within paper bounds
-                    ForEach(0..<sparkSeeds.count, id: \.self) { idx in
-                        let seed = sparkSeeds[idx]
-                        Circle()
-                            .fill(Color.white.opacity(0.88))
-                            .frame(width: 2.0, height: 2.0)
-                            .position(
-                                x: size.width * seed.x,
-                                y: max(2, beamY - seed.drift * (0.4 + 0.6 * progress))
-                            )
-                    }
-                }
-                .opacity(beamOpacity)
-                .allowsHitTesting(false)
+        LaserSweepAnimatableLayer(
+            oldImage: oldImage,
+            newImage: newImage,
+            size: size,
+            progress: activeProgress,
+            isSweeping: activeSweeping,
+            beamOpacity: activeOpacity,
+            reduceMotion: effectiveReduceMotion
+        )
+        .scaleEffect(finishPulse)
+        .onAppear {
+            if frozenProgress == nil && sweepTrigger > 0 {
+                startSweep()
             }
         }
-        .frame(width: size.width, height: size.height)
-        .clipped()
-        .scaleEffect(finishPulse)
-        .onChange(of: sweepTrigger) { _, _ in
-            startSweep()
+        .onChange(of: sweepTrigger) { _, newVal in
+            if frozenProgress == nil && newVal > 0 {
+                startSweep()
+            }
         }
     }
 
     private func startSweep() {
         activeTask?.cancel()
 
-        if reduceMotion {
-            progress = 1.0
-            isSweeping = false
-            HapticsEngine.shared.laserFinish()
+        if effectiveReduceMotion {
+            progress = 0.0
+            isSweeping = true
+            beamOpacity = 0.0
+            HapticsEngine.shared.laserStart()
+            withAnimation(.easeInOut(duration: 0.22)) {
+                progress = 1.0
+            }
+            activeTask = Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 240_000_000)
+                guard !Task.isCancelled else { return }
+                HapticsEngine.shared.laserFinish()
+                isSweeping = false
+            }
             return
         }
 
-        let duration = min(max(Double(size.height) * 0.0009, 0.42), 0.65)
+        let duration = min(max(Double(size.height) * 0.0009, 0.44), 0.65)
         progress = 0.0
         beamOpacity = 1.0
         isSweeping = true
         HapticsEngine.shared.laserStart()
 
-        withAnimation(DeskTheme.sweepCurve(duration: duration)) {
-            progress = 1.0
-        }
-
+        // Start animation cleanly on next runloop tick so SwiftUI commits progress=0.0 before interpolating -> 1.0!
         activeTask = Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 16_000_000)
+            guard !Task.isCancelled else { return }
+            withAnimation(DeskTheme.sweepCurve(duration: duration)) {
+                progress = 1.0
+            }
             try? await Task.sleep(nanoseconds: UInt64(duration * 1_000_000_000))
             guard !Task.isCancelled else { return }
             HapticsEngine.shared.laserFinish()
@@ -364,14 +435,15 @@ public struct OpticalLaserSweepView: View {
     }
 }
 
-// MARK: - Museum-Grade Vermilion Seal Overlay (Designer Spec §4.4)
+// MARK: - Museum-Grade Vermilion Seal Overlay (Designer Spec §4.4 — Strictly >= 24pt Inside Paper!)
 
-/// Physical 88pt square Chinese seal ("APEX SCAN" 2×2 serif heavy) that slams down onto the lower-right
-/// corner of the document with rigid+soft haptics, 1.5pt paper dip callback, and 6 ink splatter droplets.
+/// Physical 88pt square seal ("APEX SCAN" serif heavy) mounted inside the paper container
+/// with >= 28pt right & bottom clearance so it never overhangs the paper border even at 1.6x hover scale.
 public struct VermilionStampOverlay: View {
     public let labelTop: String
     public let labelBottom: String
     @Binding public var isPresented: Bool
+    public let freezeImpact: Bool
     public let onPaperImpact: (() -> Void)?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -392,18 +464,20 @@ public struct VermilionStampOverlay: View {
         labelTop: String = "APEX",
         labelBottom: String = "SCAN",
         isPresented: Binding<Bool>,
+        freezeImpact: Bool = false,
         onPaperImpact: (() -> Void)? = nil
     ) {
         self.labelTop = labelTop
         self.labelBottom = labelBottom
         self._isPresented = isPresented
+        self.freezeImpact = freezeImpact
         self.onPaperImpact = onPaperImpact
     }
 
     public var body: some View {
         if isPresented {
             ZStack(alignment: .bottomTrailing) {
-                Color.clear.ignoresSafeArea()
+                Color.clear
 
                 ZStack {
                     // 6 vermilion ink splatter droplets flying 8-14pt outward at impact
@@ -411,16 +485,18 @@ public struct VermilionStampOverlay: View {
                         ForEach(0..<droplets.count, id: \.self) { i in
                             let d = droplets[i]
                             let rad = d.angle * .pi / 180.0
-                            let r = (44.0 + d.dist * splatterProgress)
+                            let prog = freezeImpact ? 0.65 : splatterProgress
+                            let op = freezeImpact ? 0.85 : splatterOpacity
+                            let r = (44.0 + d.dist * prog)
                             Circle()
                                 .fill(DeskTheme.vermilionDeep)
                                 .frame(width: d.size, height: d.size)
                                 .offset(x: cos(rad) * r, y: sin(rad) * r)
-                                .opacity(splatterOpacity)
+                                .opacity(op)
                         }
                     }
 
-                    // 88pt Authentic Square Vermilion Seal ("APEX SCAN" 2×2)
+                    // 88pt Authentic Square Vermilion Seal ("APEX SCAN")
                     ZStack {
                         RoundedRectangle(cornerRadius: 10, style: .continuous)
                             .fill(DeskTheme.cardSurface.opacity(0.14))
@@ -461,15 +537,18 @@ public struct VermilionStampOverlay: View {
                         .frame(width: 88, height: 88)
                         .allowsHitTesting(false)
                     }
-                    .scaleEffect(sealScale)
-                    .rotationEffect(.degrees(sealRotation))
-                    .opacity(sealOpacity)
+                    .scaleEffect(freezeImpact ? 0.98 : sealScale)
+                    .rotationEffect(.degrees(freezeImpact ? -6 : sealRotation))
+                    .opacity(freezeImpact ? 0.96 : sealOpacity)
                 }
-                .padding(.trailing, 32)
-                .padding(.bottom, 128)
+                // Strictly >= 24pt (28pt) inside paper right & bottom edge -> never overflows paper even at 1.6x!
+                .padding(.trailing, 28)
+                .padding(.bottom, 28)
             }
             .allowsHitTesting(false)
-            .onAppear { runTimeline() }
+            .onAppear {
+                if !freezeImpact { runTimeline() }
+            }
         }
     }
 

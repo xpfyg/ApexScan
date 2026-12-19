@@ -58,51 +58,82 @@ public struct HomeDeskView: View {
 
         NavigationStack(path: $navigationPath) {
             ZStack(alignment: .bottom) {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 0) {
-                        // 1. Clean 52pt Editorial Title Row + Single Sage Shield Button
-                        headerRow
-                            .opacity(hasAppeared || reduceMotion ? 1 : 0)
-                            .animation(.easeOut(duration: 0.2), value: hasAppeared)
+                ScrollViewReader { scrollProxy in
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 0) {
+                            // 1. Clean 52pt Editorial Title Row + Single Sage Shield Button
+                            headerRow
+                                .opacity(hasAppeared || reduceMotion ? 1 : 0)
+                                .animation(.easeOut(duration: 0.2), value: hasAppeared)
 
-                        // 2. Subtitle: "N 份文档 · M 页 · 🔒 全部仅存本机"
-                        subtitleRow
-                            .padding(.top, 2)
-                            .opacity(hasAppeared || reduceMotion ? 1 : 0)
-                            .animation(.easeOut(duration: 0.22), value: hasAppeared)
+                            // 2. Subtitle: "N docs · M pages · 🔒 On-device only"
+                            subtitleRow
+                                .padding(.top, 2)
+                                .opacity(hasAppeared || reduceMotion ? 1 : 0)
+                                .animation(.easeOut(duration: 0.22), value: hasAppeared)
 
-                        // 3. 44pt Borderless subtleSurface Search Bar
-                        searchBar(query: $bindableStore.searchQuery)
-                            .padding(.top, 16)
-                            .opacity(hasAppeared || reduceMotion ? 1 : 0)
-                            .animation(.easeOut(duration: 0.22).delay(reduceMotion ? 0 : 0.08), value: hasAppeared)
+                            // 3. 44pt Borderless subtleSurface Search Bar
+                            searchBar(query: $bindableStore.searchQuery)
+                                .padding(.top, 16)
+                                .opacity(hasAppeared || reduceMotion ? 1 : 0)
+                                .animation(.easeOut(duration: 0.22).delay(reduceMotion ? 0 : 0.08), value: hasAppeared)
 
-                        // 4. 34pt Category Pills with Matched-Geometry Indicator & Right-Edge Fade
-                        categoryStrip
-                            .padding(.top, 14)
-                            .opacity(hasAppeared || reduceMotion ? 1 : 0)
-                            .animation(.easeOut(duration: 0.22).delay(reduceMotion ? 0 : 0.08), value: hasAppeared)
+                            // 4. 34pt Category Pills with Matched-Geometry Indicator & Right-Edge Fade
+                            categoryStrip
+                                .padding(.top, 14)
+                                .opacity(hasAppeared || reduceMotion ? 1 : 0)
+                                .animation(.easeOut(duration: 0.22).delay(reduceMotion ? 0 : 0.08), value: hasAppeared)
 
-                        // 5. Vault Gate / Empty Desk / 2-Column Tactile Paper Stacks
-                        Group {
-                            if store.selectedCategory == .vault && !store.isVaultUnlocked {
-                                vaultLockedView
-                            } else if store.filteredDocuments.isEmpty && !store.searchQuery.isEmpty {
-                                emptySearchView
-                            } else if store.documents.isEmpty && store.selectedCategory != .vault {
-                                emptyFreshDeskView
-                            } else {
-                                documentGrid
+                            // 5. Vault Gate / Empty Desk / 2-Column Tactile Paper Stacks
+                            Group {
+                                if store.selectedCategory == .vault && !store.isVaultUnlocked {
+                                    vaultLockedView
+                                } else if store.filteredDocuments.isEmpty && !store.searchQuery.isEmpty {
+                                    emptySearchView
+                                } else if store.documents.isEmpty && store.selectedCategory != .vault {
+                                    emptyFreshDeskView
+                                } else {
+                                    documentGrid
+                                }
+                            }
+                            .padding(.top, 20)
+
+                            // Generous bottom clearance >= 72 dock + 16 spacing + 34 safe area + breathing room
+                            Color.clear
+                                .frame(height: 168)
+                                .id("HOME_BOTTOM_ANCHOR")
+                        }
+                        .padding(.horizontal, 20)
+                        .padding(.top, 6)
+                    }
+                    .modifier(ScrollDirectionDockModifier(isSelectionMode: isSelectionMode, isDockHidden: $isDockHidden))
+                    .background(DeskTheme.paperCanvas.ignoresSafeArea())
+                    .onAppear {
+                        let args = ProcessInfo.processInfo.arguments
+                        if args.contains("--verify-scroll-bottom") {
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                                withAnimation(.easeOut(duration: 0.3)) {
+                                    scrollProxy.scrollTo("HOME_BOTTOM_ANCHOR", anchor: .bottom)
+                                }
+                            }
+                        } else if args.contains("--verify-drop-demo") {
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) {
+                                if let firstID = store.documents.first?.id {
+                                    triggerCardDropLanding(for: firstID)
+                                }
+                            }
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                                withAnimation(DeskTheme.snappySpring) {
+                                    isSelectionMode = true
+                                    selectedDocIDs = Set(store.documents.prefix(2).map(\.id))
+                                }
+                            }
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 3.2) {
+                                performStapleMerge()
                             }
                         }
-                        .padding(.top, 20)
                     }
-                    .padding(.horizontal, 20)
-                    .padding(.top, 6)
-                    .padding(.bottom, 152)
                 }
-                .modifier(ScrollDirectionDockModifier(isSelectionMode: isSelectionMode, isDockHidden: $isDockHidden))
-                .background(DeskTheme.paperCanvas.ignoresSafeArea())
 
                 // Floating Capture Dock OR Multi-Select Action Bar
                 if isSelectionMode {

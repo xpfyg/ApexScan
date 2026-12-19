@@ -68,6 +68,63 @@ final class ApexScanTests: XCTestCase {
             XCTAssertGreaterThan(out.size.width, 500)
         }
 
+        // Verify vivid blue ink signature + red official seal retention under hard shadow
+        let colorTestImg = UIGraphicsImageRenderer(size: CGSize(width: 900, height: 600), format: {
+            let f = UIGraphicsImageRendererFormat(); f.scale = 1.0; f.opaque = true; return f
+        }()).image { ctx in
+            let cg = ctx.cgContext
+            UIColor(red: 0.94, green: 0.92, blue: 0.88, alpha: 1.0).setFill()
+            cg.fill(CGRect(x: 0, y: 0, width: 900, height: 600))
+            // Crisp black printed heading
+            ("CONTRACT SIGNATURE & OFFICIAL SEAL" as NSString).draw(at: CGPoint(x: 70, y: 70), withAttributes: [
+                .font: UIFont.systemFont(ofSize: 34, weight: .bold),
+                .foregroundColor: UIColor(white: 0.10, alpha: 1.0)
+            ])
+            // Vivid blue fountain-pen handwritten signature stroke
+            let blueSig = UIBezierPath()
+            blueSig.move(to: CGPoint(x: 110, y: 310))
+            blueSig.addCurve(to: CGPoint(x: 420, y: 290), controlPoint1: CGPoint(x: 190, y: 210), controlPoint2: CGPoint(x: 310, y: 390))
+            blueSig.addQuadCurve(to: CGPoint(x: 520, y: 270), controlPoint: CGPoint(x: 470, y: 230))
+            blueSig.lineWidth = 10
+            blueSig.lineCapStyle = .round
+            UIColor(red: 0.08, green: 0.28, blue: 0.78, alpha: 1.0).setStroke()
+            blueSig.stroke()
+            // Vivid red circular official seal
+            let redColor = UIColor(red: 0.86, green: 0.14, blue: 0.12, alpha: 0.95)
+            redColor.setStroke()
+            cg.setLineWidth(9)
+            cg.strokeEllipse(in: CGRect(x: 610, y: 210, width: 190, height: 190))
+            ("SEAL" as NSString).draw(at: CGPoint(x: 668, y: 288), withAttributes: [
+                .font: UIFont.systemFont(ofSize: 30, weight: .bold),
+                .foregroundColor: redColor
+            ])
+            // Cast hard shadow over right 65% covering BOTH blue signature & red seal!
+            UIColor(white: 0.0, alpha: 0.44).setFill()
+            cg.fill(CGRect(x: 300, y: 0, width: 600, height: 600))
+        }
+        let colorCleaned = engine.processPage(rawImage: colorTestImg, filterMode: .ultraHD, filterIntensity: 0.70)
+        let bluePeak = maxBlueness(in: colorCleaned, normalizedRect: CGRect(x: 0.10, y: 0.35, width: 0.50, height: 0.32))
+        let redPeak = maxRedness(in: colorCleaned, normalizedRect: CGRect(x: 0.65, y: 0.32, width: 0.26, height: 0.38))
+        let shadowBlank = averageRGB(in: colorCleaned, normalizedRect: CGRect(x: 0.40, y: 0.82, width: 0.25, height: 0.12)).luminance
+        print(String(format: "[BENCH] UltraHD v11 Color Preservation: RedSeal=%.3f | BlueSig=%.3f | ShadowPaper=%.4f", redPeak, bluePeak, shadowBlank))
+        XCTAssertGreaterThan(redPeak, 0.45, "Official red seal must stay vivid under hard shadow")
+        XCTAssertGreaterThan(bluePeak, 0.35, "Blue pen signature must stay vivid blue under hard shadow")
+        XCTAssertGreaterThan(shadowBlank, 0.985, "Shadowed blank paper around color marks must be pure white")
+        if let outDir = ProcessInfo.processInfo.environment["PURESCAN_EXPORT_COMPARE_DIR"] {
+            let dirURL = URL(fileURLWithPath: outDir)
+            let pairFmt = UIGraphicsImageRendererFormat(); pairFmt.scale = 1.0; pairFmt.opaque = true
+            let pairImg = UIGraphicsImageRenderer(size: CGSize(width: 1840, height: 660), format: pairFmt).image { ctx in
+                UIColor(white: 0.93, alpha: 1.0).setFill()
+                ctx.fill(CGRect(x: 0, y: 0, width: 1840, height: 660))
+                let attrs: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 22, weight: .bold), .foregroundColor: UIColor(white: 0.12, alpha: 1.0)]
+                ("1. Raw Shadowed Red Seal + Blue Pen Signature" as NSString).draw(at: CGPoint(x: 16, y: 12), withAttributes: attrs)
+                ("2. ApexScan UltraHD v11 GPU (Red Seal + Blue Sig Preserved)" as NSString).draw(at: CGPoint(x: 928, y: 12), withAttributes: attrs)
+                colorTestImg.draw(in: CGRect(x: 16, y: 48, width: 900, height: 600))
+                colorCleaned.draw(in: CGRect(x: 928, y: 48, width: 900, height: 600))
+            }
+            try? pairImg.pngData()?.write(to: dirURL.appendingPathComponent("ultrahd_v11_color_seal_sig_proof.png"))
+        }
+
         let thumbStart = CFAbsoluteTimeGetCurrent()
         let thumbs = engine.generateFilterThumbnails(rawImage: hardShadowFlat, quad: .fullFrame, rotationSteps: 0)
         let thumbMs = (CFAbsoluteTimeGetCurrent() - thumbStart) * 1000.0
@@ -405,7 +462,9 @@ final class ApexScanTests: XCTestCase {
                 // Optional side-by-side comparison export for visual audit (path via env only, never committed)
                 if let outDir = ProcessInfo.processInfo.environment["PURESCAN_EXPORT_COMPARE_DIR"] {
                     let dirURL = URL(fileURLWithPath: outDir)
-                    try? out.pngData()?.write(to: dirURL.appendingPathComponent("ultrahd_v10_real_full.png"))
+                    try? out.pngData()?.write(to: dirURL.appendingPathComponent("ultrahd_v11_real_full.png"))
+                    let retypesetFull = engine.renderHybridVectorRetypeset(from: out)
+                    try? retypesetFull.pngData()?.write(to: dirURL.appendingPathComponent("retypeset_v2_real_full.png"))
                     if let refPath = ProcessInfo.processInfo.environment["PURESCAN_REF_CAMSCANNER_PATH"],
                        let refFull = UIImage(contentsOfFile: refPath),
                        let refFullCG = refFull.cgImage,
@@ -504,6 +563,33 @@ final class ApexScanTests: XCTestCase {
         return peak
     }
 
+    private func maxBlueness(in image: UIImage, normalizedRect: CGRect) -> Double {
+        guard let cg = image.cgImage else { return 0 }
+        let w = cg.width, h = cg.height
+        let crop = CGRect(
+            x: Int(normalizedRect.origin.x * CGFloat(w)),
+            y: Int(normalizedRect.origin.y * CGFloat(h)),
+            width: max(Int(normalizedRect.width * CGFloat(w)), 1),
+            height: max(Int(normalizedRect.height * CGFloat(h)), 1)
+        )
+        guard let sub = cg.cropping(to: crop) else { return 0 }
+        let bytesPerRow = sub.width * 4
+        var buffer = [UInt8](repeating: 0, count: sub.height * bytesPerRow)
+        guard let ctx = CGContext(
+            data: &buffer, width: sub.width, height: sub.height,
+            bitsPerComponent: 8, bytesPerRow: bytesPerRow,
+            space: CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ) else { return 0 }
+        ctx.draw(sub, in: CGRect(x: 0, y: 0, width: sub.width, height: sub.height))
+
+        var peak = 0.0
+        for i in stride(from: 0, to: buffer.count, by: 4) {
+            peak = max(peak, Double(buffer[i + 2]) / 255.0 - Double(buffer[i]) / 255.0)
+        }
+        return peak
+    }
+
     private func darkPixelRatio(in image: UIImage, normalizedRect: CGRect, threshold: Double) -> Double {
         guard let cg = image.cgImage else { return 0 }
         let w = cg.width, h = cg.height
@@ -548,11 +634,11 @@ final class ApexScanTests: XCTestCase {
                 .foregroundColor: UIColor(white: 0.12, alpha: 1.0)
             ]
             ("CamScanner 智能高清 (Reference)" as NSString).draw(at: CGPoint(x: gap, y: 12), withAttributes: attrs)
-            ("ApexScan UltraHD v10 (Pure Metal GPU)" as NSString).draw(at: CGPoint(x: w + gap * 2, y: 12), withAttributes: attrs)
+            ("ApexScan UltraHD v11 (Pure Metal GPU)" as NSString).draw(at: CGPoint(x: w + gap * 2, y: 12), withAttributes: attrs)
             ref.draw(in: CGRect(x: gap, y: headerH, width: w, height: h))
             ours.draw(in: CGRect(x: w + gap * 2, y: headerH, width: w, height: h))
         }
-        try? fullImg.pngData()?.write(to: dirURL.appendingPathComponent("ultrahd_v10_full_vs_camscanner.png"))
+        try? fullImg.pngData()?.write(to: dirURL.appendingPathComponent("ultrahd_v11_full_vs_camscanner.png"))
 
         // 2. 200% 3-panel zoomed comparison (top 1.1..1.6 glare + bottom 2.2 finger shadow)
         func crop2x(_ img: UIImage, normRect: CGRect) -> UIImage {
@@ -580,7 +666,7 @@ final class ApexScanTests: XCTestCase {
                 .font: UIFont.systemFont(ofSize: 28, weight: .bold),
                 .foregroundColor: UIColor(white: 0.10, alpha: 1.0)
             ]
-            let labels = ["1. 实拍原图 (200%)", "2. 扫描全能王 智能高清 (200%)", "3. ApexScan UltraHD v10 GPU (200%)"]
+            let labels = ["1. Raw Shadowed Photo (200%)", "2. CamScanner UltraHD (200%)", "3. ApexScan UltraHD v11 Metal GPU (200%)"]
             let imgs = [raw, ref, ours]
             for (idx, img) in imgs.enumerated() {
                 let x = gap + CGFloat(idx) * (pw + gap)
@@ -589,6 +675,6 @@ final class ApexScanTests: XCTestCase {
                 crop2x(img, normRect: botROI).draw(in: CGRect(x: x, y: headerH * 2 + topH, width: pw, height: botH))
             }
         }
-        try? triImg.pngData()?.write(to: dirURL.appendingPathComponent("ultrahd_v10_3panel_200pct.png"))
+        try? triImg.pngData()?.write(to: dirURL.appendingPathComponent("ultrahd_v11_3panel_200pct.png"))
     }
 }

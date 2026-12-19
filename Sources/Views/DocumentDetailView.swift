@@ -32,6 +32,7 @@ public struct DocumentDetailView: View {
     // Paper dip impact animation synced with Vermilion Seal
     @State private var paperImpactOffset: CGFloat = 0
     @State private var showVermilionSeal: Bool = false
+    @State private var freezeStampImpact: Bool = false
 
     // Export Sheet State
     @State private var exportFormat: ExportFormat = .pdf
@@ -74,18 +75,6 @@ public struct DocumentDetailView: View {
             } else {
                 ContentUnavailableView(L10n.tr("detail_removed"), systemImage: "doc")
             }
-
-            VermilionStampOverlay(
-                labelTop: "APEX",
-                labelBottom: "SCAN",
-                isPresented: $showVermilionSeal,
-                onPaperImpact: {
-                    withAnimation(.easeOut(duration: 0.06)) { paperImpactOffset = 1.8 }
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.06) {
-                        withAnimation(DeskTheme.snappySpring) { paperImpactOffset = 0 }
-                    }
-                }
-            )
         }
         .background(DeskTheme.canvasBehindPage.ignoresSafeArea())
         .navigationBarBackButtonHidden(true)
@@ -98,17 +87,47 @@ public struct DocumentDetailView: View {
             if let doc = document {
                 docTitle = doc.title
                 let args = ProcessInfo.processInfo.arguments
-                if args.contains("--verify-export") {
+                if args.contains("--verify-export-progress") {
                     showExportSheet = true
+                    isExporting = true
+                    exportProgressCurrent = 1
+                    exportProgressTotal = max(doc.pageCount, 2)
+                } else if args.contains("--verify-export") {
+                    showExportSheet = true
+                } else if args.contains("--verify-stamp-impact") {
+                    freezeStampImpact = true
+                    showVermilionSeal = true
+                } else if args.contains("--verify-export-toast") {
+                    exportedURL = FileManager.default.temporaryDirectory.appendingPathComponent("ApexScan_Export.pdf")
+                    exportedSummary = L10n.fmt("exported_pdf_fmt", max(doc.pageCount, 2))
+                } else if args.contains("--verify-stamp-live") {
+                    showExportSheet = true
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.75) {
+                        runExport(doc: doc)
+                    }
                 } else if args.contains("--verify-stamp") {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
                         showVermilionSeal = true
                     }
                 } else if args.contains("--verify-zoom-ocr") {
-                    zoomScale = 2.4
-                    baseZoomScale = 2.4
-                    if let firstBlock = doc.pages.first?.ocrBlocks.first(where: { $0.text.count >= 6 }) {
-                        selectedOCRBlock = firstBlock
+                    Task {
+                        if doc.pages.first?.ocrBlocks.isEmpty == true {
+                            await store.runOCR(forDocumentID: doc.id)
+                        }
+                        await MainActor.run {
+                            zoomScale = 2.25
+                            baseZoomScale = 2.25
+                            showZoomPill = true
+                            let blocks = store.documents.first(where: { $0.id == doc.id })?.pages.first?.ocrBlocks ?? []
+                            if let target = blocks.first(where: { $0.text.count >= 8 && $0.y > 0.25 && $0.y < 0.65 })
+                                ?? blocks.first(where: { $0.text.count >= 6 }) {
+                                selectedOCRBlock = target
+                                // Center zoomed viewport cleanly onto the highlighted sentence
+                                let dy = (0.50 - (CGFloat(target.y) + CGFloat(target.height) / 2)) * 420 * zoomScale
+                                panOffset = CGSize(width: 0, height: min(max(dy, -220), 220))
+                                basePanOffset = panOffset
+                            }
+                        }
                     }
                 }
             }
@@ -190,10 +209,10 @@ public struct DocumentDetailView: View {
             .frame(height: 52)
             .background(DeskTheme.paperCanvas)
 
-            // Main Zoomable Paged Document Canvas (24pt margins -> 12pt adjacent page peek scaled at 0.94x!)
+            // Main Zoomable Paged Document Canvas (true >= 16pt adjacent page peek scaled at 0.94x!)
             ZStack {
                 GeometryReader { geo in
-                    let cardWidth = max(geo.size.width - 48, 220)
+                    let cardWidth = max(geo.size.width - 72, 220)
                     ScrollView(.horizontal, showsIndicators: false) {
                         LazyHStack(spacing: 12) {
                             ForEach(Array(doc.pages.enumerated()), id: \.element.id) { idx, page in
@@ -204,12 +223,15 @@ public struct DocumentDetailView: View {
                                     isCurrent: isCurrent
                                 )
                                 .frame(width: cardWidth, height: geo.size.height)
-                                .scaleEffect(isCurrent ? 1.0 : 0.94)
+                                .scaleEffect(
+                                    isCurrent ? 1.0 : 0.94,
+                                    anchor: isCurrent ? .center : (idx > selectedPageIndex ? .leading : .trailing)
+                                )
                                 .animation(DeskTheme.gentleSpring, value: selectedPageIndex)
                                 .id(idx)
                             }
                         }
-                        .padding(.horizontal, 24)
+                        .padding(.horizontal, 36)
                         .scrollTargetLayout()
                     }
                     .scrollTargetBehavior(.viewAligned)
@@ -437,7 +459,7 @@ public struct DocumentDetailView: View {
                         .resizable()
                         .frame(width: fitted.width, height: fitted.height)
 
-                    // Interactive OCR Text Selection Overlay when zoomed >= 1.8x
+                    // Interactive OCR Text Selection Overlay when zoomed >= 1.8x (Live Text style highlight + handles!)
                     if isCurrent && zoomScale >= 1.8 && !page.ocrBlocks.isEmpty {
                         ForEach(page.ocrBlocks) { block in
                             let isPicked = selectedOCRBlock?.id == block.id
@@ -447,24 +469,62 @@ public struct DocumentDetailView: View {
                                 width: max(CGFloat(block.width) * fitted.width, 14),
                                 height: max(CGFloat(block.height) * fitted.height, 10)
                             )
-                            RoundedRectangle(cornerRadius: 3)
-                                .fill(isPicked ? DeskTheme.selectionHighlight : Color.clear)
-                                .frame(width: rect.width, height: rect.height)
-                                .position(x: rect.midX, y: rect.midY)
-                                .contentShape(Rectangle())
-                                .onLongPressGesture(minimumDuration: 0.18) {
-                                    HapticsEngine.shared.tick()
-                                    withAnimation(DeskTheme.snappySpring) {
-                                        selectedOCRBlock = block
+                            ZStack {
+                                RoundedRectangle(cornerRadius: 3)
+                                    .fill(isPicked ? DeskTheme.selectionHighlight : Color.clear)
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 3)
+                                            .strokeBorder(isPicked ? DeskTheme.vermilion.opacity(0.65) : Color.clear, lineWidth: 0.8)
+                                    )
+                                if isPicked {
+                                    // Leading & trailing vermilion selection pins
+                                    HStack {
+                                        VStack(spacing: 0) {
+                                            Circle().fill(DeskTheme.vermilion).frame(width: 5, height: 5)
+                                            Rectangle().fill(DeskTheme.vermilion).frame(width: 1.5, height: max(rect.height, 10))
+                                        }
+                                        .offset(x: -2, y: -2.5)
+                                        Spacer()
+                                        VStack(spacing: 0) {
+                                            Rectangle().fill(DeskTheme.vermilion).frame(width: 1.5, height: max(rect.height, 10))
+                                            Circle().fill(DeskTheme.vermilion).frame(width: 5, height: 5)
+                                        }
+                                        .offset(x: 2, y: 2.5)
                                     }
                                 }
-                                .onTapGesture {
-                                    HapticsEngine.shared.tick()
-                                    withAnimation(DeskTheme.snappySpring) {
-                                        selectedOCRBlock = isPicked ? nil : block
-                                    }
+                            }
+                            .frame(width: rect.width, height: rect.height)
+                            .position(x: rect.midX, y: rect.midY)
+                            .contentShape(Rectangle())
+                            .onLongPressGesture(minimumDuration: 0.18) {
+                                HapticsEngine.shared.tick()
+                                withAnimation(DeskTheme.snappySpring) {
+                                    selectedOCRBlock = block
                                 }
+                            }
+                            .onTapGesture {
+                                HapticsEngine.shared.tick()
+                                withAnimation(DeskTheme.snappySpring) {
+                                    selectedOCRBlock = isPicked ? nil : block
+                                }
+                            }
                         }
+                    }
+
+                    // Vermilion Seal anchored strictly INSIDE paper bounds (>= 28pt right & bottom inset!)
+                    if isCurrent {
+                        VermilionStampOverlay(
+                            labelTop: "APEX",
+                            labelBottom: "SCAN",
+                            isPresented: $showVermilionSeal,
+                            freezeImpact: freezeStampImpact,
+                            onPaperImpact: {
+                                withAnimation(.easeOut(duration: 0.06)) { paperImpactOffset = 1.8 }
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 0.06) {
+                                    withAnimation(DeskTheme.snappySpring) { paperImpactOffset = 0 }
+                                }
+                            }
+                        )
                     }
                 }
                 .frame(width: fitted.width, height: fitted.height)

@@ -12,12 +12,14 @@ struct UltraHDV10Params {
     float pad;
 };
 
-/// Single-pass pure GPU "智能高清 UltraHD v10" restoration kernel.
-/// - Deadzone-gated zero-halo dark-only stroke recovery (recovers glare-compressed thin strokes
-///   while rejecting diffuse backside bleed-through cleanly to #FFFFFF).
-/// - Local ink-density equalization (matches stroke weight across sunlit glare vs hard shadows).
-/// - Vivid red official seal & blue signature preservation; neutralizes warm/cool shadow tints.
-/// - Zero perimeter black-text wiping, zero 1px stroke-endpoint deletion.
+/// Single-pass pure GPU "UltraHD v11" archival restoration kernel:
+/// - Delicate CamScanner-surpassing anti-aliased stroke rendering (12-16 smooth grayscale edge levels,
+///   never over-bolded or hard-edged at 200% zoom).
+/// - Deadzone-gated zero-halo glare stroke recovery (recovers glare-washed thin strokes while snapping
+///   diffuse backside bleed-through cleanly to #FFFFFF).
+/// - Strictly-isolated 8-neighbor dust speck removal (removes scattered right-margin specks without
+///   touching any 1px stroke endpoint or decimal dot).
+/// - Hue-ratio-guarded vivid red official seal & blue ink signature preservation (rejects brown desk borders).
 kernel void ultraHDV10Kernel(
     texture2d<float, access::read>  normTex    [[texture(0)]],
     texture2d<float, access::read>  meanTex    [[texture(1)]],
@@ -34,78 +36,95 @@ kernel void ultraHDV10Kernel(
     int2 maxMean = int2(int(meanTex.get_width()) - 1,   int(meanTex.get_height()) - 1);
     int2 maxInk  = int2(int(inkMinTex.get_width()) - 1, int(inkMinTex.get_height()) - 1);
 
-    uint2 cNorm = uint2(clamp(int2(gid) + p.offsetNorm, int2(0), maxNorm));
+    int2 pNorm = clamp(int2(gid) + p.offsetNorm, int2(0), maxNorm);
+    uint2 cNorm = uint2(pNorm);
     uint2 cMean = uint2(clamp(int2(gid) + p.offsetMean, int2(0), maxMean));
     uint2 cInk  = uint2(clamp(int2(gid) + p.offsetInk,  int2(0), maxInk));
 
-    float3 rgb     = clamp(normTex.read(cNorm).rgb,   0.0f, 1.0f);
-    float3 avgRgb  = clamp(meanTex.read(cMean).rgb,   0.0f, 1.0f);
-    float3 inkRgb  = clamp(inkMinTex.read(cInk).rgb,  0.0f, 1.0f);
+    float3 rgb    = clamp(normTex.read(cNorm).rgb,  0.0f, 1.0f);
+    float3 avgRgb = clamp(meanTex.read(cMean).rgb,  0.0f, 1.0f);
+    float3 inkRgb = clamp(inkMinTex.read(cInk).rgb, 0.0f, 1.0f);
 
-    float lum      = dot(rgb,    float3(0.2126f, 0.7152f, 0.0722f));
-    float avgLum   = dot(avgRgb, float3(0.2126f, 0.7152f, 0.0722f));
-    float inkLum   = dot(inkRgb, float3(0.2126f, 0.7152f, 0.0722f));
-
-    float maxC = max(rgb.r, max(rgb.g, rgb.b));
-    float minC = min(rgb.r, min(rgb.g, rgb.b));
-    float chroma = maxC - minC;
+    float lum    = dot(rgb,    float3(0.2126f, 0.7152f, 0.0722f));
+    float avgLum = dot(avgRgb, float3(0.2126f, 0.7152f, 0.0722f));
+    float inkLum = dot(inkRgb, float3(0.2126f, 0.7152f, 0.0722f));
 
     float t = clamp(p.intensity, 0.0f, 1.0f);
-    // Calibrated cleanly between glare thin strokes (0.840..0.918) and diffuse bleed-through (>= 0.930)
-    float whiteCutoff = clamp(0.944f - 0.034f * t - p.brightness * 0.14f, 0.855f, 0.960f); // t=0.70 -> 0.9202
+    // Clean white cutoff separating glare thin strokes (0.840..0.916) from diffuse bleed-through (>= 0.930)
+    float whiteCutoff = clamp(0.940f - 0.036f * t - p.brightness * 0.14f, 0.855f, 0.955f); // t=0.70 -> 0.9148
 
-    // 1. Vivid Red Official Seal & Blue Signature Branch (excludes brown/tan desk edges via hue-ratio guard!)
+    // 1. Hue-Ratio-Guarded Vivid Red Official Seal & Blue Pen Signature Preservation Branch
     bool isRedSeal = (rgb.r > rgb.g + 0.16f) && (rgb.r > rgb.b + 0.22f)
                   && ((rgb.r - rgb.g) > 1.8f * max(rgb.g - rgb.b, 0.0f))
-                  && (lum < 0.82f);
-    bool isBlueInk = (rgb.b > rgb.r + 0.16f) && (rgb.b > rgb.g + 0.06f) && (lum < 0.82f);
+                  && (lum < 0.84f);
+    bool isBlueInk = (rgb.b > rgb.r + 0.15f) && (rgb.b > rgb.g + 0.05f)
+                  && ((rgb.b - rgb.r) > 1.4f * max(rgb.r - rgb.g, 0.0f))
+                  && (lum < 0.84f);
     if (isRedSeal || isBlueInk) {
         float3 dRgb = max(float3(0.0f), avgRgb - rgb);
-        float3 boosted = clamp(rgb - (0.45f + 0.35f * t) * max(dRgb - 0.018f, float3(0.0f)), 0.0f, 1.0f);
+        float3 boosted = clamp(rgb - (0.35f + 0.30f * t) * max(dRgb - 0.020f, float3(0.0f)), 0.0f, 1.0f);
         float span = max(whiteCutoff - 0.04f, 0.25f);
         float3 n = clamp((boosted - 0.04f) / span, 0.0f, 1.0f);
-        float3 vivid = pow(n, float3(1.30f));
+        float3 vivid = pow(n, float3(1.24f));
         outTex.write(float4(vivid, 1.0f), gid);
         return;
     }
 
-    // 2. Deadzone-Gated Zero-Halo Stroke Recovery
-    // - Flat paper & diffuse bleed-through (dip <= deadzone, or lum >= 0.926): zero darkening -> #FFFFFF
-    // - Real strokes & glare-washed thin cross-bars (lum 0.65..0.915, sharp dip > 0.030): crisp dark recovery!
+    // 2. Strictly-Isolated Faint Dust Speckle Rejection (all 8 immediate neighbors >= 0.942 & center faint > 0.38)
+    // Never touches connected strokes, 1px endpoints, or bold decimal dots (< 0.35).
+    if (lum > 0.38f && lum < whiteCutoff) {
+        int whiteNeighbors = 0;
+        for (int dy = -1; dy <= 1; ++dy) {
+            for (int dx = -1; dx <= 1; ++dx) {
+                if (dx == 0 && dy == 0) continue;
+                uint2 nc = uint2(clamp(pNorm + int2(dx, dy), int2(0), maxNorm));
+                float3 nrgb = clamp(normTex.read(nc).rgb, 0.0f, 1.0f);
+                float nlum = dot(nrgb, float3(0.2126f, 0.7152f, 0.0722f));
+                if (nlum >= 0.942f) {
+                    whiteNeighbors += 1;
+                }
+            }
+        }
+        if (whiteNeighbors == 8) {
+            outTex.write(float4(1.0f, 1.0f, 1.0f, 1.0f), gid);
+            return;
+        }
+    }
+
+    // 3. Delicate Deadzone-Gated Zero-Halo Stroke Recovery
+    // - Gentle on normal strokes so anti-aliased edges stay fine and silky (never bloated/hard at 200% zoom).
+    // - Focused recovery on glare-compressed thin strokes (e.g. 1.2《系统功能清单》) while keeping bleed-through pure white.
     float dip = max(0.0f, avgLum - lum);
-    float deadzone = 0.030f;
+    float deadzone = 0.034f;
     float activeDip = max(0.0f, dip - deadzone);
 
-    // Prevent bright bleed-through (>= 0.924) from being pulled below whiteCutoff
-    float strokeGate = 1.0f - smoothstep(0.912f, 0.928f, lum);
-    // Glare-compressed strokes receive balanced dark-side contrast recovery;
-    // shadowed blocks (low inkLum) receive gentler boost so stroke weight stays uniform across entire page.
-    float localGlare = smoothstep(0.24f, 0.56f, inkLum);
-    float pixelGlare = smoothstep(0.56f, 0.84f, lum);
-    float boost = (0.64f + 0.56f * t) * (0.76f + 0.48f * localGlare + 0.72f * pixelGlare) * strokeGate;
+    float strokeGate = 1.0f - smoothstep(0.906f, 0.924f, lum);
+    float localGlare = smoothstep(0.28f, 0.58f, inkLum);
+    float pixelGlare = smoothstep(0.60f, 0.86f, lum);
+    float boost = (0.42f + 0.38f * t) * (0.68f + 0.52f * localGlare + 0.78f * pixelGlare) * strokeGate;
 
     float recLum = clamp(lum - boost * activeDip, 0.0f, 1.0f);
 
-    // 3. Archival Paper Gate (pure white #FFFFFF, zero warm/cool tint, zero ghost bleed-through)
+    // 4. Spotless Archival Paper Gate (#FFFFFF)
     if (recLum >= whiteCutoff) {
         outTex.write(float4(1.0f, 1.0f, 1.0f, 1.0f), gid);
         return;
     }
 
-    // 4. Local Ink-Weight Equalization & Smooth Anti-Aliased Archival Curve
-    float targetCore = clamp((0.145f - 0.070f * t) / max(p.contrast, 0.6f), 0.050f, 0.18f);
-    float refInk = clamp(inkLum, 0.22f, 0.64f);
-    float uCore = clamp(refInk / whiteCutoff, 0.22f, 0.72f);
-    float adaptiveGamma = clamp(log(targetCore) / log(uCore), 1.15f, 2.40f);
+    // 5. Fine Typography Anti-Aliased Curve (uniform ink across lit & shadow regions, 12-16 gray edge steps)
+    float targetCore = clamp((0.165f - 0.065f * t) / max(p.contrast, 0.6f), 0.065f, 0.20f);
+    float refInk = clamp(inkLum, 0.24f, 0.62f);
+    float uCore = clamp(refInk / whiteCutoff, 0.24f, 0.72f);
+    float adaptiveGamma = clamp(log(targetCore) / log(uCore), 1.08f, 1.98f);
 
     float u = clamp(recLum / whiteCutoff, 0.0f, 1.0f);
-    // Keep solid black ink / QR cores jet black (< 0.10) while keeping 1..1.5px stroke edges silky grayscale
-    float toeBlend = 1.0f - smoothstep(0.16f, 0.40f, u);
-    float effGamma = mix(adaptiveGamma, max(adaptiveGamma, 2.15f), toeBlend);
-    float outLum = 0.032f + 0.968f * pow(u, effGamma);
+    // Deep black grounding strictly in stroke centers & QR cores (u < 0.34); smooth silky grayscale ramp for edges (0.35..0.98)
+    float toeBlend = 1.0f - smoothstep(0.14f, 0.36f, u);
+    float effGamma = mix(adaptiveGamma, max(adaptiveGamma, 2.05f), toeBlend);
+    float outLum = 0.036f + 0.964f * pow(u, effGamma);
 
-    // Clean shoulder polish near white to eliminate faint sub-percent haze without stair-stepping strokes
-    outLum = mix(outLum, 1.0f, smoothstep(0.955f, 0.994f, outLum));
+    // Gentle shoulder polish near white to eliminate sub-percent edge haze without stair-stepping
+    outLum = mix(outLum, 1.0f, smoothstep(0.950f, 0.992f, outLum));
 
     outTex.write(float4(outLum, outLum, outLum, 1.0f), gid);
 }

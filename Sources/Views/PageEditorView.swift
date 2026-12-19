@@ -33,6 +33,8 @@ public struct PageEditorView: View {
     // Optical Laser Sweep state
     @State private var sweepTrigger: Int = 0
     @State private var hasRunInitialSweep: Bool = false
+    @State private var laserFrozenProgress: CGFloat? = nil
+    @State private var forceReduceMotion: Bool = false
 
     // Modes & Comparison
     @State private var isCropMode: Bool = false
@@ -373,18 +375,46 @@ public struct PageEditorView: View {
             }
 
             let args = ProcessInfo.processInfo.arguments
+            if args.contains("--verify-reduce-motion") {
+                forceReduceMotion = true
+                showHoldHint = false
+            }
             if args.contains("--verify-split") {
                 isSplitCompare = true
                 splitRatio = 0.50
                 showHoldHint = false
+            } else if args.contains("--verify-hold-original") {
+                isHoldingCompare = true
+                showHoldHint = false
+            } else if args.contains("--verify-laser-mid") {
+                laserFrozenProgress = 0.50
+                showHoldHint = false
+            } else if args.contains("--verify-laser-live") {
+                showHoldHint = false
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.85) {
+                    previousEnhancedPreview = deskewedOriginalPreview
+                    sweepTrigger += 1
+                }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2.35) {
+                    previousEnhancedPreview = deskewedOriginalPreview
+                    sweepTrigger += 1
+                }
+            } else if args.contains("--verify-crop-loupe") {
+                isCropMode = true
+                showHoldHint = false
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
+                    draggingHandle = .topLeft
+                    dragPointInView = CGPoint(x: page.quad.topLeft.x * 340, y: page.quad.topLeft.y * 450)
+                }
             } else if args.contains("--verify-crop") {
                 isCropMode = true
                 showHoldHint = false
             } else if args.contains("--verify-intensity") {
                 showIntensityBar = true
                 showHoldHint = false
-            } else if args.contains("--verify-signature") {
+            } else if args.contains("--verify-signature") || args.contains("--verify-signature-transformed") {
                 showHoldHint = false
+                let transformed = args.contains("--verify-signature-transformed")
                 let demoSig = UIGraphicsImageRenderer(size: CGSize(width: 260, height: 96)).image { ctx in
                     let cg = ctx.cgContext
                     cg.setStrokeColor(UIColor(red: 0.08, green: 0.14, blue: 0.36, alpha: 1).cgColor)
@@ -397,7 +427,13 @@ public struct PageEditorView: View {
                     cg.strokePath()
                 }
                 if let fn = store.saveSignatureImage(demoSig) {
-                    let sp = SignaturePlacement(signatureImageFilename: fn, centerX: 0.68, centerY: 0.72, widthRatio: 0.34, rotationDegrees: -4)
+                    let sp = SignaturePlacement(
+                        signatureImageFilename: fn,
+                        centerX: transformed ? 0.44 : 0.64,
+                        centerY: transformed ? 0.56 : 0.72,
+                        widthRatio: transformed ? 0.46 : 0.34,
+                        rotationDegrees: transformed ? -18 : -4
+                    )
                     page.signatures = [sp]
                     activeSignatureID = sp.id
                 }
@@ -465,7 +501,9 @@ public struct PageEditorView: View {
                             oldImage: previousEnhancedPreview ?? deskewedOriginalPreview,
                             newImage: enhanced,
                             sweepTrigger: sweepTrigger,
-                            size: fitted
+                            size: fitted,
+                            frozenProgress: laserFrozenProgress,
+                            forceReduceMotion: forceReduceMotion
                         )
                     }
 
@@ -488,6 +526,7 @@ public struct PageEditorView: View {
                     }
                 }
                 .frame(width: fitted.width, height: fitted.height)
+                .coordinateSpace(name: "PaperStageSpace")
                 .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
                 .paperElevation()
                 .scaleEffect(zoomScale)
@@ -1346,7 +1385,7 @@ public struct PageEditorView: View {
     }
 }
 
-// MARK: - Interactive Draggable / Scalable / Rotatable Signature Sticker
+// MARK: - Interactive Draggable / Scalable / Rotatable Signature Sticker (4-Corner Handles!)
 
 private struct InteractiveSignatureSticker: View {
     let image: UIImage
@@ -1359,19 +1398,25 @@ private struct InteractiveSignatureSticker: View {
     @State private var dragStartCenter: CGPoint? = nil
     @State private var baseWidthRatio: Double? = nil
     @State private var baseRotation: Double? = nil
+    @State private var handleStartDist: CGFloat? = nil
+    @State private var handleStartAngle: Double? = nil
+    @State private var handleStartRatio: Double? = nil
+    @State private var handleStartRot: Double? = nil
 
     var body: some View {
         let sigW = paperSize.width * CGFloat(placement.widthRatio)
         let aspect = image.size.height / max(image.size.width, 1)
         let sigH = sigW * aspect
+        let boxW = sigW + 20
+        let boxH = sigH + 20
 
-        ZStack(alignment: .topLeading) {
+        ZStack {
             Image(uiImage: image)
                 .resizable()
                 .scaledToFit()
                 .blendMode(.multiply)
                 .frame(width: sigW, height: sigH)
-                .padding(8)
+                .padding(10)
                 .overlay(
                     RoundedRectangle(cornerRadius: 6, style: .continuous)
                         .strokeBorder(
@@ -1381,15 +1426,77 @@ private struct InteractiveSignatureSticker: View {
                 )
 
             if isSelected {
+                // Top-Left: Delete Handle
                 Button(action: onDelete) {
                     Image(systemName: "xmark.circle.fill")
                         .font(.system(size: 20))
                         .foregroundStyle(DeskTheme.vermilion, .white)
-                        .shadow(radius: 2)
+                        .shadow(color: .black.opacity(0.18), radius: 2, y: 1)
                 }
-                .offset(x: -8, y: -8)
+                .position(x: 0, y: 0)
+
+                // Top-Right: Corner Scale Indicator Handle
+                Circle()
+                    .fill(Color.white)
+                    .frame(width: 14, height: 14)
+                    .overlay(Circle().strokeBorder(DeskTheme.vermilion, lineWidth: 2))
+                    .shadow(color: .black.opacity(0.16), radius: 2, y: 1)
+                    .position(x: boxW, y: 0)
+
+                // Bottom-Left: Corner Scale Indicator Handle
+                Circle()
+                    .fill(Color.white)
+                    .frame(width: 14, height: 14)
+                    .overlay(Circle().strokeBorder(DeskTheme.vermilion, lineWidth: 2))
+                    .shadow(color: .black.opacity(0.16), radius: 2, y: 1)
+                    .position(x: 0, y: boxH)
+
+                // Bottom-Right: Active 1-Finger Drag-to-Scale & Rotate Handle!
+                ZStack {
+                    Circle()
+                        .fill(DeskTheme.vermilion)
+                        .frame(width: 24, height: 24)
+                        .overlay(Circle().strokeBorder(Color.white, lineWidth: 2))
+                        .shadow(color: .black.opacity(0.22), radius: 3, y: 1)
+                    Image(systemName: "arrow.up.left.and.arrow.down.right")
+                        .font(.system(size: 10, weight: .bold))
+                        .foregroundStyle(.white)
+                }
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+                .position(x: boxW, y: boxH)
+                .gesture(
+                    DragGesture(coordinateSpace: .named("PaperStageSpace"))
+                        .onChanged { val in
+                            let cx = paperSize.width * CGFloat(placement.centerX)
+                            let cy = paperSize.height * CGFloat(placement.centerY)
+                            let dx = val.location.x - cx
+                            let dy = val.location.y - cy
+                            let dist = max(hypot(dx, dy), 16)
+                            let ang = atan2(Double(dy), Double(dx)) * 180.0 / .pi
+                            if handleStartDist == nil {
+                                handleStartDist = dist
+                                handleStartAngle = ang
+                                handleStartRatio = placement.widthRatio
+                                handleStartRot = placement.rotationDegrees
+                            }
+                            if let sDist = handleStartDist, let sAng = handleStartAngle,
+                               let sRatio = handleStartRatio, let sRot = handleStartRot {
+                                placement.widthRatio = min(max(sRatio * Double(dist / sDist), 0.14), 0.72)
+                                placement.rotationDegrees = sRot + (ang - sAng)
+                            }
+                        }
+                        .onEnded { _ in
+                            handleStartDist = nil
+                            handleStartAngle = nil
+                            handleStartRatio = nil
+                            handleStartRot = nil
+                            HapticsEngine.shared.tick()
+                        }
+                )
             }
         }
+        .frame(width: boxW, height: boxH)
         .rotationEffect(.degrees(placement.rotationDegrees))
         .position(
             x: paperSize.width * CGFloat(placement.centerX),
