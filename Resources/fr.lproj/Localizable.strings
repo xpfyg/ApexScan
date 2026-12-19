@@ -227,3 +227,8 @@
 "vault_picker_confirm_fmt" = "Déplacer (%d)";
 "vault_batch_move" = "Coffre";
 "vault_batch_remove" = "Retirer";
+
+// MARK: - Open-Source Link & Native Rating (v1.0.5)
+"opensource_card_title" = "Projet Open-Source par AI Agent";
+"opensource_card_desc" = "Conçu par un AI Agent autonome sous licence MIT : un scanner natif Metal GPU, sans pub ni filigrane et 100 % hors ligne, défiant les abonnements lourds traditionnels.";
+"opensource_rate_btn" = "Noter ApexScan sur l’App Store";

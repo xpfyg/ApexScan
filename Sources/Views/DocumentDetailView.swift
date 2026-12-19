@@ -1159,6 +1159,9 @@ public struct DocumentDetailView: View {
                     withAnimation(DeskTheme.snappySpring) {
                         exportedSummary = finalLabel
                     }
+                    if ReviewPromptManager.shared.recordCompletedExport() {
+                        ReviewPromptManager.shared.requestNativeReviewIfEligible(afterDelay: 1.8)
+                    }
                 }
             }
         }

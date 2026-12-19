@@ -1363,6 +1363,9 @@ public struct PageEditorView: View {
         HapticsEngine.shared.success()
         store.updatePage(documentID: documentID, page: page, reprocessImage: true)
         Task { await store.runOCR(forDocumentID: documentID) }
+        if isFreshCapture && ReviewPromptManager.shared.recordCompletedScan() {
+            ReviewPromptManager.shared.requestNativeReviewIfEligible(afterDelay: 1.5)
+        }
         onSaved?()
         dismiss()
     }

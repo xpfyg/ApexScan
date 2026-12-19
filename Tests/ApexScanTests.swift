@@ -848,4 +848,33 @@ final class ApexScanTests: XCTestCase {
 
         try? FileManager.default.removeItem(at: dir)
     }
+
+    // MARK: - 15. Native StoreKit Review Strategy (Milestones, Per-Version Guard & 60-Day Cooldown)
+
+    @MainActor
+    func testReviewPromptStrategyRespectsCooldownAndMilestones() {
+        let suiteName = "ApexScanReviewTest_\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        let mgr = ReviewPromptManager(defaults: defaults)
+        let t0 = Date(timeIntervalSince1970: 1_800_000_000)
+
+        // 1st scan alone does NOT nag the user immediately
+        _ = mgr.recordCompletedScan(now: t0, appVersion: "1.0.5")
+        XCTAssertFalse(mgr.evaluateAndMarkIfEligible(now: t0, appVersion: "1.0.5", allowInUnitTests: true))
+
+        // 2nd completed scan triggers once for v1.0.5
+        _ = mgr.recordCompletedScan(now: t0, appVersion: "1.0.5")
+        XCTAssertTrue(mgr.evaluateAndMarkIfEligible(now: t0, appVersion: "1.0.5", allowInUnitTests: true))
+
+        // Same version must NOT re-prompt
+        XCTAssertFalse(mgr.evaluateAndMarkIfEligible(now: t0.addingTimeInterval(100 * 86400), appVersion: "1.0.5", allowInUnitTests: true))
+
+        // Newer version within 60-day cooldown must NOT re-prompt
+        XCTAssertFalse(mgr.evaluateAndMarkIfEligible(now: t0.addingTimeInterval(30 * 86400), appVersion: "1.1.0", allowInUnitTests: true))
+
+        // Newer version after 60-day cooldown is eligible once
+        XCTAssertTrue(mgr.evaluateAndMarkIfEligible(now: t0.addingTimeInterval(65 * 86400), appVersion: "1.1.0", allowInUnitTests: true))
+
+        defaults.removePersistentDomain(forName: suiteName)
+    }
 }

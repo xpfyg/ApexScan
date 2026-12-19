@@ -12,6 +12,7 @@
 		2185DA4BB8781005C15AA7EB /* UltraHDKernel.metal in Sources */ = {isa = PBXBuildFile; fileRef = B71B784EC6495B93B5835EF5 /* UltraHDKernel.metal */; };
 		3279B2A53D96FF2FDA61DFCB /* DeskTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60B906736C889DDBD8DF76D5 /* DeskTheme.swift */; };
 		3C083832B12969442B2F5128 /* HapticsEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C302B0AC1C99943E75C79B9 /* HapticsEngine.swift */; };
+		544A33438A4CB17174E15FCB /* ReviewPromptManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F72D99EFC4ECF57517423702 /* ReviewPromptManager.swift */; };
 		5A721040AB672ECEEF4FC0BC /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 293AEB05D5040FDE2B1518E6 /* L10n.swift */; };
 		5F224F97D44ED50B131900CB /* DocumentStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 739154C188612D7DDDA9045B /* DocumentStore.swift */; };
 		6537D1902A7E0D428F8116B3 /* PageEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B579FCE37D9ED131BD0B1BDA /* PageEditorView.swift */; };
@@ -73,6 +74,7 @@
 		DAFF5332F35519042EF495C8 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		E7CAA2347990D01BFF3814E9 /* SignatureCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignatureCanvasView.swift; sourceTree = "<group>"; };
 		F20951B9403B77E083CB6BA5 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
+		F72D99EFC4ECF57517423702 /* ReviewPromptManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewPromptManager.swift; sourceTree = "<group>"; };
 		FBCF922BE99192CA693BFADB /* ApexScan.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ApexScan.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -116,6 +118,7 @@
 				B7362C198C011808D9BFBCE7 /* Models.swift */,
 				17FAECF8B539F6671EF9167B /* OCREngine.swift */,
 				138B511DE62B9F741D1D3D24 /* PDFExportEngine.swift */,
+				F72D99EFC4ECF57517423702 /* ReviewPromptManager.swift */,
 				38B8C5901373BD1ECA79B835 /* ScanImageEngine.swift */,
 				B71B784EC6495B93B5835EF5 /* UltraHDKernel.metal */,
 			);
@@ -276,6 +279,7 @@
 				2169903259DBCC47834E62A8 /* OCREngine.swift in Sources */,
 				FB6D2EB2BF78F6A005AC73FD /* PDFExportEngine.swift in Sources */,
 				6537D1902A7E0D428F8116B3 /* PageEditorView.swift in Sources */,
+				544A33438A4CB17174E15FCB /* ReviewPromptManager.swift in Sources */,
 				FD18763FB5E672BBAD6B9C40 /* ScanImageEngine.swift in Sources */,
 				A51D0BB096E7F77FB4874066 /* SignatureCanvasView.swift in Sources */,
 				2185DA4BB8781005C15AA7EB /* UltraHDKernel.metal in Sources */,
@@ -367,7 +371,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -388,7 +392,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0.4;
+				MARKETING_VERSION = 1.0.5;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -435,7 +439,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -450,7 +454,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0.4;
+				MARKETING_VERSION = 1.0.5;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -468,6 +472,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = ApexScan;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSCameraUsageDescription = "ApexScan uses your camera strictly on-device to scan and perspective-correct documents. Zero cloud upload.";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock your local encrypted ApexScan privacy vault with Face ID.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "ApexScan saves watermark-free HD scans to your photo library.";
@@ -481,7 +486,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.apexscan.app;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xpfyg.apexscan;
 				SDKROOT = iphoneos;
 				SWIFT_STRICT_CONCURRENCY = minimal;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -495,6 +500,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = ApexScan;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSCameraUsageDescription = "ApexScan uses your camera strictly on-device to scan and perspective-correct documents. Zero cloud upload.";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock your local encrypted ApexScan privacy vault with Face ID.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "ApexScan saves watermark-free HD scans to your photo library.";
@@ -508,7 +514,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.apexscan.app;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xpfyg.apexscan;
 				SDKROOT = iphoneos;
 				SWIFT_STRICT_CONCURRENCY = minimal;
 				TARGETED_DEVICE_FAMILY = "1,2";

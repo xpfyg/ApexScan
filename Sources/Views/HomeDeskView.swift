@@ -1001,6 +1001,72 @@ public struct HomeDeskView: View {
                     }
                     .padding(16)
                     .background(DeskTheme.cardSurface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+
+                    // Open-Source AI Agent Repository & Native App Store Rating (Apple Guideline 5.6.1 Compliant)
+                    VStack(alignment: .leading, spacing: 12) {
+                        HStack(spacing: 8) {
+                            Image(systemName: "chevron.left.forwardslash.chevron.right")
+                                .font(.system(size: 14, weight: .bold))
+                                .foregroundStyle(DeskTheme.vermilion)
+                            Text(L10n.tr("opensource_card_title"))
+                                .font(.system(size: 14, weight: .semibold))
+                                .foregroundStyle(DeskTheme.inkPrimary)
+                            Spacer()
+                            Text("MIT")
+                                .font(.system(size: 11, weight: .bold))
+                                .foregroundStyle(DeskTheme.sage)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 3)
+                                .background(DeskTheme.sage.opacity(0.14), in: Capsule())
+                        }
+
+                        Text(L10n.tr("opensource_card_desc"))
+                            .font(.system(size: 12))
+                            .foregroundStyle(DeskTheme.inkSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+
+                        if let repoURL = URL(string: "https://github.com/xpfyg/ApexScan") {
+                            Link(destination: repoURL) {
+                                HStack(spacing: 8) {
+                                    Image(systemName: "globe")
+                                        .font(.system(size: 14, weight: .semibold))
+                                    Text("github.com/xpfyg/ApexScan")
+                                        .font(.system(size: 13, weight: .semibold))
+                                    Spacer()
+                                    Image(systemName: "arrow.up.right")
+                                        .font(.system(size: 12, weight: .semibold))
+                                }
+                                .foregroundStyle(DeskTheme.inkPrimary)
+                                .padding(.horizontal, 12)
+                                .frame(height: 42)
+                                .background(DeskTheme.subtleSurface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            }
+                        }
+
+                        Button {
+                            HapticsEngine.shared.tick()
+                            ReviewPromptManager.presentNativeSystemReviewPrompt()
+                        } label: {
+                            HStack(spacing: 8) {
+                                Image(systemName: "star.bubble")
+                                    .font(.system(size: 14, weight: .semibold))
+                                    .foregroundStyle(DeskTheme.vermilion)
+                                Text(L10n.tr("opensource_rate_btn"))
+                                    .font(.system(size: 13, weight: .semibold))
+                                    .foregroundStyle(DeskTheme.inkPrimary)
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 12, weight: .semibold))
+                                    .foregroundStyle(DeskTheme.inkTertiary)
+                            }
+                            .padding(.horizontal, 12)
+                            .frame(height: 42)
+                            .background(DeskTheme.subtleSurface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    .padding(16)
+                    .background(DeskTheme.cardSurface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                 }
                 .padding(20)
             }

@@ -395,6 +395,9 @@ public struct IDCardStudioView: View {
             defaultFilter: .original
         )
         HapticsEngine.shared.success()
+        if ReviewPromptManager.shared.recordCompletedScan() {
+            ReviewPromptManager.shared.requestNativeReviewIfEligible(afterDelay: 1.5)
+        }
         onCreated(doc)
         dismiss()
     }

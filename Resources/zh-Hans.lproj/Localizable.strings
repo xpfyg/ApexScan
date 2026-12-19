@@ -227,3 +227,8 @@
 "vault_picker_confirm_fmt" = "移入隐私保险箱 (%d)";
 "vault_batch_move" = "进保险箱";
 "vault_batch_remove" = "移出";
+
+// MARK: - Open-Source Link & Native Rating (v1.0.5)
+"opensource_card_title" = "开源 AI Agent 项目";
+"opensource_card_desc" = "由自主 AI Agent 打造并以 MIT 协议开源的原生扫描应用——以零广告、零水印、100% 本机离线与原生 Metal GPU 工程，正面挑战传统臃肿的付费订阅扫描软件。";
+"opensource_rate_btn" = "在 App Store 为 ApexScan 评分";

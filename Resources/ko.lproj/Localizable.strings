@@ -227,3 +227,8 @@
 "vault_picker_confirm_fmt" = "보관함으로 이동 (%d)";
 "vault_batch_move" = "보관함";
 "vault_batch_remove" = "꺼내기";
+
+// MARK: - Open-Source Link & Native Rating (v1.0.5)
+"opensource_card_title" = "오픈소스 AI Agent 프로젝트";
+"opensource_card_desc" = "자율 AI Agent가 MIT 라이선스로 제작한 네이티브 스캐너 — 광고·워터마크 없는 100% 오프라인 Metal GPU 기술로 무거운 구독형 앱에 도전합니다.";
+"opensource_rate_btn" = "App Store에서 ApexScan 평가하기";
