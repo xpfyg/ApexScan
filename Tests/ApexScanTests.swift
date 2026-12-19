@@ -822,7 +822,7 @@ final class ApexScanTests: XCTestCase {
     @MainActor
     func testPrivacyVaultBatchMoveAndCategoryPreservation() {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("ApexScanVaultTest_\(UUID().uuidString)", isDirectory: true)
-        let store = DocumentStore(storageDirectory: dir)
+        let store = DocumentStore(rootDirectory: dir)
         let img = ScanImageEngine.shared.generateSampleIDCard(isFront: true)
 
         let idDoc = store.createDocument(from: [img], title: "My ID Card", category: .identity, autoDetectQuad: false, defaultFilter: .original, autoOCR: false)
