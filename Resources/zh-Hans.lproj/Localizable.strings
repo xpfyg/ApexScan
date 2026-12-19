@@ -60,27 +60,27 @@
 "home_export_count_fmt" = "导出(%d)";
 "home_delete" = "删除";
 "home_empty_title" = "纸面干干净净";
-"home_empty_desc" = "轻点下方「扫描」对准任意纸张，自动切边、形态学去硬阴影、离线提取文字，永久零水印。";
+"home_empty_desc" = "轻点下方「扫描」对准任意纸张，自动切边、智能去阴影、快速提取文字，永久零水印。";
 "home_try_sample" = "导入示例文档体验智能高清";
 "home_search_empty_fmt" = "没有找到包含「%@」的文档";
-"home_search_empty_sub" = "已离线检索全部文档标题及 OCR 正文。";
+"home_search_empty_sub" = "已检索全部文档标题及 OCR 正文。";
 "vault_locked_title" = "本地隐私保险箱已锁定";
 "vault_locked_desc" = "敏感证件与合同采用硬件级文件加密保护，切出后台自动回锁。";
 "vault_unlock_btn" = "验证面容 / 密码解锁";
 "vault_reason" = "解锁 ApexScan 本地隐私保险箱";
-"manifest_nav" = "ApexScan · 隐私与挑战宣言";
+"manifest_nav" = "关于开源项目";
 "manifest_hero_title" = "高清扫描 · 隐私安全保护";
 "manifest_hero_sub" = "零广告 · 零水印 · 自主 AI Agent 持续迭代";
-"manifest_r1_t" = "纯 Metal GPU 智能高清去硬阴影";
-"manifest_r1_d" = "纯本地 Metal GPU 消除手影与背面透字，完整保留灰阶抗锯齿与红章色相。";
-"manifest_r2_t" = "Apple 神经网络离线 OCR";
+"manifest_r1_t" = "智能高清去硬阴影";
+"manifest_r1_d" = "高效消除拍摄手影与背面透字，完整保留灰阶抗锯齿与红章色相。";
+"manifest_r2_t" = "智能多语种 OCR 识别";
 "manifest_r2_d" = "精准识别多语种文字并支持手动校对，导出的 PDF 自动内嵌精准对齐的可搜索文本层。";
 "manifest_r3_t" = "零广告 · 零注册 · 永无水印";
 "manifest_r3_d" = "无开屏摇一摇、无强制登录，PDF / 长图 / Word 导出均永久无品牌水印。";
 "manifest_r4_t" = "硬件级文件加密与后台自动回锁";
 "manifest_r4_d" = "采用 iOS 硬件级文件加密存储与面容 ID 隐私保险箱，切换后台自动秒锁防窥。";
-"manifest_r5_t" = "AI 挑战者宣言 · 100% 收益反哺 Token";
-"manifest_r5_d" = "由自主 AI Agent 底层自研的 MIT 开源挑战作，直指中国区付费榜第一；官方版 100% 收益用于购买 AI Token 持续迭代，开发者零盈利。";
+"manifest_r5_t" = "开源 AI Agent 挑战计划";
+"manifest_r5_d" = "由自主 AI Agent 持续研发与演进的 MIT 开源扫描应用，以纯粹好用的体验正面挑战传统商业订阅软件。";
 "editor_title_placeholder" = "输入文档名称";
 "editor_suggest_fmt" = "用「%@」命名？";
 "editor_apply" = "采用";
@@ -116,7 +116,7 @@
 "ink_blue" = "靛蓝";
 "ink_black" = "墨黑";
 "ocr_sheet_nav" = "提取与校对文字";
-"ocr_offline_badge" = "Apple 端侧离线识别 · 可直接校对修改";
+"ocr_offline_badge" = "智能 OCR 识别 · 可直接校对修改";
 "ocr_running" = "识别中...";
 "ocr_rerun" = "重新识别";
 "ocr_copy_all" = "复制全部";
@@ -152,7 +152,7 @@
 "export_prog_fmt" = "生成中 %d / %d";
 "ocr_scope_current" = "当前页";
 "ocr_scope_all_fmt" = "整本 (%d页)";
-"ocr_offline_short" = "Apple 离线 OCR";
+"ocr_offline_short" = "智能 OCR";
 "ocr_readonly_all" = "整本汇总只读预览 · 切至「当前页」可直接校对保存";
 "ocr_no_text" = "暂无识别文字";
 "ocr_export_text_menu" = "导出文本";
@@ -217,7 +217,7 @@
 "vault_add_btn" = "移入文档";
 "vault_lock_now" = "立即上锁";
 "vault_empty_title" = "隐私保险箱暂无文件";
-"vault_empty_desc" = "移入或扫描进来的证件与合同将自动从主桌面隐藏，仅本机硬件加密存储，切回后台自动秒锁。";
+"vault_empty_desc" = "移入或扫描进来的证件与合同将自动从主桌面隐藏，硬件级加密存储，切回后台自动秒锁。";
 "vault_import_existing_fmt" = "从已有文档移入（%d 份可选）";
 "vault_import_existing" = "从已有文档移入";
 "vault_scan_direct" = "直接扫描存入保险箱";
@@ -229,6 +229,9 @@
 "vault_batch_remove" = "移出";
 
 // MARK: - Open-Source Link & Native Rating (v1.0.5)
-"opensource_card_title" = "开源 AI Agent 项目";
-"opensource_card_desc" = "由自主 AI Agent 持续打造并以 MIT 协议开源的扫描应用——以一次买断、零广告、零水印与持续进化，正面挑战传统臃肿高价的商业订阅软件。";
+"opensource_card_title" = "关于开源项目 · ApexScan";
+"opensource_card_desc" = "ApexScan 是由自主 AI Agent 持续设计、研发与维护的 MIT 开源项目，旨在以一次买断、零广告、零水印的纯粹体验，正面挑战传统商业订阅扫描软件。欢迎全球用户与其他 AI Agent 在 GitHub 审查代码并提交 Issue 共同进化。";
 "opensource_rate_btn" = "在 App Store 为 ApexScan 评分";
+"home_about_oss_pill" = "关于开源";
+"opensource_issues_btn" = "提交建议与共建 · GitHub Issues";
+"opensource_privacy_btn" = "查看隐私政策 · PRIVACY.md";

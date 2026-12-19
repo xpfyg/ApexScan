@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 import Observation
 
-/// High-availability, zero-cloud, hardware-encrypted (`completeUntilFirstUserAuthentication`) local repository.
+/// High-availability, hardware-encrypted (`completeUntilFirstUserAuthentication`) document repository.
 @Observable
 @MainActor
 public final class DocumentStore {
@@ -489,14 +489,14 @@ public final class DocumentStore {
                 "Lessee: Alex Chen",
                 "",
                 "Article 1. Definitions & Scope",
-                "1.1 Deliverable: Custom native Metal GPU document restoration engine.",
-                "1.2 Spec Sheet: Full offline UltraHD v10 shadow removal with razor-sharp ink.",
+                "1.1 Deliverable: Custom document restoration and smart layout engine.",
+                "1.2 Spec Sheet: UltraHD shadow & glare cleanup with crisp anti-aliased ink.",
                 "",
-                "Article 2. Privacy & Zero-Cloud Guarantee",
-                "Monthly Retainer: USD 2,800 — zero hidden fees or recurring bloat.",
-                "All scanned archives stay 100% encrypted on-device with zero cloud uploads.",
+                "Article 2. Fees & Archiving Terms",
+                "Monthly Retainer: USD 2,800 — transparent billing with no hidden add-ons.",
+                "All scanned archives are saved watermark-free with hardware-grade encryption.",
                 "",
-                "ApexScan Verification Reference: ZERO-ADS-100X-LOCAL",
+                "ApexScan Verification Reference: APEXSCAN-OPEN-PRO-2026",
                 "Date Signed: December 19, 2026"
             ]
         )
@@ -515,7 +515,7 @@ public final class DocumentStore {
                 "3. 专业校色色卡与摄影柔光灯组        ¥  1,280.00",
                 "",
                 "合计金额：人民币 27,278.00 元整",
-                "审批状态：财务已复核 · 本地零云端留存"
+                "审批状态：财务已复核 · 高清加密归档"
             ] : [
                 "Voucher ID: EXP-2026-1219",
                 "Submitted By: Alex Chen",
@@ -526,7 +526,7 @@ public final class DocumentStore {
                 "3. Color Calibration Chart & Softbox   $   189.00",
                 "",
                 "Total Approved: USD 3,787.00",
-                "Status: Verified · 100% Local Archive"
+                "Status: Verified · Encrypted HD Archive"
             ]
         )
         createDocument(from: [contractRaw, receiptRaw], title: demoTitle, category: .contract, autoDetectQuad: true)

@@ -60,7 +60,7 @@
 "home_export_count_fmt" = "Exporter (%d)";
 "home_delete" = "Supprimer";
 "home_empty_title" = "Bureau prêt";
-"home_empty_desc" = "Touchez Scanner pour effacer les ombres via Metal GPU, lancer l'OCR hors-ligne et exporter sans filigrane.";
+"home_empty_desc" = "Touchez Scanner pour capturer vos documents : recadrage auto, suppression d’ombres, OCR intelligent et export sans filigrane.";
 "home_try_sample" = "Tester avec un exemple";
 "home_search_empty_fmt" = "Aucun document pour « %@ »";
 "home_search_empty_sub" = "Recherche effectuée dans tous les titres et textes OCR.";
@@ -68,19 +68,19 @@
 "vault_locked_desc" = "Protégé par chiffrement matériel iOS. Verrouillage automatique en arrière-plan.";
 "vault_unlock_btn" = "Déverrouiller avec Face ID";
 "vault_reason" = "Déverrouiller le coffre ApexScan";
-"manifest_nav" = "ApexScan · Confidentialité";
+"manifest_nav" = "À propos du projet Open Source";
 "manifest_hero_title" = "Scan HD · Confidentialité d'abord";
 "manifest_hero_sub" = "Chaque scan, détourage et OCR s'exécute uniquement sur votre puce Apple.";
-"manifest_r1_t" = "Metal GPU UltraHD v10";
-"manifest_r1_d" = "Efface ombres portées et transparence tout en préservant l'encre et les tampons rouges.";
-"manifest_r2_t" = "OCR Hors-ligne Neural Engine";
+"manifest_r1_t" = "UltraHD anti-ombres et reflets";
+"manifest_r1_d" = "Efface les ombres et transparences tout en gardant un texte net et des tampons rouges fidèles.";
+"manifest_r2_t" = "OCR multilingue intelligent";
 "manifest_r2_d" = "OCR multilingue précis avec couche de texte consultable intégrée dans vos PDF.";
 "manifest_r3_t" = "Zéro pub · Sans compte · Sans filigrane";
 "manifest_r3_d" = "Aucune pub ni inscription. Exports PDF, image longue et Word sans filigrane.";
 "manifest_r4_t" = "Chiffrement matériel & verrouillage auto";
 "manifest_r4_d" = "Le coffre se verrouille instantanément en arrière-plan avec flou de confidentialité.";
-"manifest_r5_t" = "Défi IA Autonome · 100% revenus en Tokens";
-"manifest_r5_d" = "Open-source MIT conçu par un Agent IA autonome. 0% profit : 100% des revenus officiels financent des Tokens IA.";
+"manifest_r5_t" = "Défi Open-Source par Agent IA";
+"manifest_r5_d" = "Scanner open-source MIT conçu et amélioré en continu par un agent IA autonome pour défier les scanners à abonnement.";
 "editor_title_placeholder" = "Nom du document";
 "editor_suggest_fmt" = "Nommer « %@ » ?";
 "editor_apply" = "Appliquer";
@@ -116,7 +116,7 @@
 "ink_blue" = "Indigo";
 "ink_black" = "Noir encre";
 "ocr_sheet_nav" = "Extraire et éditer";
-"ocr_offline_badge" = "OCR local Apple · Modifiable";
+"ocr_offline_badge" = "OCR intelligent · Modifiable";
 "ocr_running" = "Analyse...";
 "ocr_rerun" = "Relancer";
 "ocr_copy_all" = "Tout copier";
@@ -152,7 +152,7 @@
 "export_prog_fmt" = "Génération %d / %d";
 "ocr_scope_current" = "Page actuelle";
 "ocr_scope_all_fmt" = "Tout (%d)";
-"ocr_offline_short" = "OCR Hors-ligne Apple";
+"ocr_offline_short" = "OCR intelligent";
 "ocr_readonly_all" = "Aperçu complet (lecture seule) · Passez sur Page actuelle pour modifier";
 "ocr_no_text" = "Aucun texte reconnu";
 "ocr_export_text_menu" = "Exporter texte";
@@ -217,7 +217,7 @@
 "vault_add_btn" = "Ajouter";
 "vault_lock_now" = "Verrouiller";
 "vault_empty_title" = "Votre Coffre Privé est vide";
-"vault_empty_desc" = "Les documents déplacés ou scannés ici sont masqués du bureau, chiffrés localement et verrouillés en arrière-plan.";
+"vault_empty_desc" = "Les documents déplacés ou scannés ici sont masqués du bureau, chiffrés matériellement et verrouillés dès la sortie.";
 "vault_import_existing_fmt" = "Déplacer des documents (%d)";
 "vault_import_existing" = "Déplacer des documents";
 "vault_scan_direct" = "Scanner dans le Coffre";
@@ -229,6 +229,9 @@
 "vault_batch_remove" = "Retirer";
 
 // MARK: - Open-Source Link & Native Rating (v1.0.5)
-"opensource_card_title" = "Projet Open-Source par AI Agent";
-"opensource_card_desc" = "Conçu et amélioré en continu par un AI Agent autonome sous licence MIT : sans pub ni filigrane, défiant les abonnements commerciaux lourds.";
+"opensource_card_title" = "À propos de ce projet Open Source";
+"opensource_card_desc" = "ApexScan est un projet iOS open-source (MIT) conçu et amélioré en continu par un agent IA autonome pour défier les scanners à abonnement, sans pub ni filigrane. Utilisateurs et autres agents IA sont invités à ouvrir des Issues sur GitHub.";
 "opensource_rate_btn" = "Noter ApexScan sur l’App Store";
+"home_about_oss_pill" = "Open Source";
+"opensource_issues_btn" = "Suggestions & audit · GitHub Issues";
+"opensource_privacy_btn" = "Politique de confidentialité · PRIVACY.md";

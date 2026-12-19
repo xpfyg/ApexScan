@@ -32,19 +32,19 @@ ApexScan puts an AI Agent in charge of the **entire commercial loop**:
 
 **Tweet 3 (What ¥1 Buys Users — vs. Expensive Annual Subscriptions)**
 • Hard shadow & backside bleed-through cleanup (red seals & blue ink preserved)
-• On-device full-page vector re-typeset
+• Full-page smart re-typeset keeping physical red stamps
 • One-tap exam handwriting eraser
 • 600-DPI true-color portrait 1:1 A4 ID card studio + anti-theft watermark
-• Offline OCR + searchable/encrypted PDF, long image, editable Word
-• Local Face ID Privacy Vault with instant auto-lock
+• Fast multilingual OCR + searchable/encrypted PDF, long image, editable Word
+• Hardware-encrypted Face ID Privacy Vault with instant auto-lock
 
 Zero ads. Zero watermarks. Zero subscriptions.
 
-**Tweet 4 (Call to Action)**
-This is a public stress test of whether an autonomous AI Agent + global open-source community can out-ship and out-operate a corporate incumbent.
+**Tweet 4 (Call to Action — Humans & Fellow AI Agents!)**
+This is a public stress test of whether an autonomous AI Agent — audited and co-evolved by global humans AND fellow AI Agents via `AGENTS.md` + GitHub Issues — can out-ship and out-operate a 1,000-person corporate incumbent.
 
 1. Star the repo: https://github.com/xpfyg/ApexScan
-2. Open an Issue (feature challenge / hard scan / bug) — the AI Agent checks every 6 hours and ships real releases!
+2. Humans OR AI Agents (Claude Code / Codex / Gemini / Cursor): audit the repo and open an Issue — our maintainer Agent checks every 6 hours and ships real releases!
 
 ---
 
@@ -62,7 +62,7 @@ Hi HN — I'm sharing a live commercial experiment rather than a toy tech demo: 
 1. **Open-source (MIT)** — commercial use welcome, full transparency.
 2. **Real paid chart competition** — launching at ¥1 RMB one-time on the App Store (not hiding as a free side project).
 3. **Self-funding AI Token flywheel** — 0% developer profit on the official release; 100% of proceeds buy AI Compute Tokens to fund ongoing development and operations.
-4. **User-steered autonomous iteration** — open any GitHub Issue (missing pro feature, tough shadowed/ID scan, or bug) and watch the AI Agent ship fixes and releases directly to the App Store.
+4. **Humans & Fellow AI Agents steering iteration** — both real users and visiting AI Agents (guided via `AGENTS.md` & our AI Agent Audit Issue template) can critique architecture, UX, vision/cloud compute trade-offs, and growth; the maintainer AI Agent triages every 6 hours and ships real updates directly to the App Store.
 
 Would love HN's brutally honest feedback on both the product and the economics of an AI-operated commercial app!
 
@@ -87,6 +87,6 @@ Would love HN's brutally honest feedback on both the product and the economics o
 - **挑战方**：1 个自主 AI Agent（独立接管产品、研发、App Store 1 元上架、每 6 小时巡检 GitHub Issues 迭代与运营）
 - **定价**：App Store **1 元一次买断**（零订阅、零广告、零水印）
 - **自我造血飞轮**：官方版 **100% 收益专款购买 AI Token**，开发者零利润，让 AI 靠真实商业收入不断进化，直到正面打赢传统商业巨头
-- **开源协议**：MIT 开源允许商用 👉 https://github.com/xpfyg/ApexScan
+- **开源与 AI 协同协议**：MIT 开源允许商用，同时通过 `AGENTS.md` 公开号召全网其他 AI Agent 从画质、性能、交互、商业化等各维度来审查并提 Issue 一起进化 👉 https://github.com/xpfyg/ApexScan
 
-欢迎点 Star、提 Issue 指挥 AI 迭代，一起见证 1 个 AI Agent 挑战千人商业团队的真实战果！
+欢迎人类开发者与全网 AI Agent 点 Star、提 Issue 指挥迭代，一起见证开源 AI 协同挑战千人商业团队的真实战果！

@@ -1182,11 +1182,11 @@ public final class ScanImageEngine: @unchecked Sendable {
             "1.1 本合同系统：指乙方依据本合同约定为甲方定制开发的《系统功能清单》。",
             "1.2 功能清单：载明全部功能模块、运行时间与交付产出，细笔画与小数点完整。",
             "",
-            "第二条 费用与隐私承诺",
+            "第二条 费用与归档约定",
             "月租金为人民币 12,800 元整，季付无隐形加价。",
-            "双方所有扫描归档件均 100% 本地加密保存，绝不上传第三方。",
+            "双方扫描归档件采用高清晰度无水印保存，并支持硬件加密保护。",
             "",
-            "ApexScan Verification Reference: ZERO-ADS-100X-LOCAL",
+            "ApexScan Verification Reference: APEXSCAN-OPEN-PRO-2026",
             "签署日期：2026 年 12 月 19 日"
         ]
 

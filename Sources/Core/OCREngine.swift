@@ -1,7 +1,7 @@
 import UIKit
 import Vision
 
-/// 100% On-Device Apple Neural Engine OCR engine (Zero Cloud Upload, Zero Latency Wall).
+/// Fast Apple Vision OCR engine with structured line coordinates and searchable PDF alignment.
 /// Supports Simplified/Traditional Chinese, English, Japanese automatically.
 public actor OCREngine {
     public static let shared = OCREngine()

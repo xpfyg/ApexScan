@@ -5,7 +5,7 @@ import LocalAuthentication
 /// Designer Spec §2 Home Desk ("暖纸墨韵 · 实体办公桌"):
 /// - Ultra-clean editorial header ("ApexScan" + single sage privacy shield button, zero bloat)
 /// - Subtitle telemetry ("N 份文档 · M 页 · 🔒 全部仅存本机")
-/// - Full-text offline OCR search with matched line highlighting
+/// - Full-text OCR search with matched line highlighting
 /// - Matched-geometry category pills with right-edge fade mask
 /// - 2-column tactile physical paper stacks + dashed "+ 新扫描" placeholder card (< 6 docs)
 /// - Long-press multi-select morphing floating dock (Merge with custom title / Batch Export / Delete)
@@ -71,7 +71,7 @@ public struct HomeDeskView: View {
                                 .opacity(hasAppeared || reduceMotion ? 1 : 0)
                                 .animation(.easeOut(duration: 0.2), value: hasAppeared)
 
-                            // 2. Subtitle: "N docs · M pages · 🔒 On-device only"
+                            // 2. Subtitle: "N docs · M pages · 🔒 Privacy Protected"
                             subtitleRow
                                 .padding(.top, 2)
                                 .opacity(hasAppeared || reduceMotion ? 1 : 0)
@@ -288,6 +288,8 @@ public struct HomeDeskView: View {
                     store.selectedCategory = .vault
                     store.isVaultUnlocked = true
                     showVaultImportSheet = true
+                } else if ProcessInfo.processInfo.arguments.contains("--verify-about") {
+                    showPrivacySheet = true
                 }
             }
         }
@@ -317,18 +319,42 @@ public struct HomeDeskView: View {
                 .foregroundStyle(DeskTheme.vermilion)
                 .frame(minWidth: 44, minHeight: 44)
             } else {
-                Button {
-                    HapticsEngine.shared.tick()
-                    showPrivacySheet = true
-                } label: {
-                    Image(systemName: "lock.shield.fill")
-                        .font(.system(size: 16, weight: .semibold))
-                        .foregroundStyle(DeskTheme.sage)
-                        .frame(width: 36, height: 36)
-                        .background(DeskTheme.sage.opacity(0.12), in: Circle())
-                        .frame(width: 44, height: 44)
+                HStack(spacing: 6) {
+                    Button {
+                        HapticsEngine.shared.tick()
+                        showPrivacySheet = true
+                    } label: {
+                        HStack(spacing: 5) {
+                            Image(systemName: "chevron.left.forwardslash.chevron.right")
+                                .font(.system(size: 11, weight: .bold))
+                                .foregroundStyle(DeskTheme.vermilion)
+                            Text(L10n.tr("home_about_oss_pill"))
+                                .font(.system(size: 12 * min(typeScale, 1.15), weight: .semibold))
+                                .foregroundStyle(DeskTheme.inkPrimary)
+                                .lineLimit(1)
+                        }
+                        .padding(.horizontal, 10)
+                        .frame(height: 34)
+                        .background(DeskTheme.subtleSurface, in: Capsule())
+                        .overlay(Capsule().strokeBorder(DeskTheme.hairline, lineWidth: 1))
+                    }
+                    .buttonStyle(.plain)
+                    .frame(minHeight: 44)
+                    .accessibilityLabel(L10n.tr("opensource_card_title"))
+
+                    Button {
+                        HapticsEngine.shared.tick()
+                        showPrivacySheet = true
+                    } label: {
+                        Image(systemName: "lock.shield.fill")
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundStyle(DeskTheme.sage)
+                            .frame(width: 36, height: 36)
+                            .background(DeskTheme.sage.opacity(0.12), in: Circle())
+                            .frame(width: 40, height: 44)
+                    }
+                    .accessibilityLabel(L10n.tr("home_privacy_a11y"))
                 }
-                .accessibilityLabel(L10n.tr("home_privacy_a11y"))
             }
         }
         .frame(minHeight: 52)
@@ -979,37 +1005,14 @@ public struct HomeDeskView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    HStack(spacing: 12) {
-                        Image(systemName: "lock.shield.fill")
-                            .font(.system(size: 32))
-                            .foregroundStyle(DeskTheme.sage)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(L10n.tr("manifest_hero_title"))
-                                .font(.system(size: 17, weight: .semibold))
-                            Text(L10n.tr("manifest_hero_sub"))
-                                .font(.system(size: 13))
-                                .foregroundStyle(DeskTheme.inkSecondary)
-                        }
-                    }
-
-                    VStack(alignment: .leading, spacing: 14) {
-                        manifestRow(icon: "wand.and.stars", title: L10n.tr("manifest_r1_t"), desc: L10n.tr("manifest_r1_d"))
-                        manifestRow(icon: "cpu", title: L10n.tr("manifest_r2_t"), desc: L10n.tr("manifest_r2_d"))
-                        manifestRow(icon: "nosign", title: L10n.tr("manifest_r3_t"), desc: L10n.tr("manifest_r3_d"))
-                        manifestRow(icon: "lock.fill", title: L10n.tr("manifest_r4_t"), desc: L10n.tr("manifest_r4_d"))
-                        manifestRow(icon: "sparkles", title: L10n.tr("manifest_r5_t"), desc: L10n.tr("manifest_r5_d"))
-                    }
-                    .padding(16)
-                    .background(DeskTheme.cardSurface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-
-                    // Open-Source AI Agent Repository & Native App Store Rating (Apple Guideline 5.6.1 Compliant)
+                    // 1. Dedicated About Open-Source Project Card (Front & Center)
                     VStack(alignment: .leading, spacing: 12) {
                         HStack(spacing: 8) {
                             Image(systemName: "chevron.left.forwardslash.chevron.right")
-                                .font(.system(size: 14, weight: .bold))
+                                .font(.system(size: 15, weight: .bold))
                                 .foregroundStyle(DeskTheme.vermilion)
                             Text(L10n.tr("opensource_card_title"))
-                                .font(.system(size: 14, weight: .semibold))
+                                .font(.system(size: 16, weight: .bold))
                                 .foregroundStyle(DeskTheme.inkPrimary)
                             Spacer()
                             Text("MIT")
@@ -1021,7 +1024,7 @@ public struct HomeDeskView: View {
                         }
 
                         Text(L10n.tr("opensource_card_desc"))
-                            .font(.system(size: 12))
+                            .font(.system(size: 13))
                             .foregroundStyle(DeskTheme.inkSecondary)
                             .fixedSize(horizontal: false, vertical: true)
 
@@ -1030,15 +1033,57 @@ public struct HomeDeskView: View {
                                 HStack(spacing: 8) {
                                     Image(systemName: "globe")
                                         .font(.system(size: 14, weight: .semibold))
+                                        .foregroundStyle(DeskTheme.vermilion)
                                     Text("github.com/xpfyg/ApexScan")
                                         .font(.system(size: 13, weight: .semibold))
                                     Spacer()
                                     Image(systemName: "arrow.up.right")
                                         .font(.system(size: 12, weight: .semibold))
+                                        .foregroundStyle(DeskTheme.inkTertiary)
                                 }
                                 .foregroundStyle(DeskTheme.inkPrimary)
                                 .padding(.horizontal, 12)
-                                .frame(height: 42)
+                                .frame(height: 44)
+                                .background(DeskTheme.subtleSurface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            }
+                        }
+
+                        if let issuesURL = URL(string: "https://github.com/xpfyg/ApexScan/issues") {
+                            Link(destination: issuesURL) {
+                                HStack(spacing: 8) {
+                                    Image(systemName: "bubble.left.and.exclamationmark.bubble.right")
+                                        .font(.system(size: 14, weight: .semibold))
+                                        .foregroundStyle(DeskTheme.sage)
+                                    Text(L10n.tr("opensource_issues_btn"))
+                                        .font(.system(size: 13, weight: .semibold))
+                                    Spacer()
+                                    Image(systemName: "arrow.up.right")
+                                        .font(.system(size: 12, weight: .semibold))
+                                        .foregroundStyle(DeskTheme.inkTertiary)
+                                }
+                                .foregroundStyle(DeskTheme.inkPrimary)
+                                .padding(.horizontal, 12)
+                                .frame(height: 44)
+                                .background(DeskTheme.subtleSurface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            }
+                        }
+
+                        if let privacyURL = URL(string: "https://github.com/xpfyg/ApexScan/blob/main/PRIVACY.md") {
+                            Link(destination: privacyURL) {
+                                HStack(spacing: 8) {
+                                    Image(systemName: "hand.raised.fill")
+                                        .font(.system(size: 14, weight: .semibold))
+                                        .foregroundStyle(DeskTheme.inkSecondary)
+                                    Text(L10n.tr("opensource_privacy_btn"))
+                                        .font(.system(size: 13, weight: .semibold))
+                                    Spacer()
+                                    Image(systemName: "arrow.up.right")
+                                        .font(.system(size: 12, weight: .semibold))
+                                        .foregroundStyle(DeskTheme.inkTertiary)
+                                }
+                                .foregroundStyle(DeskTheme.inkPrimary)
+                                .padding(.horizontal, 12)
+                                .frame(height: 44)
                                 .background(DeskTheme.subtleSurface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                             }
                         }
@@ -1060,13 +1105,44 @@ public struct HomeDeskView: View {
                                     .foregroundStyle(DeskTheme.inkTertiary)
                             }
                             .padding(.horizontal, 12)
-                            .frame(height: 42)
+                            .frame(height: 44)
                             .background(DeskTheme.subtleSurface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                         }
                         .buttonStyle(.plain)
                     }
                     .padding(16)
                     .background(DeskTheme.cardSurface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+
+                    // 2. Product Principles & Privacy Highlights
+                    HStack(spacing: 12) {
+                        Image(systemName: "lock.shield.fill")
+                            .font(.system(size: 28))
+                            .foregroundStyle(DeskTheme.sage)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L10n.tr("manifest_hero_title"))
+                                .font(.system(size: 16, weight: .semibold))
+                            Text(L10n.tr("manifest_hero_sub"))
+                                .font(.system(size: 12))
+                                .foregroundStyle(DeskTheme.inkSecondary)
+                        }
+                    }
+
+                    VStack(alignment: .leading, spacing: 14) {
+                        manifestRow(icon: "wand.and.stars", title: L10n.tr("manifest_r1_t"), desc: L10n.tr("manifest_r1_d"))
+                        manifestRow(icon: "cpu", title: L10n.tr("manifest_r2_t"), desc: L10n.tr("manifest_r2_d"))
+                        manifestRow(icon: "nosign", title: L10n.tr("manifest_r3_t"), desc: L10n.tr("manifest_r3_d"))
+                        manifestRow(icon: "lock.fill", title: L10n.tr("manifest_r4_t"), desc: L10n.tr("manifest_r4_d"))
+                        manifestRow(icon: "sparkles", title: L10n.tr("manifest_r5_t"), desc: L10n.tr("manifest_r5_d"))
+                    }
+                    .padding(16)
+                    .background(DeskTheme.cardSurface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+
+                    let ver = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.5"
+                    Text("ApexScan v\(ver) · MIT License")
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(DeskTheme.inkTertiary)
+                        .frame(maxWidth: .infinity, alignment: .center)
+                        .padding(.top, 2)
                 }
                 .padding(20)
             }
@@ -1079,7 +1155,7 @@ public struct HomeDeskView: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.large, .medium])
         .presentationCornerRadius(24)
     }
 

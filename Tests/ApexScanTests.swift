@@ -217,7 +217,7 @@ final class ApexScanTests: XCTestCase {
         XCTAssertFalse(result.blocks.isEmpty)
         XCTAssertTrue(result.fullText.contains("PS-2026-08819") || result.fullText.contains("2026"))
         XCTAssertTrue(result.fullText.contains("系统功能清单") || result.fullText.contains("租赁"))
-        XCTAssertTrue(result.fullText.contains("ZERO-ADS-100X-LOCAL") || result.fullText.contains("ApexScan"))
+        XCTAssertTrue(result.fullText.contains("APEXSCAN-OPEN-PRO-2026") || result.fullText.contains("ApexScan"))
     }
 
     // MARK: - 6. Searchable PDF (Width-Calibrated `3 Tr` Invisible OCR Layer + Password Encryption)

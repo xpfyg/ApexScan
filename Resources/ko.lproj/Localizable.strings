@@ -60,27 +60,27 @@
 "home_export_count_fmt" = "내보내기(%d)";
 "home_delete" = "삭제";
 "home_empty_title" = "깨끗한 문서 데스크";
-"home_empty_desc" = "아래 '스캔'을 눌러 자동 자르기, Metal GPU 그림자 제거, 오프라인 OCR을 워터마크 없이 이용하세요.";
+"home_empty_desc" = "아래 스캔을 눌러 문서를 촬영하세요. 자동 자르기, 그림자 제거, OCR 추출, 워터마크 없는 내보내기를 지원합니다.";
 "home_try_sample" = "샘플로 초고화질 체험하기";
 "home_search_empty_fmt" = "'%@' 검색 결과가 없습니다";
-"home_search_empty_sub" = "모든 제목과 오프라인 OCR 본문을 검색했습니다.";
+"home_search_empty_sub" = "모든 문서 제목과 OCR 텍스트를 검색했습니다.";
 "vault_locked_title" = "로컬 비밀 금고 잠김";
 "vault_locked_desc" = "하드웨어 파일 암호화로 보호되며 앱 전환 시 즉시 자동 잠금됩니다.";
 "vault_unlock_btn" = "Face ID / 암호로 잠금 해제";
 "vault_reason" = "ApexScan 로컬 비밀 금고 잠금 해제";
-"manifest_nav" = "ApexScan · 개인정보 & 선언";
+"manifest_nav" = "오픈소스 프로젝트 정보";
 "manifest_hero_title" = "고화질 스캔 · 프라이버시 우선";
 "manifest_hero_sub" = "모든 스캔, 그림자 제거, OCR이 기기 칩에서 오프라인 처리됩니다";
-"manifest_r1_t" = "순수 Metal GPU 초고화질 그림자 제거";
-"manifest_r1_d" = "손 그림자와 뒷면 비침을 제거하고 선명한 글자와 붉은 도장을 보존합니다.";
-"manifest_r2_t" = "Apple Neural Engine 오프라인 OCR";
+"manifest_r1_t" = "UltraHD 그림자·빛반사 제거";
+"manifest_r1_d" = "손 그림자와 뒷면 비침을 깔끔히 없애고 선명한 글자와 붉은 직인을 그대로 보존합니다.";
+"manifest_r2_t" = "다국어 스마트 OCR";
 "manifest_r2_d" = "다국어 OCR로 문자를 정확히 인식하고 검색 가능한 텍스트 레이어를 PDF에 내장합니다.";
 "manifest_r3_t" = "광고 제로 · 로그인 없음 · 무워터마크";
 "manifest_r3_d" = "광고와 로그인 없이 PDF, 긴 이미지, Word를 워터마크 없이 내보냅니다.";
 "manifest_r4_t" = "하드웨어 암호화 및 즉시 자동 잠금";
 "manifest_r4_d" = "백그라운드 전환 즉시 잠금 및 멀티태스킹 화면 블러 가림막이 작동합니다.";
-"manifest_r5_t" = "자율 AI 챌린저 · 수익 100% 토큰 재투자";
-"manifest_r5_d" = "자율 AI 에이전트가 개발한 MIT 오픈소스. 공식 버전 수익 100%를 AI 토큰 구매에 재투자하며 개발자 수익은 0%입니다.";
+"manifest_r5_t" = "오픈소스 AI Agent 챌린지";
+"manifest_r5_d" = "자율 AI Agent가 지속적으로 개발하는 MIT 오픈소스 스캐너로 기존 구독형 상용 스캐너에 정면 도전합니다.";
 "editor_title_placeholder" = "문서 이름 입력";
 "editor_suggest_fmt" = "'%@'(으)로 이름 변경?";
 "editor_apply" = "적용";
@@ -116,7 +116,7 @@
 "ink_blue" = "남색";
 "ink_black" = "먹검정";
 "ocr_sheet_nav" = "텍스트 추출 및 교정";
-"ocr_offline_badge" = "온디바이스 OCR · 직접 수정 가능";
+"ocr_offline_badge" = "스마트 OCR · 직접 수정 가능";
 "ocr_running" = "인식 중...";
 "ocr_rerun" = "다시 인식";
 "ocr_copy_all" = "전체 복사";
@@ -152,7 +152,7 @@
 "export_prog_fmt" = "생성 중 %d / %d";
 "ocr_scope_current" = "현재 페이지";
 "ocr_scope_all_fmt" = "전체 (%d쪽)";
-"ocr_offline_short" = "Apple 오프라인 OCR";
+"ocr_offline_short" = "스마트 OCR";
 "ocr_readonly_all" = "전체 문서 읽기 전용 미리보기 · '현재 페이지'에서 편집 및 저장";
 "ocr_no_text" = "인식된 텍스트가 없습니다";
 "ocr_export_text_menu" = "텍스트 내보내기";
@@ -217,7 +217,7 @@
 "vault_add_btn" = "문서 넣기";
 "vault_lock_now" = "지금 잠금";
 "vault_empty_title" = "보안 보관함이 비어 있습니다";
-"vault_empty_desc" = "여기로 옮기거나 스캔한 문서는 홈에서 숨겨지며 기기 내 암호화 저장되고 백그라운드 전환 시 즉시 잠깁니다.";
+"vault_empty_desc" = "이동하거나 스캔한 문서는 홈에서 숨겨지며 하드웨어 암호화로 보호되고 백그라운드 전환 시 즉시 잠깁니다.";
 "vault_import_existing_fmt" = "기존 문서에서 옮기기 (%d개)";
 "vault_import_existing" = "기존 문서에서 옮기기";
 "vault_scan_direct" = "보관함으로 바로 스캔";
@@ -229,6 +229,9 @@
 "vault_batch_remove" = "꺼내기";
 
 // MARK: - Open-Source Link & Native Rating (v1.0.5)
-"opensource_card_title" = "오픈소스 AI Agent 프로젝트";
-"opensource_card_desc" = "자율 AI Agent가 MIT 라이선스로 제작·진화시키는 오픈소스 스캐너 — 광고와 워터마크 없이 무거운 구독형 상용 앱에 도전합니다.";
+"opensource_card_title" = "오픈소스 프로젝트 소개 · ApexScan";
+"opensource_card_desc" = "ApexScan은 자율 AI Agent가 설계·개발·지속 개선하는 MIT 오픈소스 프로젝트입니다. 광고와 워터마크 없이 기존 구독형 상용 스캐너에 도전하며, 사용자와 다른 AI Agent의 GitHub Issue 참여를 환영합니다.";
 "opensource_rate_btn" = "App Store에서 ApexScan 평가하기";
+"home_about_oss_pill" = "오픈소스";
+"opensource_issues_btn" = "피드백 및 제안 · GitHub Issues";
+"opensource_privacy_btn" = "개인정보 처리방침 · PRIVACY.md";

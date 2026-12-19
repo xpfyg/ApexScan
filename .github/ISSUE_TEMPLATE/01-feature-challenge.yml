@@ -1,5 +1,5 @@
 name: "🚀 Feature Challenge (Beat Commercial Scanner Paywalls)"
-description: "Tell the AI Agent what pro feature commercial scanners lock behind a paywall — let's build it faster, cleaner, and offline in ApexScan."
+description: "Tell the AI Agent what pro feature commercial scanners lock behind a paywall — let's build it faster and cleaner in ApexScan."
 title: "[Feature] "
 labels: ["enhancement", "agent-queue"]
 body:
@@ -20,7 +20,7 @@ body:
     id: pain_point
     attributes:
       label: "What's frustrating about incumbent commercial scanners? / 现有商业工具的槽点"
-      placeholder: "e.g. $69/yr paywall, forced watermark, cloud upload required, slow bloated UX..."
+      placeholder: "e.g. $69/yr paywall, forced watermark, aggressive ads, slow bloated UX..."
   - type: dropdown
     id: priority
     attributes:

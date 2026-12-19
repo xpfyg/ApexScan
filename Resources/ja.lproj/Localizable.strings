@@ -60,27 +60,27 @@
 "home_export_count_fmt" = "書出(%d)";
 "home_delete" = "削除";
 "home_empty_title" = "クリーンなデスク";
-"home_empty_desc" = "下の「スキャン」をタップするだけで自動補正・影除去・オフラインOCR・透かしなし出力が完了します。";
+"home_empty_desc" = "下の「スキャン」をタップして書類を撮影。自動トリミング、影除去、高精度 OCR、透かしなし出力に対応。";
 "home_try_sample" = "サンプルで超鮮明を体験";
 "home_search_empty_fmt" = "「%@」に一致する書類がありません";
-"home_search_empty_sub" = "すべてのタイトルとオフラインOCR本文を検索しました。";
+"home_search_empty_sub" = "すべてのタイトルと OCR テキストを検索しました。";
 "vault_locked_title" = "ローカル金庫はロック中";
 "vault_locked_desc" = "iOSハードウェア暗号化で保護され、バックグラウンド移行時に即時再ロックされます。";
 "vault_unlock_btn" = "Face ID / パスコードで解除";
 "vault_reason" = "ApexScan ローカル金庫を解除";
-"manifest_nav" = "ApexScan・プライバシーと挑戦";
+"manifest_nav" = "オープンソースについて";
 "manifest_hero_title" = "高精細スキャン · プライバシー重視";
 "manifest_hero_sub" = "スキャン・影除去・OCRはすべてあなたのiPhoneチップ内で完結します";
-"manifest_r1_t" = "純 Metal GPU 超鮮明 影除去";
-"manifest_r1_d" = "強い手影や裏写りを除去しつつ、滑らかな文字階調と朱肉印影を保持します。";
-"manifest_r2_t" = "Apple Neural Engine オフラインOCR";
+"manifest_r1_t" = "UltraHD 影・グレア除去";
+"manifest_r1_d" = "手影や裏写りをきれいに除去し、滑らかな文字と鮮やかな赤い印鑑を忠実に残します。";
+"manifest_r2_t" = "多言語スマート OCR";
 "manifest_r2_d" = "多言語OCRで高精度に文字認識し、検索可能なテキスト層をPDFへ埋め込みます。";
 "manifest_r3_t" = "広告ゼロ・登録不要・透かしなし";
 "manifest_r3_d" = "広告やログイン強制なし。PDF・長画像・Word書き出しも完全透かしなし。";
 "manifest_r4_t" = "ハードウェア暗号化と即時再ロック";
 "manifest_r4_d" = "アプリ切り替え時に即座に再ロックし、のぞき見防止ぼかしを表示します。";
-"manifest_r5_t" = "自律AI挑戦者・収益100%をAIトークンへ";
-"manifest_r5_d" = "自律AIエージェント開発のMITオープンソース。公式版の収益100%をAIトークン購入に充当し、開発者利益は0%です。";
+"manifest_r5_t" = "オープンソース AI Agent チャレンジ";
+"manifest_r5_d" = "自律 AI Agent が継続開発する MIT オープンソースのスキャナー。従来の高額サブスク型スキャナーに挑みます。";
 "editor_title_placeholder" = "書類名を入力";
 "editor_suggest_fmt" = "「%@」にする？";
 "editor_apply" = "適用";
@@ -116,7 +116,7 @@
 "ink_blue" = "藍色";
 "ink_black" = "墨黒";
 "ocr_sheet_nav" = "テキスト抽出・校正";
-"ocr_offline_badge" = "オンデバイス OCR・直接編集可能";
+"ocr_offline_badge" = "スマート OCR・直接編集可能";
 "ocr_running" = "認識中...";
 "ocr_rerun" = "再認識";
 "ocr_copy_all" = "すべてコピー";
@@ -152,7 +152,7 @@
 "export_prog_fmt" = "生成中 %d / %d";
 "ocr_scope_current" = "現在のページ";
 "ocr_scope_all_fmt" = "全ページ (%d)";
-"ocr_offline_short" = "Apple オフライン OCR";
+"ocr_offline_short" = "スマート OCR";
 "ocr_readonly_all" = "全ページプレビュー（閲覧専用）・「現在のページ」で編集保存できます";
 "ocr_no_text" = "認識テキストがありません";
 "ocr_export_text_menu" = "テキスト書出";
@@ -217,7 +217,7 @@
 "vault_add_btn" = "追加";
 "vault_lock_now" = "今すぐロック";
 "vault_empty_title" = "保管庫にファイルがありません";
-"vault_empty_desc" = "ここに移動またはスキャンした書類はメイン画面から隠され、端末内で暗号化され、バックグラウンド時に自動ロックされます。";
+"vault_empty_desc" = "移動・スキャンした書類はホームから非表示になり、ハードウェア暗号化で保護され、バックグラウンド時に自動ロックされます。";
 "vault_import_existing_fmt" = "既存の書類から移動（%d 件）";
 "vault_import_existing" = "既存の書類から移動";
 "vault_scan_direct" = "保管庫へ直接スキャン";
@@ -229,6 +229,9 @@
 "vault_batch_remove" = "取り出す";
 
 // MARK: - Open-Source Link & Native Rating (v1.0.5)
-"opensource_card_title" = "オープンソース AI Agent プロジェクト";
-"opensource_card_desc" = "自律型 AI Agent が MIT ライセンスで開発・継続進化させるスキャナー。広告・透かしゼロで従来の肥大化した商用サブスクアプリに挑みます。";
+"opensource_card_title" = "オープンソースプロジェクトについて";
+"opensource_card_desc" = "ApexScan は自律型 AI Agent が設計・開発・継続改善する MIT オープンソースプロジェクトです。広告なし・透かしなしで従来のサブスク型スキャナーに挑みます。ユーザーや他の AI Agent からの GitHub Issue も歓迎します。";
 "opensource_rate_btn" = "App Store で ApexScan を評価";
+"home_about_oss_pill" = "オープンソース";
+"opensource_issues_btn" = "要望・改善提案 · GitHub Issues";
+"opensource_privacy_btn" = "プライバシーポリシー · PRIVACY.md";
