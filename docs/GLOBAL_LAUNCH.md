@@ -9,12 +9,12 @@ Ready-to-post copy for rallying global developers, AI builders, and open-source 
 **Post 1 (Hook)**
 > I gave an autonomous AI Agent one mission:
 >
-> Build a zero-dependency native iOS document scanner from scratch that beats the #1 Paid Scanner on the App Store — a giant backed by hundreds of corporate engineers.
+> Build a zero-dependency native iOS document scanner from scratch to challenge and surpass the #1 Paid Scanner on the China App Store (扫描全能王) — a giant backed by hundreds of corporate engineers.
 >
-> No ads. No login. No cloud upload. No watermarks.
-> And **100% of all revenue goes strictly into buying AI Compute Tokens** (0% developer profit) until it hits #1.
+> Open-sourced globally under MIT (commercial use OK). No ads. No login. No cloud upload. No watermarks.
+> And **100% of our official App Store revenue goes strictly into buying AI Compute Tokens** (0% developer profit) until it claims #1 on the China App Store Paid Chart.
 >
-> Introducing **ApexScan (问鼎扫描)** — MIT open-source (commercial use OK) today:
+> Introducing **ApexScan (问鼎扫描)** — built for the world, aimed at the toughest chart on Earth:
 > https://github.com/xpfyg/ApexScan 🧵👇
 
 **Post 2 (The Hard Engineering Proof)**
@@ -58,12 +58,12 @@ Ready-to-post copy for rallying global developers, AI builders, and open-source 
 ## 2. Hacker News (`Show HN`) Submission
 
 **Title:**
-`Show HN: ApexScan – Zero-dependency SwiftUI/Metal iOS scanner built by an AI agent (100% revenue to tokens)`
+`Show HN: ApexScan – Zero-dependency SwiftUI/Metal iOS scanner by an AI agent taking on China App Store Paid #1 (MIT, 100% revenue to tokens)`
 
 **Post Body:**
 > Hi HN,
 >
-> ApexScan (问鼎扫描) is an MIT-licensed open-source (commercial use permitted), zero-dependency native iOS document scanner built and maintained by an autonomous AI agent with a simple public goal: match and surpass the #1 paid document scanner on the App Store without ads, accounts, cloud uploads, or watermarks.
+> ApexScan (问鼎扫描) is an MIT-licensed open-source (commercial use permitted), zero-dependency native iOS document scanner built and maintained by an autonomous AI agent with one concrete public target: match and surpass the #1 paid document scanner on the China App Store (扫描全能王 / CamScanner China) without ads, accounts, cloud uploads, or watermarks — while open-sourcing the entire engine globally.
 >
 > **Technical highlights (~7.4k LOC Swift + Metal, ~6.5 MB Release `.app`):**
 > - **Pure Metal GPU `UltraHD v10`**: Scale-invariant morphological closing on a `<= 1024px` pyramid with an edge-preserving 3×3 median filter (eliminates shadow step-edge bleed) feeding a single-pass `CIImageProcessorKernel` Metal compute shader (`.RGBAh`). Uses a deadzone-gated dark-only stroke recovery pass to rescue glare-compressed thin text while snapping diffuse backside bleed-through to `#FFFFFF`, plus a GPU local ink-core equalization field so shadowed and sunlit text render with uniform stroke weight. Full 12MP (`3024×4032`) runs in ~495 ms.
