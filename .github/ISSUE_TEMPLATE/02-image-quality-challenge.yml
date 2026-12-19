@@ -1,33 +1,33 @@
-name: "🧪 极限画质挑战（硬手影 / 透字 / 曲纸 / 去手写）"
-description: "上传最难扫的样本图（请务必涂抹隐私信息），挑战净扫的端侧 Metal GPU 算法！"
+name: "🧪 Image Quality Challenge (Hard Shadows / Glare / Bleed-Through / Pen Eraser)"
+description: "Stress-test ApexScan's Metal GPU UltraHD v10 shader with your toughest shadowed or handwritten sample (redact private info first!)."
 title: "[Quality] "
 labels: ["image-quality", "agent-queue"]
 body:
   - type: markdown
     attributes:
       value: |
-        ⚠️ **隐私提醒**：上传任何样本图前，请务必涂抹或裁掉真实姓名、身份证号、商业机密与公司名称！
+        ⚠️ **Privacy First**: Always redact or crop out real names, ID numbers, signatures, and confidential business details before uploading any sample image!
   - type: dropdown
     id: filter_mode
     attributes:
-      label: "涉及的滤镜模式"
+      label: "Filter / Engine Stage / 涉及滤镜模式"
       options:
-        - "智能高清 (UltraHD)"
-        - "智能重版 (矢量重构)"
-        - "去除手写 (试卷擦除)"
-        - "去阴影 / 黑白 / 省墨"
-        - "自动切边与透视矫正"
+        - "UltraHD v10 (智能高清)"
+        - "Hybrid Vector Re-Typeset (智能重版)"
+        - "Exam Handwriting Eraser (去除手写)"
+        - "Shadow Clean / Crisp B&W / Ink Saver"
+        - "Auto Document Quad Crop (自动切边)"
     validations:
       required: true
   - type: textarea
     id: issue_detail
     attributes:
-      label: "画质问题描述与样本截图"
-      description: "请贴出原图与净扫效果对比，并指出具体发虚、残影、断笔或偏色位置"
+      label: "Quality Issue & Before/After Samples / 画质问题与对比截图"
+      description: "Describe residual shadow, faint glare strokes, bleed-through, or color shift and attach redacted samples."
     validations:
       required: true
   - type: input
     id: device_info
     attributes:
-      label: "测试机型与 iOS 版本"
-      placeholder: "例如：iPhone 16 / iOS 18.2"
+      label: "Device & iOS Version / 设备与系统版本"
+      placeholder: "e.g. iPhone 16 / iOS 18.4"

@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct PureScanApp: App {
+struct ApexScanApp: App {
     @State private var store = DocumentStore()
     @Environment(\.scenePhase) private var scenePhase
 
@@ -22,7 +22,7 @@ struct PureScanApp: App {
                                 Image(systemName: "lock.shield.fill")
                                     .font(.system(size: 36))
                                     .foregroundStyle(DeskTheme.sage)
-                                Text("净扫已开启隐私防窥保护")
+                                Text("问鼎扫描已开启隐私防窥保护")
                                     .font(.system(size: 14, weight: .semibold))
                                     .foregroundStyle(DeskTheme.inkSecondary)
                             }

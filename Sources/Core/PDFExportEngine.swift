@@ -24,8 +24,8 @@ public final class PDFExportEngine: @unchecked Sendable {
     ) -> Data {
         var metadata: [CFString: Any] = [
             kCGPDFContextTitle: title,
-            kCGPDFContextCreator: "净扫 PureScan · 100% 本地离线无水印",
-            kCGPDFContextAuthor: "PureScan"
+            kCGPDFContextCreator: "问鼎扫描 ApexScan · 100% 本地离线无水印",
+            kCGPDFContextAuthor: "ApexScan"
         ]
         if let pwd = password?.trimmingCharacters(in: .whitespacesAndNewlines), !pwd.isEmpty {
             metadata[kCGPDFContextUserPassword] = pwd
@@ -307,6 +307,6 @@ public final class PDFExportEngine: @unchecked Sendable {
         let invalid = CharacterSet(charactersIn: "/:\\?%*|\"<>")
         let cleaned = name.components(separatedBy: invalid).joined(separator: "_")
             .trimmingCharacters(in: .whitespacesAndNewlines)
-        return cleaned.isEmpty ? "净扫文档" : cleaned
+        return cleaned.isEmpty ? "问鼎扫描文档" : cleaned
     }
 }

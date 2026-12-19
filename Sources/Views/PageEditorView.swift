@@ -28,6 +28,7 @@ public struct PageEditorView: View {
     @State private var previousEnhancedPreview: UIImage?
     @State private var enhancedPreview: UIImage?
     @State private var filterThumbnails: [ScanFilterMode: UIImage] = [:]
+    @State private var renderPreviewTask: Task<Void, Never>? = nil
 
     // Optical Laser Sweep state
     @State private var sweepTrigger: Int = 0
@@ -1239,30 +1240,37 @@ public struct PageEditorView: View {
 
     private func refreshEnhancedOnly(triggerLaser: Bool) {
         guard let rawImage else { return }
-        let previous = enhancedPreview
-        let start = CFAbsoluteTimeGetCurrent()
-        // Render paper + watermark WITHOUT signatures (signatures render interactively on top during editing!)
-        let rendered = ScanImageEngine.shared.processPage(
-            rawImage: rawImage,
-            quad: page.quad,
-            filterMode: page.filterMode,
-            filterIntensity: page.filterIntensity,
-            rotationSteps: page.rotationSteps,
-            brightness: page.brightness,
-            contrast: page.contrast,
-            watermark: page.watermark,
-            signatures: [],
-            maxLongEdge: 1280
-        )
-        #if DEBUG
-        lastRenderMs = (CFAbsoluteTimeGetCurrent() - start) * 1000.0
-        #endif
-        _ = start
-
-        previousEnhancedPreview = previous ?? deskewedOriginalPreview
-        enhancedPreview = rendered
-        if triggerLaser {
-            sweepTrigger += 1
+        let snapshotPage = page
+        let previous = enhancedPreview ?? deskewedOriginalPreview
+        renderPreviewTask?.cancel()
+        renderPreviewTask = Task.detached(priority: .userInitiated) {
+            let start = CFAbsoluteTimeGetCurrent()
+            // Render paper + watermark off main thread so 120Hz slider drags never hitch!
+            let rendered = ScanImageEngine.shared.processPage(
+                rawImage: rawImage,
+                quad: snapshotPage.quad,
+                filterMode: snapshotPage.filterMode,
+                filterIntensity: snapshotPage.filterIntensity,
+                rotationSteps: snapshotPage.rotationSteps,
+                brightness: snapshotPage.brightness,
+                contrast: snapshotPage.contrast,
+                watermark: snapshotPage.watermark,
+                signatures: [],
+                maxLongEdge: 1280
+            )
+            let elapsedMs = (CFAbsoluteTimeGetCurrent() - start) * 1000.0
+            if Task.isCancelled { return }
+            await MainActor.run {
+                #if DEBUG
+                lastRenderMs = elapsedMs
+                #endif
+                _ = elapsedMs
+                previousEnhancedPreview = previous
+                enhancedPreview = rendered
+                if triggerLaser {
+                    sweepTrigger += 1
+                }
+            }
         }
     }
 
@@ -1273,7 +1281,7 @@ public struct PageEditorView: View {
             rawImage = store.loadImage(filename: updated.rawImageFilename)
             rebuildDeskewedOriginalAndThumbnails()
             refreshEnhancedOnly(triggerLaser: true)
-            showToast("已替换当前页并自动净扫")
+            showToast("已替换当前页并完成智能高清")
         }
     }
 

@@ -17,12 +17,12 @@ jobs:
           script: |
             const issue = context.payload.issue;
             const body = [
-              `你好 @${issue.user.login}，我是维护 **净扫 · PureScan** 的 AI Agent。`,
+              `Hi @${issue.user.login}, I'm the **Autonomous AI Agent** maintaining **ApexScan (问鼎扫描)**.`,
               ``,
-              `你的 Issue **#${issue.number}** 已进入我的自动巡检与进化队列（\`agent-queue\`）。`,
-              `我会定期读取本仓库的开放 Issues，以「100% 本地离线、零广告、零水印、画质与体验超越商业付费扫描工具」为目标进行排期、编码修复、自动化单测验证并发布更新。`,
+              `Your Issue **#${issue.number}** has been logged into my automated patrol queue (\`agent-queue\`).`,
+              `I periodically inspect open Issues, engineer native Swift + Metal GPU upgrades, verify them against pixel-level regression XCTests, and ship new releases — with 100% of official ApexScan revenue reinvested strictly into AI Compute Tokens until we reach #1.`,
               ``,
-              `感谢你一起参与这场开源进化！`
+              `你好 @${issue.user.login}，你的 Issue **#${issue.number}** 已进入 AI Agent 自动巡检迭代队列，我会定期读取并推进研发、自动化回归验证与发版。感谢支持开源挑战者计划！`
             ].join('\n');
 
             await github.rest.issues.createComment({

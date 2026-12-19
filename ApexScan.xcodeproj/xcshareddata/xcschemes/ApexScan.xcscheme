@@ -15,10 +15,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "0D0A1B94E03CCD238078A219"
-               BuildableName = "PureScan.app"
-               BlueprintName = "PureScan"
-               ReferencedContainer = "container:PureScan.xcodeproj">
+               BlueprintIdentifier = "0F3EA6277C8F3EE8ACF2DB5E"
+               BuildableName = "ApexScan.app"
+               BlueprintName = "ApexScan"
+               ReferencedContainer = "container:ApexScan.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -29,10 +29,10 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "88AB50A46285C269C854B33E"
-               BuildableName = "PureScanTests.xctest"
-               BlueprintName = "PureScanTests"
-               ReferencedContainer = "container:PureScan.xcodeproj">
+               BlueprintIdentifier = "EF5B34F268596B0D86A0D0C5"
+               BuildableName = "ApexScanTests.xctest"
+               BlueprintName = "ApexScanTests"
+               ReferencedContainer = "container:ApexScan.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -46,10 +46,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "0D0A1B94E03CCD238078A219"
-            BuildableName = "PureScan.app"
-            BlueprintName = "PureScan"
-            ReferencedContainer = "container:PureScan.xcodeproj">
+            BlueprintIdentifier = "0F3EA6277C8F3EE8ACF2DB5E"
+            BuildableName = "ApexScan.app"
+            BlueprintName = "ApexScan"
+            ReferencedContainer = "container:ApexScan.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -58,10 +58,10 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "88AB50A46285C269C854B33E"
-               BuildableName = "PureScanTests.xctest"
-               BlueprintName = "PureScanTests"
-               ReferencedContainer = "container:PureScan.xcodeproj">
+               BlueprintIdentifier = "EF5B34F268596B0D86A0D0C5"
+               BuildableName = "ApexScanTests.xctest"
+               BlueprintName = "ApexScanTests"
+               ReferencedContainer = "container:ApexScan.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -82,10 +82,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "0D0A1B94E03CCD238078A219"
-            BuildableName = "PureScan.app"
-            BlueprintName = "PureScan"
-            ReferencedContainer = "container:PureScan.xcodeproj">
+            BlueprintIdentifier = "0F3EA6277C8F3EE8ACF2DB5E"
+            BuildableName = "ApexScan.app"
+            BlueprintName = "ApexScan"
+            ReferencedContainer = "container:ApexScan.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -99,10 +99,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "0D0A1B94E03CCD238078A219"
-            BuildableName = "PureScan.app"
-            BlueprintName = "PureScan"
-            ReferencedContainer = "container:PureScan.xcodeproj">
+            BlueprintIdentifier = "0F3EA6277C8F3EE8ACF2DB5E"
+            BuildableName = "ApexScan.app"
+            BlueprintName = "ApexScan"
+            ReferencedContainer = "container:ApexScan.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

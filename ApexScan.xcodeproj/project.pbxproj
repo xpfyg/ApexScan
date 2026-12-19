@@ -1,0 +1,544 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		163F529136E7871418BAA07D /* CameraScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87ADAB41C834F757EE96F3B4 /* CameraScannerView.swift */; };
+		2169903259DBCC47834E62A8 /* OCREngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17FAECF8B539F6671EF9167B /* OCREngine.swift */; };
+		2185DA4BB8781005C15AA7EB /* UltraHDKernel.metal in Sources */ = {isa = PBXBuildFile; fileRef = B71B784EC6495B93B5835EF5 /* UltraHDKernel.metal */; };
+		3279B2A53D96FF2FDA61DFCB /* DeskTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60B906736C889DDBD8DF76D5 /* DeskTheme.swift */; };
+		3C083832B12969442B2F5128 /* HapticsEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C302B0AC1C99943E75C79B9 /* HapticsEngine.swift */; };
+		5F224F97D44ED50B131900CB /* DocumentStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 739154C188612D7DDDA9045B /* DocumentStore.swift */; };
+		6537D1902A7E0D428F8116B3 /* PageEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B579FCE37D9ED131BD0B1BDA /* PageEditorView.swift */; };
+		668B1980E408C943B16FDDDB /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = E823EAC01F6824F89C98B886 /* InfoPlist.strings */; };
+		76B74F12581BDE9860F2C3A0 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7362C198C011808D9BFBCE7 /* Models.swift */; };
+		8544D04F067D2055D9163AC9 /* DocumentDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CE7DAA164DE86FF43C1215 /* DocumentDetailView.swift */; };
+		9B521502CC35617C9DC2A1C4 /* ApexScanApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A310FE71230A4C9BFDE2F07C /* ApexScanApp.swift */; };
+		A51D0BB096E7F77FB4874066 /* SignatureCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7CAA2347990D01BFF3814E9 /* SignatureCanvasView.swift */; };
+		C8DCADA1179F9593C98942E1 /* ApexScanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39555D791C1459016871B1ED /* ApexScanTests.swift */; };
+		CC9C883729D85388CF0886E5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2B61A2AB028DE8F6A2D71571 /* Assets.xcassets */; };
+		F519FE0C08A01AD2CE5438B1 /* HomeDeskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85721A84797944CFD50136C3 /* HomeDeskView.swift */; };
+		F92B90AFDA8E3A167D05B67B /* IDCardStudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF2B3ECE7C4877B5BC298D27 /* IDCardStudioView.swift */; };
+		FB6D2EB2BF78F6A005AC73FD /* PDFExportEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 138B511DE62B9F741D1D3D24 /* PDFExportEngine.swift */; };
+		FD18763FB5E672BBAD6B9C40 /* ScanImageEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38B8C5901373BD1ECA79B835 /* ScanImageEngine.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		7CF8F3A11BED7E9CD5B985BE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 34E9261B4F40B77C83ED9074 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0F3EA6277C8F3EE8ACF2DB5E;
+			remoteInfo = ApexScan;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		00CE7DAA164DE86FF43C1215 /* DocumentDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentDetailView.swift; sourceTree = "<group>"; };
+		02BC47F78E59E17EC0905012 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		0C302B0AC1C99943E75C79B9 /* HapticsEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticsEngine.swift; sourceTree = "<group>"; };
+		138B511DE62B9F741D1D3D24 /* PDFExportEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFExportEngine.swift; sourceTree = "<group>"; };
+		17FAECF8B539F6671EF9167B /* OCREngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OCREngine.swift; sourceTree = "<group>"; };
+		2B61A2AB028DE8F6A2D71571 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		38B8C5901373BD1ECA79B835 /* ScanImageEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanImageEngine.swift; sourceTree = "<group>"; };
+		39555D791C1459016871B1ED /* ApexScanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApexScanTests.swift; sourceTree = "<group>"; };
+		60B906736C889DDBD8DF76D5 /* DeskTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeskTheme.swift; sourceTree = "<group>"; };
+		661FA47CB07D68A4B4F5B62D /* ApexScanTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ApexScanTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		739154C188612D7DDDA9045B /* DocumentStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentStore.swift; sourceTree = "<group>"; };
+		85721A84797944CFD50136C3 /* HomeDeskView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeDeskView.swift; sourceTree = "<group>"; };
+		87ADAB41C834F757EE96F3B4 /* CameraScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraScannerView.swift; sourceTree = "<group>"; };
+		A310FE71230A4C9BFDE2F07C /* ApexScanApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApexScanApp.swift; sourceTree = "<group>"; };
+		AF2B3ECE7C4877B5BC298D27 /* IDCardStudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IDCardStudioView.swift; sourceTree = "<group>"; };
+		B579FCE37D9ED131BD0B1BDA /* PageEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageEditorView.swift; sourceTree = "<group>"; };
+		B71B784EC6495B93B5835EF5 /* UltraHDKernel.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = UltraHDKernel.metal; sourceTree = "<group>"; };
+		B7362C198C011808D9BFBCE7 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		DA566D0451A03F6A421F1339 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		E7CAA2347990D01BFF3814E9 /* SignatureCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignatureCanvasView.swift; sourceTree = "<group>"; };
+		FBCF922BE99192CA693BFADB /* ApexScan.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ApexScan.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		2864B7FF33CDB409807E861B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FBCF922BE99192CA693BFADB /* ApexScan.app */,
+				661FA47CB07D68A4B4F5B62D /* ApexScanTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		483D8DD1B6169E738ACA855D = {
+			isa = PBXGroup;
+			children = (
+				CCA0359ADAE9F0B496ADFE86 /* Resources */,
+				812B61003288D70DC4E754F5 /* Sources */,
+				C9B3129DF1D621B18016A184 /* Tests */,
+				2864B7FF33CDB409807E861B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		812B61003288D70DC4E754F5 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				A310FE71230A4C9BFDE2F07C /* ApexScanApp.swift */,
+				9BDF461C4A0EECC1D42BFC5E /* Core */,
+				DFE770075A776D944ECE5338 /* Theme */,
+				F8BF1AB2E9884F6173F97DEA /* Views */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		9BDF461C4A0EECC1D42BFC5E /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				739154C188612D7DDDA9045B /* DocumentStore.swift */,
+				0C302B0AC1C99943E75C79B9 /* HapticsEngine.swift */,
+				B7362C198C011808D9BFBCE7 /* Models.swift */,
+				17FAECF8B539F6671EF9167B /* OCREngine.swift */,
+				138B511DE62B9F741D1D3D24 /* PDFExportEngine.swift */,
+				38B8C5901373BD1ECA79B835 /* ScanImageEngine.swift */,
+				B71B784EC6495B93B5835EF5 /* UltraHDKernel.metal */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		C9B3129DF1D621B18016A184 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				39555D791C1459016871B1ED /* ApexScanTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		CCA0359ADAE9F0B496ADFE86 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				2B61A2AB028DE8F6A2D71571 /* Assets.xcassets */,
+				E823EAC01F6824F89C98B886 /* InfoPlist.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		DFE770075A776D944ECE5338 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				60B906736C889DDBD8DF76D5 /* DeskTheme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		F8BF1AB2E9884F6173F97DEA /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				87ADAB41C834F757EE96F3B4 /* CameraScannerView.swift */,
+				00CE7DAA164DE86FF43C1215 /* DocumentDetailView.swift */,
+				85721A84797944CFD50136C3 /* HomeDeskView.swift */,
+				AF2B3ECE7C4877B5BC298D27 /* IDCardStudioView.swift */,
+				B579FCE37D9ED131BD0B1BDA /* PageEditorView.swift */,
+				E7CAA2347990D01BFF3814E9 /* SignatureCanvasView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0F3EA6277C8F3EE8ACF2DB5E /* ApexScan */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EE59926809985747E3F8B44D /* Build configuration list for PBXNativeTarget "ApexScan" */;
+			buildPhases = (
+				020E3FA3D5BF9736C81B403F /* Sources */,
+				C189955297AF66563F9755BF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ApexScan;
+			packageProductDependencies = (
+			);
+			productName = ApexScan;
+			productReference = FBCF922BE99192CA693BFADB /* ApexScan.app */;
+			productType = "com.apple.product-type.application";
+		};
+		EF5B34F268596B0D86A0D0C5 /* ApexScanTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 12541E4F78B12A90EE209507 /* Build configuration list for PBXNativeTarget "ApexScanTests" */;
+			buildPhases = (
+				DA16D2068FAF1AAC376C616A /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				60C340F91BCDBB210E9EAA10 /* PBXTargetDependency */,
+			);
+			name = ApexScanTests;
+			packageProductDependencies = (
+			);
+			productName = ApexScanTests;
+			productReference = 661FA47CB07D68A4B4F5B62D /* ApexScanTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		34E9261B4F40B77C83ED9074 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					0F3EA6277C8F3EE8ACF2DB5E = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					EF5B34F268596B0D86A0D0C5 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = D4B176F763FF41901C7C7498 /* Build configuration list for PBXProject "ApexScan" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				"zh-Hans",
+			);
+			mainGroup = 483D8DD1B6169E738ACA855D;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2864B7FF33CDB409807E861B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0F3EA6277C8F3EE8ACF2DB5E /* ApexScan */,
+				EF5B34F268596B0D86A0D0C5 /* ApexScanTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C189955297AF66563F9755BF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CC9C883729D85388CF0886E5 /* Assets.xcassets in Resources */,
+				668B1980E408C943B16FDDDB /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		020E3FA3D5BF9736C81B403F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B521502CC35617C9DC2A1C4 /* ApexScanApp.swift in Sources */,
+				163F529136E7871418BAA07D /* CameraScannerView.swift in Sources */,
+				3279B2A53D96FF2FDA61DFCB /* DeskTheme.swift in Sources */,
+				8544D04F067D2055D9163AC9 /* DocumentDetailView.swift in Sources */,
+				5F224F97D44ED50B131900CB /* DocumentStore.swift in Sources */,
+				3C083832B12969442B2F5128 /* HapticsEngine.swift in Sources */,
+				F519FE0C08A01AD2CE5438B1 /* HomeDeskView.swift in Sources */,
+				F92B90AFDA8E3A167D05B67B /* IDCardStudioView.swift in Sources */,
+				76B74F12581BDE9860F2C3A0 /* Models.swift in Sources */,
+				2169903259DBCC47834E62A8 /* OCREngine.swift in Sources */,
+				FB6D2EB2BF78F6A005AC73FD /* PDFExportEngine.swift in Sources */,
+				6537D1902A7E0D428F8116B3 /* PageEditorView.swift in Sources */,
+				FD18763FB5E672BBAD6B9C40 /* ScanImageEngine.swift in Sources */,
+				A51D0BB096E7F77FB4874066 /* SignatureCanvasView.swift in Sources */,
+				2185DA4BB8781005C15AA7EB /* UltraHDKernel.metal in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA16D2068FAF1AAC376C616A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C8DCADA1179F9593C98942E1 /* ApexScanTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		60C340F91BCDBB210E9EAA10 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0F3EA6277C8F3EE8ACF2DB5E /* ApexScan */;
+			targetProxy = 7CF8F3A11BED7E9CD5B985BE /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		E823EAC01F6824F89C98B886 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				DA566D0451A03F6A421F1339 /* en */,
+				02BC47F78E59E17EC0905012 /* zh-Hans */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		15128806D45D3A46A9A89CF7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 2;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		2B5F7F817E5D5D68B86E8F40 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 2;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		3B84F99D396C458EDF8C3AD9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "问鼎扫描";
+				INFOPLIST_KEY_NSCameraUsageDescription = "问鼎扫描 (ApexScan) 仅在本地使用相机拍摄并实时矫正文档，照片绝不上传云端。";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "使用面容 ID 解锁问鼎扫描本地隐私保险箱。";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "问鼎扫描 (ApexScan) 需要将高清无水印扫描件保存到您的相册。";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "问鼎扫描 (ApexScan) 需要访问相册以导入待扫描文档或保存高清无水印扫描件。";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.apexscan.app;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		777685E0E3E48DE3D5FBF930 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "问鼎扫描";
+				INFOPLIST_KEY_NSCameraUsageDescription = "问鼎扫描 (ApexScan) 仅在本地使用相机拍摄并实时矫正文档，照片绝不上传云端。";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "使用面容 ID 解锁问鼎扫描本地隐私保险箱。";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "问鼎扫描 (ApexScan) 需要将高清无水印扫描件保存到您的相册。";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "问鼎扫描 (ApexScan) 需要访问相册以导入待扫描文档或保存高清无水印扫描件。";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.apexscan.app;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A905995E5053F9E304219E64 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.apexscan.tests;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ApexScan.app/ApexScan";
+			};
+			name = Release;
+		};
+		E296C72579835CBB748FCF5F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.apexscan.tests;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ApexScan.app/ApexScan";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		12541E4F78B12A90EE209507 /* Build configuration list for PBXNativeTarget "ApexScanTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E296C72579835CBB748FCF5F /* Debug */,
+				A905995E5053F9E304219E64 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D4B176F763FF41901C7C7498 /* Build configuration list for PBXProject "ApexScan" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				15128806D45D3A46A9A89CF7 /* Debug */,
+				2B5F7F817E5D5D68B86E8F40 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EE59926809985747E3F8B44D /* Build configuration list for PBXNativeTarget "ApexScan" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				777685E0E3E48DE3D5FBF930 /* Debug */,
+				3B84F99D396C458EDF8C3AD9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 34E9261B4F40B77C83ED9074 /* Project object */;
+}

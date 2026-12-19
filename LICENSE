@@ -1,26 +1,21 @@
-# PureScan Non-Commercial License (Based on PolyForm Noncommercial 1.0.0)
+MIT License
 
-SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+Copyright (c) 2026 ApexScan Contributors
 
-Copyright (c) 2026 xpfyg & PureScan Contributors
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-## 中文说明（禁止商用协议）
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-本项目（**净扫 · PureScan**）采用 **PolyForm Noncommercial 1.0.0（禁止商用开源协议）** 开源发布：
-
-1. **允许（Permitted）**：
-   - 任何个人、学生、教育机构、非营利研究组织可免费获取源码、自行编译安装到个人设备使用、学习研究、审计代码以及提交 Issue 与 Pull Request 共同完善本项目。
-2. **严格禁止（Strictly Prohibited — Non-Commercial Only）**：
-   - **禁止一切商业用途**：未经版权方书面授权，不得将本项目全部或部分代码、图标、界面设计、图像处理管线用于任何商业产品、收费软件、付费订阅/内购 App、含广告变现的套壳应用、企业内部商业分发或任何直接/间接盈利场景。
-   - 不得以本项目名义在 App Store 或第三方应用商店重新打包上架牟利。
-
-## Full License Terms
-
-This software is licensed under the **PolyForm Noncommercial License 1.0.0**.
-Full canonical legal text: https://polyformproject.org/licenses/noncommercial/1.0.0/
-
-### Key Summary
-- **Noncommercial Purpose Only**: You may use, copy, modify, and distribute this software solely for personal, educational, non-profit, or noncommercial purposes.
-- **No Commercial Distribution**: You may not use this software to offer commercial products, paid subscriptions, ad-supported repackaged apps, or commercial services without explicit written permission from the copyright holder.
-- **Attribution & License Preservation**: Any permitted redistribution must retain this copyright notice and license file.
-- **No Warranty**: Provided "AS IS", without warranty of any kind, express or implied.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -389,7 +389,7 @@ public struct VermilionStampOverlay: View {
     ]
 
     public init(
-        labelTop: String = "净扫",
+        labelTop: String = "问鼎",
         labelBottom: String = "存档",
         isPresented: Binding<Bool>,
         onPaperImpact: (() -> Void)? = nil

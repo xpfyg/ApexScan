@@ -1,9 +1,9 @@
 import XCTest
 import UIKit
 import PDFKit
-@testable import PureScan
+@testable import ApexScan
 
-final class PureScanTests: XCTestCase {
+final class ApexScanTests: XCTestCase {
 
     // MARK: - 1. Vision Dual-Engine Quad Detection
 
@@ -44,15 +44,17 @@ final class PureScanTests: XCTestCase {
 
         let afterShadowPaper = averageRGB(in: cleaned, normalizedRect: CGRect(x: 0.78, y: 0.90, width: 0.14, height: 0.05)).luminance
         let afterLitPaper = averageRGB(in: cleaned, normalizedRect: CGRect(x: 0.06, y: 0.90, width: 0.14, height: 0.05)).luminance
+        let bleedRowLum = averageRGB(in: cleaned, normalizedRect: CGRect(x: 0.12, y: 0.715, width: 0.43, height: 0.025)).luminance
         let sealRedness = maxRedness(in: cleaned, normalizedRect: CGRect(x: 0.66, y: 0.72, width: 0.24, height: 0.18))
         let qrCoreLum = averageRGB(in: cleaned, normalizedRect: CGRect(x: 0.125, y: 0.805, width: 0.07, height: 0.045)).luminance
 
-        print(String(format: "[BENCH] UltraHD v5 (1120x1560): %.2f ms | ShadowPaper: %.3f->%.3f | LitPaper: %.3f->%.3f | RedSeal: %.3f | QRCore: %.3f",
-                     ultraMs, beforeShadowPaper, afterShadowPaper, beforeLitPaper, afterLitPaper, sealRedness, qrCoreLum))
+        print(String(format: "[BENCH] UltraHD v10 GPU (1120x1560): %.2f ms | ShadowPaper: %.3f->%.3f | LitPaper: %.3f->%.3f | BleedRow: %.4f | RedSeal: %.3f | QRCore: %.3f",
+                     ultraMs, beforeShadowPaper, afterShadowPaper, beforeLitPaper, afterLitPaper, bleedRowLum, sealRedness, qrCoreLum))
 
         XCTAssertLessThan(beforeShadowPaper, 0.58, "Input must contain heavy hard shadow")
         XCTAssertGreaterThan(afterShadowPaper, 0.96, "Hard-shadowed paper must reach crisp archival white (>= 0.96)")
         XCTAssertGreaterThan(afterLitPaper, 0.97, "Lit paper must reach pure archival white")
+        XCTAssertGreaterThanOrEqual(bleedRowLum, 0.995, "Synthetic backside bleed-through row must erase completely (>= 0.995, zero ghost text)")
         XCTAssertLessThan(abs(afterLitPaper - afterShadowPaper), 0.025, "Lit vs shadowed paper luminance delta must be negligible")
         XCTAssertGreaterThan(sealRedness, 0.35, "Official red seal color must remain vivid after UltraHD restoration")
         XCTAssertLessThan(qrCoreLum, 0.18, "Solid black QR block must NOT hollow out under morphological closing")
@@ -94,12 +96,15 @@ final class PureScanTests: XCTestCase {
         let t0 = CFAbsoluteTimeGetCurrent()
         let cleaned = engine.processPage(rawImage: img12MP, filterMode: .ultraHD, filterIntensity: 0.70)
         let ms = (CFAbsoluteTimeGetCurrent() - t0) * 1000.0
-        print(String(format: "[BENCH] 12MP (3024x4032) Full-Res UltraHD v5: %.2f ms | out=%.0fx%.0f", ms, cleaned.size.width, cleaned.size.height))
+        print(String(format: "[BENCH] 12MP (3024x4032) Full-Res UltraHD v10 GPU: %.2f ms | out=%.0fx%.0f", ms, cleaned.size.width, cleaned.size.height))
 
         XCTAssertEqual(cleaned.size.width, 3024, accuracy: 1)
         XCTAssertEqual(cleaned.size.height, 4032, accuracy: 1)
+        XCTAssertLessThan(ms, 650.0, "12MP full-res pure Metal GPU UltraHD v10 must complete in < 650ms")
         let shadowLum = averageRGB(in: cleaned, normalizedRect: CGRect(x: 0.78, y: 0.90, width: 0.14, height: 0.05)).luminance
+        let bleedLum = averageRGB(in: cleaned, normalizedRect: CGRect(x: 0.12, y: 0.715, width: 0.43, height: 0.025)).luminance
         XCTAssertGreaterThan(shadowLum, 0.96, "12MP hard shadow must still clean to pure white")
+        XCTAssertGreaterThanOrEqual(bleedLum, 0.995, "12MP bleed-through row must remain spotless white")
     }
 
     // MARK: - 4. Exam Handwriting Eraser (Blue & Red Ink 100% Erased, Black Print Crisp)
@@ -155,7 +160,7 @@ final class PureScanTests: XCTestCase {
         XCTAssertFalse(result.blocks.isEmpty)
         XCTAssertTrue(result.fullText.contains("PS-2026-08819") || result.fullText.contains("2026"))
         XCTAssertTrue(result.fullText.contains("系统功能清单") || result.fullText.contains("租赁"))
-        XCTAssertTrue(result.fullText.contains("ZERO-ADS-100X-LOCAL") || result.fullText.contains("PureScan"))
+        XCTAssertTrue(result.fullText.contains("ZERO-ADS-100X-LOCAL") || result.fullText.contains("ApexScan"))
     }
 
     // MARK: - 6. Searchable PDF (Width-Calibrated `3 Tr` Invisible OCR Layer + Password Encryption)
@@ -191,7 +196,7 @@ final class PureScanTests: XCTestCase {
         XCTAssertEqual(doc.pageCount, 2)
         let page1Text = doc.page(at: 0)?.string ?? ""
         let page2Text = doc.page(at: 1)?.string ?? ""
-        XCTAssertTrue(page1Text.contains("2026") || page1Text.contains("PureScan"), "Page 1 must be searchable: \(page1Text)")
+        XCTAssertTrue(page1Text.contains("2026") || page1Text.contains("ApexScan"), "Page 1 must be searchable: \(page1Text)")
         XCTAssertTrue(page2Text.contains("SECOND-PAGE") || page2Text.contains("2026"), "Page 2 must be searchable: \(page2Text)")
 
         // Password-encrypted PDF check
@@ -286,7 +291,7 @@ final class PureScanTests: XCTestCase {
 
     @MainActor
     func testDocumentStoreSecurityPersistenceMergeReorderAndOCREdit() async throws {
-        let tempRoot = FileManager.default.temporaryDirectory.appendingPathComponent("PureScanTestVault_\(UUID().uuidString)")
+        let tempRoot = FileManager.default.temporaryDirectory.appendingPathComponent("ApexScanTestVault_\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: tempRoot) }
 
         let store = DocumentStore(rootDirectory: tempRoot)
@@ -383,14 +388,40 @@ final class PureScanTests: XCTestCase {
                 let t0 = CFAbsoluteTimeGetCurrent()
                 let out = engine.processPage(rawImage: realDoc, filterMode: .ultraHD, filterIntensity: 0.70)
                 let ms = (CFAbsoluteTimeGetCurrent() - t0) * 1000.0
-                // Sample pure blank paper right inside the bottom hard finger shadow zone
-                // (blank area below line 7 & above "第 3 页 / 共 15 页": x=0.58..0.74, y=0.89..0.93)
+
+                // 1) Bottom hard finger shadow blank paper (below item 7 & above page footer)
                 let botPaper = averageRGB(in: out, normalizedRect: CGRect(x: 0.58, y: 0.89, width: 0.16, height: 0.04))
                 let botRB = abs(botPaper.r - botPaper.b)
-                print(String(format: "[BENCH] Real User Contract Photo UltraHD v9: %.2f ms | BotFingerPaper=%.4f | |R-B|=%.4f",
-                             ms, botPaper.luminance, botRB))
-                XCTAssertGreaterThan(botPaper.luminance, 0.985, "Real photo bottom finger shadow must be spotless white >=0.985")
+                // 2) Center physical backside bleed-through blank band (pure blank gap between item 1.6 and Article 2)
+                let centerBleed = averageRGB(in: out, normalizedRect: CGRect(x: 0.20, y: 0.43, width: 0.60, height: 0.06))
+                // 3) Glare-hit 1.2 "《系统功能清单》" ("清单" box x:0.54..0.63, y:0.105..0.124) dark ink (<0.55) ratio
+                let qingDanDark = darkPixelRatio(in: out, normalizedRect: CGRect(x: 0.54, y: 0.105, width: 0.09, height: 0.019), threshold: 0.55)
+                // 4) Top-edge line "第一条" (x:0.16..0.38, y:0.00..0.025) must NOT be wiped to zero
+                let topEdgeDark = darkPixelRatio(in: out, normalizedRect: CGRect(x: 0.16, y: 0.00, width: 0.22, height: 0.025), threshold: 0.55)
+
+                print(String(format: "[BENCH] Real User Contract UltraHD v10 GPU: %.2f ms | BotFinger=%.4f (|R-B|=%.4f) | CenterBleed=%.4f | QingDanDark=%.2f%% | TopLineDark=%.2f%%",
+                             ms, botPaper.luminance, botRB, centerBleed.luminance, qingDanDark * 100.0, topEdgeDark * 100.0))
+
+                // Optional side-by-side comparison export for visual audit (path via env only, never committed)
+                if let outDir = ProcessInfo.processInfo.environment["PURESCAN_EXPORT_COMPARE_DIR"] {
+                    let dirURL = URL(fileURLWithPath: outDir)
+                    try? out.pngData()?.write(to: dirURL.appendingPathComponent("ultrahd_v10_real_full.png"))
+                    if let refPath = ProcessInfo.processInfo.environment["PURESCAN_REF_CAMSCANNER_PATH"],
+                       let refFull = UIImage(contentsOfFile: refPath),
+                       let refFullCG = refFull.cgImage,
+                       let refCrop = refFullCG.cropping(to: cropRect) {
+                        let refDoc = UIImage(cgImage: refCrop)
+                        let refQingDan = darkPixelRatio(in: refDoc, normalizedRect: CGRect(x: 0.54, y: 0.105, width: 0.09, height: 0.019), threshold: 0.55)
+                        print(String(format: "[BENCH] CamScanner Reference QingDanDark=%.2f%%", refQingDan * 100.0))
+                        exportComparisonImages(raw: realDoc, ref: refDoc, ours: out, to: dirURL)
+                    }
+                }
+
+                XCTAssertGreaterThanOrEqual(botPaper.luminance, 0.990, "Real photo bottom finger shadow must be spotless white >=0.99")
                 XCTAssertLessThan(botRB, 0.015, "Real photo bottom finger shadow must have zero orange/pink residue")
+                XCTAssertGreaterThanOrEqual(centerBleed.luminance, 0.995, "Real photo center bleed-through area must be pure white >=0.995")
+                XCTAssertGreaterThanOrEqual(qingDanDark, 0.085, "Glare-hit 1.2《系统功能清单》('清单') dark ink (<0.55) ratio must be >= 8.5%")
+                XCTAssertGreaterThan(topEdgeDark, 0.020, "Top-edge text '第一条' must NOT be erased by perimeter hygiene")
             }
         }
     }
@@ -471,5 +502,93 @@ final class PureScanTests: XCTestCase {
             peak = max(peak, Double(buffer[i]) / 255.0 - Double(buffer[i + 2]) / 255.0)
         }
         return peak
+    }
+
+    private func darkPixelRatio(in image: UIImage, normalizedRect: CGRect, threshold: Double) -> Double {
+        guard let cg = image.cgImage else { return 0 }
+        let w = cg.width, h = cg.height
+        let crop = CGRect(
+            x: Int(normalizedRect.origin.x * CGFloat(w)),
+            y: Int(normalizedRect.origin.y * CGFloat(h)),
+            width: max(Int(normalizedRect.width * CGFloat(w)), 1),
+            height: max(Int(normalizedRect.height * CGFloat(h)), 1)
+        )
+        guard let sub = cg.cropping(to: crop) else { return 0 }
+        let bytesPerRow = sub.width * 4
+        var buffer = [UInt8](repeating: 0, count: sub.height * bytesPerRow)
+        guard let ctx = CGContext(
+            data: &buffer, width: sub.width, height: sub.height,
+            bitsPerComponent: 8, bytesPerRow: bytesPerRow,
+            space: CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ) else { return 0 }
+        ctx.draw(sub, in: CGRect(x: 0, y: 0, width: sub.width, height: sub.height))
+
+        var darkCount = 0
+        let total = sub.width * sub.height
+        for i in stride(from: 0, to: buffer.count, by: 4) {
+            let lum = (0.2126 * Double(buffer[i]) + 0.7152 * Double(buffer[i + 1]) + 0.0722 * Double(buffer[i + 2])) / 255.0
+            if lum < threshold { darkCount += 1 }
+        }
+        return total > 0 ? Double(darkCount) / Double(total) : 0
+    }
+
+    private func exportComparisonImages(raw: UIImage, ref: UIImage, ours: UIImage, to dirURL: URL) {
+        let fmt = UIGraphicsImageRendererFormat(); fmt.scale = 1.0; fmt.opaque = true
+        let w = ours.size.width, h = ours.size.height
+        let gap: CGFloat = 24, headerH: CGFloat = 46
+
+        // 1. Full-page side-by-side: CamScanner Reference vs PureScan UltraHD v10 GPU
+        let fullSize = CGSize(width: w * 2 + gap * 3, height: h + headerH + gap * 2)
+        let fullImg = UIGraphicsImageRenderer(size: fullSize, format: fmt).image { ctx in
+            UIColor(white: 0.92, alpha: 1.0).setFill()
+            ctx.fill(CGRect(origin: .zero, size: fullSize))
+            let attrs: [NSAttributedString.Key: Any] = [
+                .font: UIFont.systemFont(ofSize: 22, weight: .bold),
+                .foregroundColor: UIColor(white: 0.12, alpha: 1.0)
+            ]
+            ("CamScanner 智能高清 (Reference)" as NSString).draw(at: CGPoint(x: gap, y: 12), withAttributes: attrs)
+            ("问鼎扫描 ApexScan UltraHD v10 (Pure Metal GPU)" as NSString).draw(at: CGPoint(x: w + gap * 2, y: 12), withAttributes: attrs)
+            ref.draw(in: CGRect(x: gap, y: headerH, width: w, height: h))
+            ours.draw(in: CGRect(x: w + gap * 2, y: headerH, width: w, height: h))
+        }
+        try? fullImg.pngData()?.write(to: dirURL.appendingPathComponent("ultrahd_v10_full_vs_camscanner.png"))
+
+        // 2. 200% 3-panel zoomed comparison (top 1.1..1.6 glare + bottom 2.2 finger shadow)
+        func crop2x(_ img: UIImage, normRect: CGRect) -> UIImage {
+            guard let cg = img.cgImage else { return img }
+            let r = CGRect(
+                x: Int(normRect.origin.x * CGFloat(cg.width)),
+                y: Int(normRect.origin.y * CGFloat(cg.height)),
+                width: Int(normRect.width * CGFloat(cg.width)),
+                height: Int(normRect.height * CGFloat(cg.height))
+            )
+            guard let sub = cg.cropping(to: r) else { return img }
+            return UIImage(cgImage: sub)
+        }
+
+        let topROI = CGRect(x: 0.12, y: 0.00, width: 0.78, height: 0.34)
+        let botROI = CGRect(x: 0.12, y: 0.56, width: 0.78, height: 0.38)
+        let pw = round(w * topROI.width * 2.0)
+        let topH = round(h * topROI.height * 2.0)
+        let botH = round(h * botROI.height * 2.0)
+        let triSize = CGSize(width: pw * 3 + gap * 4, height: topH + botH + headerH * 2 + gap * 3)
+        let triImg = UIGraphicsImageRenderer(size: triSize, format: fmt).image { ctx in
+            UIColor(white: 0.92, alpha: 1.0).setFill()
+            ctx.fill(CGRect(origin: .zero, size: triSize))
+            let attrs: [NSAttributedString.Key: Any] = [
+                .font: UIFont.systemFont(ofSize: 28, weight: .bold),
+                .foregroundColor: UIColor(white: 0.10, alpha: 1.0)
+            ]
+            let labels = ["1. 实拍原图 (200%)", "2. 扫描全能王 智能高清 (200%)", "3. 问鼎扫描 ApexScan UltraHD v10 GPU (200%)"]
+            let imgs = [raw, ref, ours]
+            for (idx, img) in imgs.enumerated() {
+                let x = gap + CGFloat(idx) * (pw + gap)
+                (labels[idx] as NSString).draw(at: CGPoint(x: x, y: 10), withAttributes: attrs)
+                crop2x(img, normRect: topROI).draw(in: CGRect(x: x, y: headerH, width: pw, height: topH))
+                crop2x(img, normRect: botROI).draw(in: CGRect(x: x, y: headerH * 2 + topH, width: pw, height: botH))
+            }
+        }
+        try? triImg.pngData()?.write(to: dirURL.appendingPathComponent("ultrahd_v10_3panel_200pct.png"))
     }
 }

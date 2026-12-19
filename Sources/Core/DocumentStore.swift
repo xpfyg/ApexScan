@@ -21,7 +21,7 @@ public final class DocumentStore {
 
     public init(rootDirectory: URL? = nil) {
         let base = rootDirectory ?? FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("PureScanVault", isDirectory: true)
+            .appendingPathComponent("ApexScanVault", isDirectory: true)
         self.rootDirectory = base
         self.imagesDirectory = base.appendingPathComponent("Pages", isDirectory: true)
         self.signaturesDirectory = base.appendingPathComponent("Signatures", isDirectory: true)
@@ -467,7 +467,7 @@ public final class DocumentStore {
             bodyLines: [
                 "报销单号：EXP-2026-1219",
                 "提交人：林清墨",
-                "项目：PureScan 极速扫描引擎",
+                "项目：ApexScan 问鼎扫描引擎",
                 "",
                 "1. Mac Studio M4 Max 测试主机        ¥ 18,999.00",
                 "2. iPhone 16 真机光学测试机          ¥  6,999.00",

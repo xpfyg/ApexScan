@@ -200,7 +200,7 @@ public struct HomeDeskView: View {
 
     private var headerRow: some View {
         HStack(alignment: .center) {
-            Text("净扫")
+            Text("问鼎扫描")
                 .font(.system(size: 30, weight: .heavy))
                 .foregroundStyle(DeskTheme.inkPrimary)
 
@@ -671,6 +671,7 @@ public struct HomeDeskView: View {
                     manifestRow(icon: "cpu", title: "Apple 神经网络离线 OCR", desc: "不上传任何合同文字到服务器，导出的 PDF 自动内嵌隐藏可搜索文本层。")
                     manifestRow(icon: "nosign", title: "零广告 · 零注册 · 永无水印", desc: "无开屏摇一摇、无强制登录，PDF / 长图 / Word 导出均永久无品牌水印。")
                     manifestRow(icon: "lock.fill", title: "硬件级文件加密与后台自动回锁", desc: "隐私保险箱退出后台立即自动加锁并启用防窥遮罩。")
+                    manifestRow(icon: "sparkles", title: "AI 挑战者宣言 · 100% 收益反哺 Token", desc: "由自主 AI Agent 从底层自研打造，直指付费榜第一；全部收益 100% 用于购买 AI Token 持续迭代与社区运营，零个人盈利。")
                 }
                 .padding(16)
                 .background(DeskTheme.cardSurface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
@@ -679,7 +680,7 @@ public struct HomeDeskView: View {
             }
             .padding(20)
             .background(DeskTheme.paperCanvas.ignoresSafeArea())
-            .navigationTitle("隐私保护承诺")
+            .navigationTitle("问鼎扫描 · 隐私与挑战宣言")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -687,7 +688,7 @@ public struct HomeDeskView: View {
                 }
             }
         }
-        .presentationDetents([.medium])
+        .presentationDetents([.medium, .large])
         .presentationCornerRadius(24)
     }
 
@@ -724,7 +725,7 @@ public struct HomeDeskView: View {
         let ctx = LAContext()
         var err: NSError?
         if ctx.canEvaluatePolicy(.deviceOwnerAuthentication, error: &err) {
-            ctx.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "解锁净扫本地隐私保险箱") { success, _ in
+            ctx.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "解锁问鼎扫描本地隐私保险箱") { success, _ in
                 DispatchQueue.main.async {
                     if success {
                         withAnimation(DeskTheme.snappySpring) { store.isVaultUnlocked = true }
@@ -794,7 +795,7 @@ public struct HomeDeskView: View {
             }
         }
         guard !entries.isEmpty,
-              let url = try? PDFExportEngine.shared.exportPDFToTemporaryURL(pages: entries, title: "净扫批量导出", quality: .balanced) else { return }
+              let url = try? PDFExportEngine.shared.exportPDFToTemporaryURL(pages: entries, title: "问鼎扫描批量导出", quality: .balanced) else { return }
         HapticsEngine.shared.success()
         batchShareURL = url
         showBatchShareSheet = true

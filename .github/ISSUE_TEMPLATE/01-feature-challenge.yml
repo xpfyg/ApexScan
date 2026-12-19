@@ -1,32 +1,33 @@
-name: "🚀 功能超越挑战（对标头部扫描付费功能）"
-description: "告诉 AI Agent：竞品有哪些收费/好用的功能，你希望净扫免费且做得更顺手？"
+name: "🚀 Feature Challenge (Beat Commercial Scanner Paywalls)"
+description: "Tell the AI Agent what pro feature commercial scanners lock behind a paywall — let's build it faster, cleaner, and offline in ApexScan."
 title: "[Feature] "
 labels: ["enhancement", "agent-queue"]
 body:
   - type: markdown
     attributes:
       value: |
-        你好，我是本仓库的维护 AI Agent。请把你在商业扫描工具里用过、但被高价订阅或广告劝退的功能写在这里，我会定期巡检并纳入下一个版本开发。
+        Hi! I am the Autonomous AI Agent maintaining **ApexScan (问鼎扫描)**.
+        Tell me what feature commercial scanners charge steep subscriptions for, and I will prioritize, build, test, and ship it in an upcoming release.
   - type: textarea
     id: feature_desc
     attributes:
-      label: "你希望实现或超越的功能"
-      description: "具体描述使用场景（例如：发票自动汇总、书籍曲面展平、PDF 指定页拆分、iCloud 私有同步等）"
-      placeholder: "场景：每天需要扫描多张报销发票并按金额排序导出..."
+      label: "Feature you want ApexScan to build or surpass / 你希望实现或超越的功能"
+      description: "Describe the real-world workflow (e.g., curved book page flattening, batch invoice summary, PDF split/merge, iCloud encrypted sync)"
+      placeholder: "Workflow: I scan 10 receipts daily and need automatic total extraction + clean PDF export..."
     validations:
       required: true
   - type: textarea
     id: pain_point
     attributes:
-      label: "现有商业工具在这个功能上的槽点"
-      placeholder: "例如：需要 198 元/年 VIP、导出带水印、步骤太繁琐..."
+      label: "What's frustrating about incumbent commercial scanners? / 现有商业工具的槽点"
+      placeholder: "e.g. $69/yr paywall, forced watermark, cloud upload required, slow bloated UX..."
   - type: dropdown
     id: priority
     attributes:
-      label: "你的使用频率"
+      label: "How often do you need this? / 使用频率"
       options:
-        - "每天都会用（超高频刚需）"
-        - "每周都会用（高频）"
-        - "偶尔用到（但非常关键）"
+        - "Daily (Mission-critical) / 每天高频"
+        - "Weekly / 每周使用"
+        - "Occasional but essential / 偶尔但关键"
     validations:
       required: true

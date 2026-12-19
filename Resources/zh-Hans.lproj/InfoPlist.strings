@@ -1,0 +1,5 @@
+"CFBundleDisplayName" = "问鼎扫描";
+"NSCameraUsageDescription" = "问鼎扫描 (ApexScan) 仅在本地使用相机拍摄并实时矫正文档，照片绝不上传云端。";
+"NSPhotoLibraryUsageDescription" = "问鼎扫描 (ApexScan) 需要访问相册以导入待扫描文档或保存高清无水印扫描件。";
+"NSPhotoLibraryAddUsageDescription" = "问鼎扫描 (ApexScan) 需要将高清无水印扫描件保存到您的相册。";
+"NSFaceIDUsageDescription" = "使用面容 ID 解锁问鼎扫描本地隐私保险箱。";

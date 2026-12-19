@@ -76,7 +76,7 @@ public struct DocumentDetailView: View {
             }
 
             VermilionStampOverlay(
-                labelTop: "净扫",
+                labelTop: "问鼎",
                 labelBottom: "存档",
                 isPresented: $showVermilionSeal,
                 onPaperImpact: {

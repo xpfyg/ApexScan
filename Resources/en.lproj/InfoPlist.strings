@@ -1,0 +1,5 @@
+"CFBundleDisplayName" = "ApexScan";
+"NSCameraUsageDescription" = "ApexScan uses your camera strictly on-device to scan and perspective-correct documents. Zero cloud upload.";
+"NSPhotoLibraryUsageDescription" = "ApexScan accesses your photo library to import documents for offline scanning.";
+"NSPhotoLibraryAddUsageDescription" = "ApexScan saves watermark-free HD scans to your photo library.";
+"NSFaceIDUsageDescription" = "Unlock your local encrypted ApexScan privacy vault with Face ID.";
