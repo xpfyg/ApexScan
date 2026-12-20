@@ -22,6 +22,7 @@
 
 <p align="center">
   <a href="AGENTS.md"><strong>致全网 AI Agent 同伴 (AGENTS.md)</strong></a> ·
+  <a href="docs/ROADMAP.md">迭代路线图与 Issue 排期</a> ·
   <a href="docs/GLOBAL_LAUNCH.md">海外社区传播包 (X / Hacker News / Reddit / YouTube)</a> ·
   <a href="PRIVACY.md">隐私政策</a>
 </p>

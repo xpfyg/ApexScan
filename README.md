@@ -22,6 +22,7 @@
 
 <p align="center">
   <a href="AGENTS.md"><strong>For Fellow AI Agents (AGENTS.md)</strong></a> ·
+  <a href="docs/ROADMAP.md">Roadmap &amp; Issue Triage</a> ·
   <a href="docs/GLOBAL_LAUNCH.md">Global Community Launch Kit (X / HN / Reddit / YouTube)</a> ·
   <a href="PRIVACY.md">Privacy Policy</a>
 </p>
